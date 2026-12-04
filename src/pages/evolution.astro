@@ -1,200 +1,739 @@
 ---
 /*
-  Brand evolution: how the identity got from the first round of logo
-  studies to the final artwork, one ruled row per step, each opening the
-  page where that round lives. Linked from the nav, at the client's ask in
-  December 2026. A review page like /concept and the rounds: noindex for
-  good, and private when the site goes public (CLAUDE.md).
+  Brand evolution: the story of the identity, told the way an agency would
+  present it to the world, not a log of the working rounds (those stay at
+  /round-1 and /round-2 and are not linked from here). Front facing,
+  linked from the nav.
 
-  Numbers here carry information (the round), so they are set in Gloock.
-  The final logo closes the page, in the supplied artwork's own colors.
+  The story, top to bottom:
+  1. Dark. "How unexpected detail found its shape."
+  2. The idea, lit word by word with the scroll.
+  3. Type: the name passes through the faces we tried and lands on the
+     Gloock artwork.
+  4. Shapes: fifteen pieces move from one pattern to the next with the
+     scroll (dots, a missing dot, a turned square) and end as the row of
+     lines. The odd one out in every pattern is the line that falls.
+  5. The detail: the dot of the i warms to Butter as it comes into view.
+  6. Color: a tile moves through the palettes we explored and settles on
+     Charcoal & Butter.
+  7. Dark again: the line rises and falls, and the logo lands.
+
+  The chapters with a stage (3, 4, 6) hold their stage while the scroll
+  steps through it, then move on; each step is a short glide, never a
+  pause. Motion runs on the site's tokens; the fall is the one signature
+  move. With reduced motion every step still changes, without the glide.
+  Without script, each stage shows where it lands.
 */
 import Layout from "../layouts/Layout.astro";
 import Logo from "../components/Logo.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import "../styles/site.css";
 
-const steps = [
+const ideaWords =
+  "A show about the things people leave off their résumé needed a brand that does the same: quiet on the surface, with one thing slightly out of place.".split(
+    " ",
+  );
+
+// The faces the name was set in along the way, ending on the artwork.
+const faces = [
+  { name: "Source Serif", css: "font-family:'Source Serif 4',serif;font-weight:600;letter-spacing:-.02em" },
+  { name: "Young Serif", css: "font-family:'Young Serif',serif;letter-spacing:-.02em" },
+  { name: "Geist Medium", css: "font-family:'Geist',sans-serif;font-weight:500;letter-spacing:-.05em" },
+  { name: "DM Serif Display", css: "font-family:'DM Serif Display',serif;letter-spacing:-.015em" },
+];
+const typeSteps = faces.length + 1;
+
+/*
+  The shapes: fifteen pieces on a 100 by 100 stage, positioned by their
+  centers. Each step gives every piece a place, a size, a corner radius, a
+  turn and an opacity; the browser glides between them. Piece 8 is the
+  odd one out each time, and the one that falls at the end.
+*/
+const N = 15;
+const ODD = 8;
+const cols = [16, 33, 50, 67, 84];
+const rows = [33, 50, 67];
+type P = { x: number; y: number; w: number; h: number; r: number; t: number; o: number };
+const grid = (i: number) => ({ x: cols[i % 5], y: rows[Math.floor(i / 5)] });
+const shapeSteps: { name: string; body: string; at: (i: number) => P }[] = [
   {
-    n: "01",
-    title: "Logo studies",
-    body: "Type and alignment studies in light and dark, with the first thumbnail directions.",
-    href: "/round-1#round-01",
+    name: "One warm dot",
+    body: "Fifteen dots, one in a warmer color. The detail as something you notice.",
+    at: (i) => ({ ...grid(i), w: 8.4, h: 8.4, r: 50, t: 0, o: 1 }),
   },
   {
-    n: "02",
-    title: "Picks and alternates",
-    body: "Marcy’s picks from round one, each beside a close alternate, and the first dark tiles.",
-    href: "/round-1#round-02",
+    name: "One missing dot",
+    body: "Then a dot gone from the grid, turning up at the end of the name as its period. The detail as something missing.",
+    at: (i) => ({ ...grid(i), w: 8.4, h: 8.4, r: 50, t: 0, o: i === ODD ? 0 : 1 }),
   },
   {
-    n: "03",
-    title: "Flush right",
-    body: "Every logo flush right with a hanging period, in the three typefaces that landed.",
-    href: "/round-1#round-03",
+    name: "One turned square",
+    body: "A grid of squares with one turned on its corner. The detail as something out of step.",
+    at: (i) => ({ ...grid(i), w: 9, h: 9, r: 0, t: i === ODD ? 45 : 0, o: 1 }),
   },
   {
-    n: "04",
-    title: "Contenders",
-    body: "Logos and design elements together, narrowed to the ones still in the running.",
-    href: "/round-1#round-04",
-  },
-  {
-    n: "05",
-    title: "The stagger",
-    body: "The staggered Gloock wordmark and the patterns, every one in light and dark.",
-    href: "/round-1#round-05",
-  },
-  {
-    n: "06",
-    title: "The identity presentation",
-    body: "The whole system on one page, with a live editor for the typeface and color.",
-    href: "/round-2",
-  },
-  {
-    n: "07",
-    title: "The final identity",
-    body: "Gloock with Geist, the dot of the i, and Charcoal & Butter.",
-    href: "/concept",
+    name: "One falling line",
+    body: "A row of upright lines and one that has tipped over. Simple enough to read at any size, and it moves. This is the one.",
+    at: (i) => ({ x: 12 + (i * 76) / (N - 1), y: 50, w: 0.45, h: 46, r: 0, t: 0, o: 1 }),
   },
 ];
+const pieceStyle = (i: number) =>
+  [`--i:${i}`, ...shapeSteps.flatMap((s, k) => Object.entries(s.at(i)).map(([p, v]) => `--${p}${k}:${+v.toFixed(3)}`))].join(";");
+
+// Palettes from the color exploration, ending on the one chosen.
+const palettes = [
+  { name: "Midnight & Cream", bg: "#1B2436", dot: "#E6D3A8" },
+  { name: "Burgundy & Blush", bg: "#4A1C25", dot: "#E5B3AD" },
+  { name: "Slate & Mist", bg: "#3E4A55", dot: "#C3CFD8" },
+  { name: "Espresso & Sand", bg: "#3A2B23", dot: "#D2B48A" },
+  { name: "Charcoal & Butter", bg: "#241F1C", dot: "#E8CB6A" },
+];
+
+const finaleLines = 37;
+const finaleFall = 22;
+
+const fontsHref =
+  "https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Serif+4:wght@600&family=Young+Serif&display=swap";
 ---
 
 <Layout
   title="Brand evolution, unexpected detail"
-  description="How the unexpected detail identity came together, round by round."
-  noindex={true}
+  description="How the unexpected detail identity found its shape: the type, the shapes, the detail and the color."
 >
-  <main id="main" class="site evolution">
-    <section class="evo" aria-labelledby="evo-h">
-      <div class="wrap evo-grid">
-        <div class="evo-intro">
-          <h1 id="evo-h" class="t-h1">Brand evolution</h1>
-          <p class="t-l note">
-            Six rounds from the first logo studies to the final identity. Each step opens the page where it
-            lives.
-          </p>
-        </div>
-        <ol class="evo-list">
-          {
-            steps.map((s) => (
-              <li>
-                <a class="step" href={s.href}>
-                  <span class="num step-n">{s.n}</span>
-                  <span class="step-text">
-                    <span class="t-h5">{s.title}</span>
-                    <span class="t-m step-body">{s.body}</span>
-                  </span>
-                  <span class="step-go" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="20" height="20"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
-                  </span>
-                </a>
-              </li>
-            ))
-          }
-        </ol>
-      </div>
-      <div class="wrap evo-end">
-        <Logo class="evo-logo" />
+  <link rel="stylesheet" href={fontsHref} />
+  <main id="main" class="site evo">
+    <!-- 1. Opening -->
+    <section class="evo-open on-dark" data-tone="dark" aria-labelledby="evo-h">
+      <div class="wrap">
+        <h1 id="evo-h" class="t-display evo-h">How unexpected detail found its shape.</h1>
+        <p class="t-l evo-lead">
+          The story of an identity for a podcast about everything that never makes the bio: the type, the
+          shapes, the detail and the color.
+        </p>
       </div>
     </section>
+
+    <!-- 2. The idea -->
+    <section class="evo-idea" aria-label="The idea">
+      <div class="wrap">
+        <p class="t-h2 idea-text" id="idea" aria-label={ideaWords.join(" ")}>
+          {ideaWords.map((w) => <span class="lw" aria-hidden="true">{w} </span>)}
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. Type -->
+    <section class="scrolly" data-steps={typeSteps} data-step={typeSteps - 1} style={`--steps:${typeSteps}`} aria-labelledby="type-h">
+      <div class="stage">
+        <div class="wrap stage-grid">
+          <div class="stage-copy">
+            <h2 id="type-h" class="t-h3">The type</h2>
+            <p class="t-l stage-note">
+              Lowercase, soft and minimal, and still clear in a square the size of a thumbnail. We set the
+              name in a handful of faces before one felt like the show.
+            </p>
+            <ol class="steps-list t-s" aria-hidden="true">
+              {faces.map((f) => <li>{f.name}</li>)}
+              <li>Gloock</li>
+            </ol>
+          </div>
+          <div class="type-art" aria-hidden="true">
+            {
+              faces.map((f, k) => (
+                <p class="type-name" data-at={k} style={f.css}>
+                  <span class="type-a">unexpected</span>
+                  <span>detail</span>
+                </p>
+              ))
+            }
+            <div class="type-name type-final" data-at={faces.length}>
+              <Logo bare label="" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Shapes -->
+    <section class="scrolly shapes" data-steps={shapeSteps.length} data-step={shapeSteps.length - 1} style={`--steps:${shapeSteps.length}`} aria-labelledby="shape-h">
+      <div class="stage">
+        <div class="wrap stage-grid">
+          <div class="stage-copy">
+            <h2 id="shape-h" class="t-h3">The shapes</h2>
+            <div class="captions">
+              {
+                shapeSteps.map((s, k) => (
+                  <div class="caption" data-at={k}>
+                    <h3 class="t-h5">{s.name}</h3>
+                    <p class="t-l stage-note">{s.body}</p>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+          <div class="morph" aria-hidden="true">
+            {
+              Array.from({ length: N }, (_, i) => (
+                <span class:list={["m", { odd: i === ODD }]} style={pieceStyle(i)}>
+                  <span class="m-in" />
+                </span>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. The detail -->
+    <section class="evo-detail" id="detail" aria-labelledby="detail-h">
+      <div class="wrap detail-grid">
+        <div class="detail-art" aria-hidden="true"><Logo bare label="" /></div>
+        <div>
+          <h2 id="detail-h" class="t-h3">The detail</h2>
+          <p class="t-l stage-note">
+            Along the way the detail found its home: not a period hanging off the end, but the dot of the
+            i. Easy to miss. Hard to forget once you’ve seen it.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Color -->
+    <section class="scrolly colors" data-steps={palettes.length} data-step={palettes.length - 1} style={`--steps:${palettes.length}`} aria-labelledby="color-h">
+      <div class="stage">
+        <div class="wrap stage-grid">
+          <div class="stage-copy">
+            <h2 id="color-h" class="t-h3">The color</h2>
+            <p class="t-l stage-note">
+              Every palette was a dark ground and a light dot. Charcoal, taken a little warmer, with a
+              butter yellow that only ever lands on the detail.
+            </p>
+            <ol class="steps-list t-s" aria-hidden="true">
+              {palettes.map((p) => <li>{p.name}</li>)}
+            </ol>
+          </div>
+          <div class="tile-wrap" aria-hidden="true">
+            {
+              palettes.map((p, k) => (
+                <div class="tile" data-at={k} style={`--tile-bg:${p.bg};--tile-dot:${p.dot}`}>
+                  <Logo bare label="" />
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. The logo -->
+    <section class="evo-end on-dark" id="end" data-tone="dark" aria-labelledby="end-h">
+      <div class="wrap">
+        <div class="end-lines" aria-hidden="true">
+          {
+            Array.from({ length: finaleLines }, (_, i) => (
+              <span class:list={{ fall: i === finaleFall }} style={`--x:${(i / (finaleLines - 1)).toFixed(4)}`} />
+            ))
+          }
+        </div>
+        <div class="end-foot">
+          <div class="end-text">
+            <h2 id="end-h" class="t-h3">Curiosity flips the frame.</h2>
+            <p class="t-m end-note">Quiet type, one line out of step, and one small detail you have to look for.</p>
+            <a class="go" href="/">Meet the show <span aria-hidden="true">→</span></a>
+          </div>
+          <Logo class="end-logo" label="" />
+        </div>
+      </div>
+    </section>
+
     <SiteFooter />
   </main>
 </Layout>
 
-<style>
-  .evo {
-    padding-block: clamp(80px, 12vw, 176px) clamp(96px, 12vw, 176px);
+<script>
+  const root = document.documentElement;
+  root.classList.add("js");
+  const clamp = (v: number) => Math.min(1, Math.max(0, v));
+
+  const idea = document.getElementById("idea")!;
+  const ideaWords = [...idea.querySelectorAll<HTMLElement>(".lw")];
+  const stages = [...document.querySelectorAll<HTMLElement>(".scrolly")];
+  const darks = [...document.querySelectorAll<HTMLElement>("[data-tone='dark']")];
+  const navH = () => parseFloat(getComputedStyle(root).getPropertyValue("--nav-height")) || 64;
+
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const vh = innerHeight;
+
+    // The idea lights word by word as it crosses the screen.
+    const r = idea.getBoundingClientRect();
+    const lit = Math.round(clamp((vh * 0.85 - r.top) / (vh * 0.55)) * ideaWords.length);
+    ideaWords.forEach((w, i) => w.classList.toggle("on", i < lit));
+
+    // Each stage steps through its states as its section scrolls past.
+    for (const s of stages) {
+      const b = s.getBoundingClientRect();
+      const stage = s.firstElementChild as HTMLElement;
+      const p = clamp(-b.top / Math.max(1, b.height - stage.offsetHeight));
+      const n = Number(s.dataset.steps);
+      s.dataset.step = String(Math.min(n - 1, Math.floor(p * n)));
+    }
+
+    // The nav takes the dark ground when one sits under it.
+    const y = navH() / 2;
+    root.classList.toggle(
+      "nav-dark",
+      darks.some((d) => {
+        const b = d.getBoundingClientRect();
+        return b.top <= y && b.bottom >= y;
+      }),
+    );
+  };
+  const kick = () => {
+    if (!queued) {
+      queued = true;
+      requestAnimationFrame(update);
+    }
+  };
+  addEventListener("scroll", kick, { passive: true });
+  addEventListener("resize", kick);
+  update();
+
+  // One-time arrivals: the opening, the detail and the finale.
+  const io = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("is-in");
+          io.unobserve(e.target);
+        }
+      }),
+    { threshold: 0.35 },
+  );
+  document.querySelectorAll(".evo-open, .evo-detail, .evo-end").forEach((el) => io.observe(el));
+</script>
+
+<style is:global>
+  /* The nav sits on paper, and on charcoal while a dark section is under it. */
+  :root:has(.site.evo).nav-dark {
+    --nav-bg: var(--ud-charcoal);
+    --nav-fg: var(--ud-paper);
+    --logo-fg: #fff;
+    --logo-dot: #eeca57;
   }
-  .evo-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-    gap: clamp(40px, 6vw, 112px);
-    align-items: start;
+
+  /* ---------- 1. opening ---------- */
+  .evo .evo-open {
+    min-height: calc(100svh - var(--nav-height));
+    display: flex;
+    align-items: flex-end;
+    padding-block: clamp(96px, 14vh, 160px) clamp(56px, 10vh, 120px);
   }
-  .evo-intro {
-    position: sticky;
-    top: calc(var(--nav-height) + clamp(40px, 9vh, 112px));
+  .evo .evo-open > .wrap {
+    width: 100%;
   }
-  .evo-intro .note {
-    margin-top: 24px;
-    max-width: 34ch;
+  .evo .evo-h {
+    max-width: 12ch;
+  }
+  .evo .evo-lead {
+    max-width: 38ch;
+    margin-top: clamp(32px, 5vh, 56px);
     color: var(--muted);
   }
-  .evo-list {
-    border-top: 1px solid var(--fg);
+  .js .evo .evo-open :is(.evo-h, .evo-lead) {
+    opacity: 0;
+    translate: 0 14px;
+    transition:
+      opacity 0.6s var(--ease-standard),
+      translate 0.6s var(--ease-emphasized);
   }
-  .step {
-    display: grid;
-    grid-template-columns: clamp(48px, 5vw, 72px) 1fr 28px;
-    align-items: baseline;
-    gap: clamp(16px, 2vw, 28px);
-    padding-block: 24px;
-    border-bottom: 1px solid var(--rule);
-    color: inherit;
+  .js .evo .evo-open.is-in :is(.evo-h, .evo-lead) {
+    opacity: 1;
+    translate: none;
   }
-  .step-n {
-    font-size: clamp(22px, 2vw, 30px);
-    color: var(--muted);
+  .js .evo .evo-open.is-in .evo-lead {
+    transition-delay: 0.3s;
+  }
+
+  /* ---------- 2. the idea ---------- */
+  .evo .evo-idea {
+    padding-block: clamp(140px, 22vh, 260px);
+  }
+  .evo .idea-text {
+    max-width: 24ch;
+  }
+  .evo .idea-text .lw {
+    display: inline;
+  }
+  .js .evo .lw {
+    color: color-mix(in srgb, var(--fg) 22%, transparent);
     transition: color var(--duration-fast) var(--ease-standard);
   }
-  .step-text {
-    display: grid;
-    gap: 6px;
-  }
-  .step-body {
-    max-width: 44ch;
-    color: var(--muted);
-  }
-  .step-go {
-    align-self: center;
-    display: grid;
-    place-items: center;
-    opacity: 0;
-    translate: -6px 0;
-    transition:
-      opacity var(--duration-fast) var(--ease-standard),
-      translate var(--duration-moderate) var(--ease-emphasized);
-  }
-  /* Hover: the number takes the ink and the arrow comes in. */
-  .step:is(:hover, :focus-visible) .step-n {
+  .js .evo .lw.on {
     color: var(--fg);
   }
-  .step:is(:hover, :focus-visible) .step-go {
-    opacity: 1;
-    translate: 0 0;
+
+  /* ---------- the stages (3, 4, 6) ---------- */
+  /* Each step gets most of a screen of scroll; the stage holds meanwhile. */
+  .evo .scrolly {
+    height: calc(var(--steps) * 75svh + 100svh);
   }
-  .step:focus-visible {
-    outline-offset: 4px;
-  }
-  /* Where it ended up: the primary logo, sticks and all. */
-  .evo-end {
+  .evo .stage {
+    position: sticky;
+    top: var(--nav-height);
+    height: calc(100svh - var(--nav-height));
     display: flex;
-    justify-content: flex-end;
-    margin-top: clamp(96px, 12vw, 176px);
+    align-items: center;
   }
-  .evo-logo {
-    width: min(100%, 560px);
+  .evo .stage > .wrap {
+    width: 100%;
+  }
+  :root:not(.js) .evo .scrolly {
     height: auto;
   }
-  @media (prefers-reduced-motion: reduce) {
-    .step *,
-    .step-go {
-      transition: none;
+  :root:not(.js) .evo .stage {
+    position: static;
+    height: auto;
+    padding-block: clamp(96px, 14vw, 200px);
+  }
+  .evo .stage-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 40px clamp(40px, 7vw, 128px);
+    align-items: center;
+  }
+  .evo .stage-note {
+    max-width: 34ch;
+    margin-top: 20px;
+    color: var(--muted);
+  }
+  /* The steps as a quiet list; the current one in ink. */
+  .evo .steps-list {
+    display: grid;
+    gap: 6px;
+    margin-top: clamp(28px, 5vh, 48px);
+    color: color-mix(in srgb, var(--fg) 32%, transparent);
+  }
+  .evo .steps-list li {
+    transition: color var(--duration-moderate) var(--ease-standard);
+  }
+  .evo [data-step="0"] .steps-list li:nth-child(1),
+  .evo [data-step="1"] .steps-list li:nth-child(2),
+  .evo [data-step="2"] .steps-list li:nth-child(3),
+  .evo [data-step="3"] .steps-list li:nth-child(4),
+  .evo [data-step="4"] .steps-list li:nth-child(5) {
+    color: var(--fg);
+  }
+  /* Whatever is drawn for a step shows only while that step is current. */
+  .evo .scrolly [data-at] {
+    opacity: 0;
+    transition:
+      opacity var(--duration-moderate) var(--ease-standard),
+      translate 0.6s var(--ease-emphasized);
+  }
+  .evo [data-step="0"] [data-at="0"],
+  .evo [data-step="1"] [data-at="1"],
+  .evo [data-step="2"] [data-at="2"],
+  .evo [data-step="3"] [data-at="3"],
+  .evo [data-step="4"] [data-at="4"] {
+    opacity: 1;
+  }
+
+  /* ---------- 3. type ---------- */
+  .evo .type-art {
+    display: grid;
+    container-type: inline-size;
+  }
+  .evo .type-name {
+    grid-area: 1 / 1;
+    align-self: center;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    font-size: 14.5cqi;
+    line-height: 0.95;
+    color: var(--fg);
+  }
+  .evo .type-a {
+    padding-right: 1.2em;
+  }
+  .evo .type-final :global(.ud-logo),
+  .evo .type-final .ud-logo {
+    width: 100%;
+    height: auto;
+  }
+
+  /* ---------- 4. shapes ---------- */
+  .evo .morph {
+    position: relative;
+    justify-self: center;
+    width: min(100%, 62svh, 600px);
+    aspect-ratio: 1;
+  }
+  /* Every piece reads its place for the current step. */
+  .evo .shapes .m {
+    --x: var(--x3);
+    --y: var(--y3);
+    --w: var(--w3);
+    --h: var(--h3);
+    --r: var(--r3);
+    --t: var(--t3);
+    --o: var(--o3);
+    position: absolute;
+    left: calc(var(--x) * 1%);
+    top: calc(var(--y) * 1%);
+    width: max(1px, calc(var(--w) * 1%));
+    height: calc(var(--h) * 1%);
+    translate: -50% -50%;
+    rotate: calc(var(--t) * 1deg);
+    opacity: var(--o);
+    transition-property: left, top, width, height, rotate, opacity;
+    transition-duration: 0.8s;
+    transition-timing-function: var(--ease-emphasized);
+    /* A small ripple across the grid, left to right. */
+    transition-delay: calc(var(--i) * 22ms);
+  }
+  .evo .shapes[data-step="0"] .m {
+    --x: var(--x0); --y: var(--y0); --w: var(--w0); --h: var(--h0); --r: var(--r0); --t: var(--t0); --o: var(--o0);
+  }
+  .evo .shapes[data-step="1"] .m {
+    --x: var(--x1); --y: var(--y1); --w: var(--w1); --h: var(--h1); --r: var(--r1); --t: var(--t1); --o: var(--o1);
+  }
+  .evo .shapes[data-step="2"] .m {
+    --x: var(--x2); --y: var(--y2); --w: var(--w2); --h: var(--h2); --r: var(--r2); --t: var(--t2); --o: var(--o2);
+  }
+  /* The piece itself; it pivots on its foot when it falls. */
+  .evo .m-in {
+    position: absolute;
+    inset: 0;
+    background: var(--fg);
+    border-radius: calc(var(--r) * 1%);
+    transform-origin: 50% 100%;
+    transition:
+      border-radius 0.8s var(--ease-emphasized),
+      background-color var(--duration-moderate) var(--ease-standard),
+      rotate 0.7s cubic-bezier(0.55, 0, 0.3, 1);
+  }
+  .evo .shapes[data-step="0"] .odd .m-in {
+    background: var(--ud-mustard);
+  }
+  /* The last step: once the row has formed, the odd one tips over. */
+  .evo .shapes[data-step="3"] .odd .m-in {
+    rotate: 14deg;
+    transition-delay: 0s, 0s, 0.75s;
+  }
+  .evo .captions {
+    display: grid;
+    margin-top: clamp(24px, 4vh, 40px);
+  }
+  .evo .caption {
+    grid-area: 1 / 1;
+    translate: 0 8px;
+  }
+  .evo .caption .stage-note {
+    margin-top: 10px;
+  }
+  .evo [data-step="0"] .caption[data-at="0"],
+  .evo [data-step="1"] .caption[data-at="1"],
+  .evo [data-step="2"] .caption[data-at="2"],
+  .evo [data-step="3"] .caption[data-at="3"] {
+    translate: none;
+  }
+
+  /* ---------- 5. the detail ---------- */
+  /* The dot starts in the letters' ink and warms once it is in view. */
+  .evo .evo-detail {
+    padding-block: clamp(120px, 18vh, 220px);
+  }
+  .evo .detail-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 48px clamp(40px, 7vw, 128px);
+    align-items: end;
+  }
+  .evo .detail-art .ud-logo {
+    width: 100%;
+    height: auto;
+  }
+  .evo .detail-art .ud-logo-dot {
+    transition: stop-color 1.2s var(--ease-standard) 0.3s;
+  }
+  .js .evo .evo-detail:not(.is-in) .ud-logo-dot {
+    stop-color: var(--fg);
+  }
+
+  /* ---------- 6. color ---------- */
+  .evo .tile-wrap {
+    display: grid;
+    justify-self: center;
+    width: min(100%, 62svh, 600px);
+    aspect-ratio: 1;
+  }
+  .evo .tile {
+    grid-area: 1 / 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 11%;
+    border-radius: 4px;
+    background: var(--tile-bg);
+    --logo-fg: #faf9f6;
+    --logo-dot: var(--tile-dot);
+  }
+  .evo .tile .ud-logo {
+    width: 78%;
+    height: auto;
+  }
+
+  /* ---------- 7. the logo ---------- */
+  .evo .evo-end {
+    min-height: calc(100svh - var(--nav-height));
+    display: flex;
+    align-items: flex-end;
+    padding-block: clamp(96px, 14vh, 160px) clamp(56px, 10vh, 120px);
+  }
+  .evo .evo-end > .wrap {
+    width: 100%;
+  }
+  .evo .end-lines {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: clamp(48px, 9vh, 104px);
+  }
+  .evo .end-lines span {
+    width: 1px;
+    height: clamp(120px, 26vh, 300px);
+    background: currentColor;
+    transform-origin: 50% 100%;
+  }
+  .evo .end-lines .fall {
+    rotate: 14deg;
+  }
+  .evo .end-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 40px clamp(40px, 6vw, 112px);
+  }
+  .evo .end-text {
+    max-width: 30ch;
+  }
+  .evo .end-note {
+    margin-top: 14px;
+    color: var(--muted);
+  }
+  .evo .end-logo {
+    flex: none;
+    width: min(56%, 820px);
+    height: auto;
+  }
+  /* On arrival: the row rises left to right, one line falls, and the
+     words and the logo come in as it lands. */
+  .js .evo .evo-end .end-lines span {
+    scale: 1 0;
+  }
+  .js .evo .evo-end :is(.end-text, .end-logo) {
+    opacity: 0;
+  }
+  .js .evo .evo-end.is-in .end-lines span {
+    animation: evo-rise 0.7s var(--ease-emphasized) calc(0.1s + var(--x) * 0.3s) forwards;
+  }
+  .js .evo .evo-end.is-in .end-lines .fall {
+    rotate: 0deg;
+    animation:
+      evo-rise 0.7s var(--ease-emphasized) calc(0.1s + var(--x) * 0.3s) forwards,
+      evo-fall 0.7s cubic-bezier(0.55, 0, 0.3, 1) 0.85s forwards;
+  }
+  .js .evo .evo-end.is-in :is(.end-text, .end-logo) {
+    animation: evo-in 0.6s var(--ease-emphasized) 1.15s forwards;
+  }
+  .js .evo .evo-end.is-in .end-logo {
+    animation-delay: 1.05s;
+  }
+  @keyframes evo-rise {
+    to {
+      scale: 1 1;
     }
   }
+  @keyframes evo-fall {
+    to {
+      rotate: 14deg;
+    }
+  }
+  @keyframes evo-in {
+    from {
+      opacity: 0;
+      translate: 0 12px;
+    }
+    to {
+      opacity: 1;
+      translate: none;
+    }
+  }
+
+  /* Less motion: every step still changes, without the glide, and the
+     finale is in place from the start. */
+  @media (prefers-reduced-motion: reduce) {
+    .evo *,
+    .evo .m,
+    .evo .m-in,
+    .evo .ud-logo-dot {
+      transition: none !important;
+    }
+    .js .evo .evo-open :is(.evo-h, .evo-lead) {
+      opacity: 1;
+      translate: none;
+    }
+    .js .evo .evo-end .end-lines span,
+    .js .evo .evo-end.is-in .end-lines span {
+      animation: none;
+      scale: 1 1;
+    }
+    .js .evo .evo-end .end-lines .fall,
+    .js .evo .evo-end.is-in .end-lines .fall {
+      animation: none;
+      rotate: 14deg;
+    }
+    .js .evo .evo-end :is(.end-text, .end-logo) {
+      animation: none;
+      opacity: 1;
+    }
+  }
+
   @media (max-width: 820px) {
-    .evo-grid {
+    .evo .stage-grid,
+    .evo .detail-grid {
       grid-template-columns: 1fr;
     }
-    .evo-intro {
-      position: static;
+    /* The art first, the words under it, both on one screen. */
+    .evo .stage-grid > :last-child {
+      order: -1;
     }
-    .step-go {
+    .evo .morph,
+    .evo .tile-wrap {
+      width: min(100%, 40svh);
+    }
+    .evo .type-art {
+      width: min(100%, 52svh);
+      justify-self: center;
+    }
+    .evo .steps-list {
       display: none;
     }
-    .step {
-      grid-template-columns: 44px 1fr;
+    .evo .stage-note {
+      margin-top: 12px;
+    }
+    .evo .end-lines span:nth-child(even) {
+      display: none;
+    }
+    .evo .end-foot {
+      flex-direction: column-reverse;
+      align-items: stretch;
+    }
+    .evo .end-logo {
+      width: 100%;
     }
   }
 </style>

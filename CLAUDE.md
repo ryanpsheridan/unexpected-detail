@@ -37,7 +37,7 @@ Only when Ryan says the site goes public:
 
 1. Set `SITE_PRIVATE` to `false`.
 2. Narrow the `X-Robots-Tag` header in `vercel.json` to the review pages
-   (`/concept`, `/evolution`, `/round-1`, `/round-2`), which stay private for good. They
+   (`/concept`, `/round-1`, `/round-2`), which stay private for good. They
    also pass `noindex` to the layout, so they stay out of search either way.
 3. Add a sitemap that lists only the public pages.
 
@@ -47,15 +47,15 @@ Only when Ryan says the site goes public:
 - `/contact`: the contact form (a prototype until a form service is chosen).
 - `/episodes`: the episode list (placeholders), hidden from the nav until
   there are episodes, and `noindex`.
-- `/evolution`: Brand evolution, one row per round, each linking to where
-  it lives, ending on the final logo.
+- `/evolution`: Brand evolution, a front-facing brand story told on the
+  scroll (type, shapes, the detail, color, then the logo). It never links
+  to the working rounds.
 - `/concept`: the final brand identity.
 - `/round-2`: round 06, the identity presentation with its live editor.
 - `/round-1`: rounds 01 to 05 of the identity exploration.
 
 The nav (`src/components/Nav.astro`) links Home, Contact, Concept and Brand
-evolution. The rounds are linked from the evolution page and the foot of the
-concept page. The footer carries a small "Designed by Ryan Sheridan Studio"
+evolution. The rounds are linked only from the foot of the concept page. The footer carries a small "Designed by Ryan Sheridan Studio"
 credit linking to https://ryansheridan.studio/.
 
 ## Design direction for the site
@@ -83,7 +83,7 @@ From Ryan, and the November 2026 review with Marcy:
   footer. In the nav, the footer and the home hero it is drawn `bare`,
   without the falling line (the client, December 2026: the sticks belong
   to the brand, not the logo there); the full artwork stays on the
-  evolution and concept pages. The favicon is the artwork's i; `og.png` is rendered from
+  evolution page's finale and the concept page. The favicon is the artwork's i; `og.png` is rendered from
   `logo-light-color.svg`. (`<Wordmark lines />` remains only on the
   concept and round pages, which show the construction.)
 - Motion: one system on the duration and easing tokens (see the note in
@@ -99,9 +99,12 @@ From Ryan, and the November 2026 review with Marcy:
 - The home page, condensed in December 2026: a hero after the concept
   page's opening (the line row, then the headline bottom left and the bare
   logo large on the right), "A podcast built around...", the energy
-  section with all four traits in one view, Marcy's panel (her car photo,
-  then a row of four behind-the-scenes shots from `public/photos/`, all
-  from the client's December 2026 set), and the dark close. The
+  section with all four traits in one view, Marcy's panel (her car photo),
+  a full-screen band where her behind-the-scenes photos replace one
+  another with the scroll, and the dark close with the beach shoot far
+  behind it. Photos are in `public/photos/`, from the client's December
+  2026 set, each in a wide crop and a tall one for phones. Use the photos
+  as grounds and moments, not as galleries. The
   handoff and episode list were removed. Scroll-linked effects
   never pin the page in a way that feels like the scroll stopped.
 - Product facts, audience and voice live in `PRODUCT.md`.
