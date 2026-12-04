@@ -11,6 +11,9 @@
      by word as the page scrolls (the home page's closing-line pattern).
   3. Type: the name passes through the faces we tried and lands on the
      Gloock artwork.
+  3b. Alignment: the two lines glide between the alignments tried in round
+     one, beside the home page's stepped list, and the artwork lands on
+     the last, the stagger to the right.
   4. Shapes: fifteen pieces move from one pattern to the next with the
      scroll (dots, a missing dot, a turned square) and end as the row of
      lines. The odd one out in every pattern is the line that falls. The
@@ -48,6 +51,39 @@ const faces = [
   { name: "DM Serif Display", css: "font-family:'DM Serif Display',serif;letter-spacing:-.015em" },
 ];
 const typeSteps = faces.length + 1;
+
+// The alignments explored in round one (round-1.astro), ending on the
+// stagger to the right that the artwork uses. Each places the two lines
+// on the stage: x is 0 (left), 0.5 (center) or 1 (right), and dx nudges a
+// line along by that many em.
+const alignSteps = [
+  {
+    h: "Centered stack",
+    b: "The two words stacked on one center line, the way the first deck set them.",
+    u: { x: 0.5, dx: 0 },
+    d: { x: 0.5, dx: 0 },
+  },
+  {
+    h: "Stagger",
+    b: "The second line steps right, so the stack reads like a turn in the road.",
+    u: { x: 0, dx: 0 },
+    d: { x: 0, dx: 1.6 },
+  },
+  {
+    h: "Stagger, reversed",
+    b: "The same step, taken the other way: “unexpected” sits inset and “detail” comes back to the left edge.",
+    u: { x: 0, dx: 1.1 },
+    d: { x: 0, dx: 0 },
+  },
+  {
+    h: "Stagger, right",
+    b: "Turned to the right edge, with “detail” stepping past “unexpected”. It leaves open space beside “detail”, and that is where the falling line sits.",
+    u: { x: 1, dx: -1.2 },
+    d: { x: 1, dx: 0 },
+  },
+];
+const alignVars = (line: "u" | "d") =>
+  alignSteps.flatMap((s, k) => [`--x${k}:${s[line].x}`, `--dx${k}:${s[line].dx}`]).join(";");
 
 /*
   The shapes: fifteen pieces on a 100 by 100 stage, positioned by their
@@ -152,6 +188,32 @@ const fontsHref =
             <div class="type-name type-final" data-at={faces.length}>
               <Logo bare label="" />
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3b. Alignment: the two lines glide between the alignments tried,
+         then the artwork itself lands -->
+    <section
+      class="scrolly aligns"
+      data-steps={alignSteps.length}
+      data-step={alignSteps.length - 1}
+      style={`--steps:${alignSteps.length}`}
+      aria-labelledby="align-h"
+    >
+      <div class="stage">
+        <div class="wrap stage-grid">
+          <div class="stage-copy">
+            <h2 id="align-h" class="t-h3 chap-h">The alignment</h2>
+            <StepList class="shape-list" size="h5" items={alignSteps} />
+          </div>
+          <div class="align-art" aria-hidden="true">
+            <p class="align-name">
+              <span class="al" style={alignVars("u")}>unexpected</span>
+              <span class="al" style={alignVars("d")}>detail</span>
+            </p>
+            <div class="align-final"><Logo label="" /></div>
           </div>
         </div>
       </div>
@@ -458,9 +520,12 @@ const fontsHref =
     display: grid;
     container-type: inline-size;
   }
+  /* Each face is centered on the stage, so the faces sit centered on
+     each other as they change rather than shifting along a right edge. */
   .evo .type-name {
     grid-area: 1 / 1;
     align-self: center;
+    justify-self: center;
     display: flex;
     flex-direction: column;
     align-items: flex-end;
@@ -471,10 +536,81 @@ const fontsHref =
   .evo .type-a {
     padding-right: 1.2em;
   }
+  /* The artwork fills the stage (a fit-content box would collapse). */
+  .evo .type-final {
+    justify-self: stretch;
+  }
   .evo .type-final :global(.ud-logo),
   .evo .type-final .ud-logo {
     width: 100%;
     height: auto;
+  }
+
+  /* ---------- 3b. alignment ---------- */
+  /* The name in Gloock at the artwork's scale. Each line sits at x across
+     the stage (0 left, 1 right), pulled back by its own width times x so
+     it never overhangs, then nudged by dx em; all of it glides. */
+  .evo .align-art {
+    display: grid;
+    container-type: inline-size;
+  }
+  .evo .align-name,
+  .evo .align-final {
+    grid-area: 1 / 1;
+    align-self: center;
+  }
+  .evo .align-name {
+    font-family: "Gloock", Georgia, serif;
+    font-size: 14.5cqi;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    color: var(--fg);
+    transition: opacity var(--duration-moderate) var(--ease-standard);
+  }
+  .evo .al {
+    --x: var(--x3);
+    --dx: var(--dx3);
+    position: relative;
+    display: block;
+    width: fit-content;
+    left: calc(var(--x) * 100%);
+    translate: calc(var(--x) * -100% + var(--dx) * 1em) 0;
+    transition:
+      left 0.8s var(--ease-emphasized),
+      translate 0.8s var(--ease-emphasized);
+  }
+  .evo .al + .al {
+    transition-delay: 0.06s;
+  }
+  .evo .aligns[data-step="0"] .al {
+    --x: var(--x0);
+    --dx: var(--dx0);
+  }
+  .evo .aligns[data-step="1"] .al {
+    --x: var(--x1);
+    --dx: var(--dx1);
+  }
+  .evo .aligns[data-step="2"] .al {
+    --x: var(--x2);
+    --dx: var(--dx2);
+  }
+  /* On the last step the set type gives way to the artwork, once the
+     lines have glided into its stagger. */
+  .evo .align-final {
+    opacity: 0;
+    transition: opacity var(--duration-moderate) var(--ease-standard);
+  }
+  .evo .align-final .ud-logo {
+    width: 100%;
+    height: auto;
+  }
+  .evo .aligns[data-step="3"] .align-final {
+    opacity: 1;
+    transition-delay: 0.7s;
+  }
+  .evo .aligns[data-step="3"] .align-name {
+    opacity: 0;
+    transition-delay: 0.7s;
   }
 
   /* ---------- 4. shapes ---------- */
@@ -629,7 +765,7 @@ const fontsHref =
     .evo .tile-wrap {
       width: min(100%, 40svh);
     }
-    .evo .type-art {
+    .evo :is(.type-art, .align-art) {
       width: min(100%, 52svh);
       justify-self: center;
     }

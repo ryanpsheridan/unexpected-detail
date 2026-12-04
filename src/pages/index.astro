@@ -10,8 +10,8 @@
      headline and a short line sit bottom left and the logo, without its
      sticks, sits large on the right. As the page scrolls, "flips" turns
      over like a card and the page turns light at the same pace. Nothing pins.
-  2. "A podcast built around what rarely makes the final edit." arrives
-     word by word, a rule draws across beneath it, and the note settles
+  2. "A podcast built around what rarely makes the final edit." lights
+     from a faint grey to full ink word by word, a rule draws across beneath it, and the note settles
      under its right end.
   3. A floating dark panel (after berryreader.com) that opens to full width
      and stays open: "The best stories never make the bio.", then a held
@@ -64,8 +64,9 @@ const traits = [
 // the current item).
 const story = [
   {
-    src: "/photos/marcy-car.webp",
-    alt: "Marcy in the driver’s seat of her car",
+    src: "/photos/story-couch.webp",
+    alt: "Marcy and a friend relaxing on a leather couch backstage",
+    pos: "46% 50%",
     h: "Side conversations",
     b: "What stayed with Marcy wasn’t the credits. It was the side conversations, the stories people tell once the formal part is over.",
   },
@@ -165,7 +166,7 @@ const story = [
             <StepList items={story} />
             <div class="host-photo">
               <div class="story-imgs">
-                {story.map((p, k) => <img src={p.src} width="944" height="1108" alt={p.alt} loading="lazy" data-at={k} />)}
+                {story.map((p, k) => <img src={p.src} width="944" height="1108" alt={p.alt} loading="lazy" data-at={k} style={p.pos ? `object-position:${p.pos}` : undefined} />)}
               </div>
             </div>
           </div>
@@ -542,13 +543,14 @@ const story = [
   .home .frame-h {
     max-width: 16ch;
   }
+  /* The headline is there from the start in a faint trace of the ink,
+     and turns to full ink a few words at a time as the stage holds (the
+     same light as the closing line). Color only: nothing moves. */
   .home .frame-h .w {
-    /* This word's own progress. */
-    --l: clamp(0, calc(var(--wp) * (var(--n) + 1) - var(--i)), 1);
+    --l: clamp(0, (var(--wp) * (var(--n) + 3) - var(--i)) / 3, 1);
     display: inline-block;
     margin-right: 0.22em;
-    opacity: var(--l);
-    translate: 0 calc((1 - var(--l)) * 0.3em);
+    color: color-mix(in srgb, var(--fg) calc(18% + var(--l) * 82%), transparent);
   }
   /* Then a rule draws across under the headline, left to right... */
   .home .frame-rule {

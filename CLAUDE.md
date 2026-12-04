@@ -52,7 +52,10 @@ Only when Ryan says the site goes public:
   with the title, a drawn rule and the idea lighting up word by word; the
   shapes chapter uses the home page's stepped list (`StepList.astro`),
   and its row of lines arrives upright and falls on one more step of
-  scroll. It ends on the home page's close (`Close.astro`). It never links
+  scroll. After the type (the faces centered on each other) comes the
+  alignment: the alignments tried in round one, the two lines gliding
+  between them, landing on the artwork. It ends on the home page's close
+  (`Close.astro`). It never links
   to the working rounds.
 - `/concept`: the final brand identity.
 - `/round-2`: round 06, the identity presentation with its live editor.
