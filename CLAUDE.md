@@ -102,24 +102,34 @@ From Ryan, and the November 2026 review with Marcy:
 - The site's dark surface is `#241F1C`: the brand charcoal, a touch darker
   and warmer. The home page opens dark, flips light at "Curiosity flips the
   frame", and turns dark again behind the host panel for the rest of the page.
-- The home page, condensed and reordered in December 2026. In order: the
-  hero, dark, after the concept page's opening (the line row, then the
-  headline bottom left and the bare logo large on the right, over the
-  road at dusk far behind, as the beach is behind the close); "A podcast
-  built around..." on paper, one held stage with two beats: the line
-  arrives word by word, the rule draws, the note settles; then the line
-  leaves word by word and "Smart. Warm. A little offbeat." arrives the
-  same way over the same rule, with the four traits lighting in row by
-  row where the note was; "The best stories never make the bio." on a floating dark
-  panel that opens to full width, with a held stage (the words on the
-  container edge, a stepper of four short hairlines (the current
-  one white, the rest faint) outside the container in the margin left of
-  them, and four photos of Marcy on the right, changing together), behind which the page turns dark and stays dark (Ryan: no
-  flip back to paper before the footer); and the dark close, with the
-  beach shoot far behind it. Photos are in `public/photos/`, from the
-  client's December 2026 set. Use the photos as grounds and moments, not
-  as galleries. The handoff and episode list were removed. Scroll-linked
-  effects never pin the page in a way that feels like the scroll stopped.
+- The home page, condensed and reordered in December 2026, then refined
+  in a design pass the same month. In order: the hero, dark, after the
+  concept page's opening (the line row, then the headline bottom left at
+  H1 on three lines, "Curiosity / flips / the frame.", so the flip is
+  the largest thing moving, with a link down to the list; the bare logo
+  large on the right on the same foot; the road at dusk far behind, as
+  the beach is behind the close); "A podcast built around..." on paper,
+  one held stage with two beats (the only pinned stage on the page): the
+  line starts arriving word by word as the section slides in, the rule
+  draws, the note settles; then the line leaves word by word and
+  "Smart. Warm. A little offbeat." arrives the same way over the same
+  rule, with the four traits lighting in row by row; "The best stories
+  never make the bio." on a floating dark panel that opens to full
+  width, laid out as an editorial spread with nothing pinned: the car
+  portrait is the anchor beside the heading and the line about the side
+  conversations, the soundstage and the pages by the water follow
+  staggered with their lines, and the panel's last sentence sits beside
+  the rooftop; behind it the page turns dark and stays dark (Ryan: no
+  flip back to paper before the footer); the handoff in the same panel
+  (the copy approved for the first home page: one hairline, three stops,
+  the i's dot carrying the question along it with the scroll); and the
+  dark close, with the launch line (first episode December 2026, Apple
+  Podcasts, Spotify, YouTube), the list and the share link, and the
+  beach shoot far behind the close and the footer together. Photos are
+  in `public/photos/`, from the client's December 2026 set. Use the
+  photos as grounds and moments, not as galleries. The episode list stays
+  off the home page until there are episodes. Scroll-linked effects
+  never pin the page in a way that feels like the scroll stopped.
 - The footer: the bare logo, then "Designed by Ryan Sheridan Studio"
   (linking to https://ryansheridan.studio/start-a-project) where the
   tagline used to be, where to listen, and the handle.
