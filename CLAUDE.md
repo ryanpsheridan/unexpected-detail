@@ -104,10 +104,11 @@ From Ryan, and the November 2026 review with Marcy:
   hero, dark, after the concept page's opening (the line row, then the
   headline bottom left and the bare logo large on the right, over the
   road at dusk far behind, as the beach is behind the close); "A podcast
-  built around..." on paper, whose second half, on the same paper, is how
-  the show feels ("Smart. Warm. A little offbeat." smaller on the left,
-  the four traits as a ruled list on the right, one opacity fade, no
-  line drawing); "The best stories never make the bio." on a floating dark
+  built around..." on paper, one held stage with two beats: the line
+  arrives word by word, the rule draws, the note settles; then the line
+  leaves word by word and "Smart. Warm. A little offbeat." arrives the
+  same way over the same rule, with the four traits lighting in row by
+  row where the note was; "The best stories never make the bio." on a floating dark
   panel that opens to full width, with a held stage (a vertical stepper in
   the margin, the words, and four photos of Marcy on the right, changing
   together), behind which the page turns dark and stays dark (Ryan: no
