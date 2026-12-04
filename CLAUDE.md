@@ -82,8 +82,9 @@ From Ryan, and the November 2026 review with Marcy:
   own colors. It sits top left in the nav (180px wide, one size, no shrink on scroll) and leads the
   footer. The nav is frosted on the public site (a see-through wash of the
   ground with a blur behind it, no solid bar), and clear at the top of the
-  page, the wash and blur coming in over the first 160px of scroll, so
-  the home hero's photo runs up behind the logo and nothing snaps; over any section marked
+  page, the wash and blur coming in over 160px of scroll so nothing
+  snaps; on the home page it holds clear until the hero's flip to light
+  is done (`data-nav-clear="0.6"`), so no bar ever shows over the photo; over any section marked
   `data-tone="dark"` it switches to the dark wash and light ink by itself
   (`Nav.astro`). In the nav, the footer and the home hero it is drawn `bare`,
   without the falling line (the client, December 2026: the sticks belong
@@ -111,8 +112,9 @@ From Ryan, and the November 2026 review with Marcy:
   same way over the same rule, with the four traits lighting in row by
   row where the note was; "The best stories never make the bio." on a floating dark
   panel that opens to full width, with a held stage (the words on the
-  container edge, a white stepper outside the container in the margin
-  left of them, and four photos of Marcy on the right, changing together), behind which the page turns dark and stays dark (Ryan: no
+  container edge, a stepper of four short hairlines (the current
+  one white, the rest faint) outside the container in the margin left of
+  them, and four photos of Marcy on the right, changing together), behind which the page turns dark and stays dark (Ryan: no
   flip back to paper before the footer); and the dark close, with the
   beach shoot far behind it. Photos are in `public/photos/`, from the
   client's December 2026 set. Use the photos as grounds and moments, not
