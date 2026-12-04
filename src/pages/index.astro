@@ -666,10 +666,8 @@ const story = [
   :root:not(.js) .home .float {
     --fi: 1;
   }
-  /* Content keeps clear of the clipped edge even before the panel opens. */
-  .home .float-panel .wrap {
-    padding-inline: calc(var(--gutter) + clamp(20px, 4vw, 64px));
-  }
+  /* The panel's content sits on the container's own edge, like the rest
+     of the page. */
   .home .host-h {
     max-width: 16ch;
   }
@@ -696,10 +694,12 @@ const story = [
     height: auto;
     padding-block: clamp(56px, 8vw, 112px);
   }
-  /* Stepper in the margin, the words, then the photo on the right. */
+  /* The words on the container edge, the photo on the right, and the
+     stepper outside the container, in the margin left of the words. */
   .home .host-grid {
+    position: relative;
     display: grid;
-    grid-template-columns: auto minmax(0, 6fr) minmax(0, 5fr);
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
     gap: 32px clamp(32px, 5vw, 96px);
     align-items: center;
   }
@@ -729,11 +729,13 @@ const story = [
 
   /* The stepper: a hairline rail with a stop per slide. An ink line fills
      down to the current stop; stops passed are ink, the current one is
-     the brand's dot (Butter on the dark panel, a small graphic), the rest
-     are open. */
+     ink and a touch larger, the rest are open. All white on the panel. */
   .home .stepper {
     --sp: 0;
-    position: relative;
+    position: absolute;
+    top: 50%;
+    left: calc(var(--gutter) / 2 - 5.5px);
+    translate: 0 -50%;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -770,7 +772,8 @@ const story = [
     background: var(--bg);
     transition:
       background-color var(--duration-moderate) var(--ease-standard),
-      border-color var(--duration-moderate) var(--ease-standard);
+      border-color var(--duration-moderate) var(--ease-standard),
+      scale var(--duration-moderate) var(--ease-standard);
   }
   .home .story[data-step="1"] .stepper li:nth-child(-n + 1),
   .home .story[data-step="2"] .stepper li:nth-child(-n + 2),
@@ -782,8 +785,9 @@ const story = [
   .home .story[data-step="1"] .stepper li:nth-child(2),
   .home .story[data-step="2"] .stepper li:nth-child(3),
   .home .story[data-step="3"] .stepper li:nth-child(4) {
-    background: var(--dot);
-    border-color: var(--dot);
+    background: var(--fg);
+    border-color: var(--fg);
+    scale: 1.27;
   }
 
   /* One slide at a time: the current photo fades over the last and
@@ -949,6 +953,10 @@ const story = [
       width: min(100%, calc((100svh - var(--nav-height) - 280px) * 944 / 1108));
     }
     .home .stepper {
+      position: relative;
+      top: auto;
+      left: auto;
+      translate: none;
       order: 1;
       flex-direction: row;
       width: 120px;

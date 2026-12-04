@@ -55,7 +55,10 @@ const here = Astro.url.pathname.replace(/\/$/, "") || "/";
     display: flex;
     align-items: center;
     padding: 0 var(--page-padding, clamp(16px, 4.4vw, 64px));
-    background: var(--nav-bg, #faf9f6);
+    /* The wash comes in with the scroll (--nav-a, 0 at the top of the
+       page to 1 a short way down), so the nav is clear over the opening
+       and never snaps to a bar. The blur follows it, set by the script. */
+    background: color-mix(in srgb, var(--nav-bg, #faf9f6) calc(var(--nav-a, 1) * 100%), transparent);
     -webkit-backdrop-filter: var(--nav-blur, none);
     backdrop-filter: var(--nav-blur, none);
     color: var(--nav-fg, var(--color-text));
@@ -135,15 +138,6 @@ const here = Astro.url.pathname.replace(/\/$/, "") || "/";
     --logo-dot: #eeca57;
   }
 
-  /* At the top of the page there is nothing to read past: no wash, no
-     blur, so the opening (the home page's photo) runs up behind the logo.
-     The frosted wash comes back once the page scrolls. */
-  .site-nav.at-top {
-    background: transparent;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-
   /* Open, the nav takes the menu's colors so the close button reads. */
   :global(body.menu-open) .site-nav {
     background: var(--color-bg);
@@ -216,12 +210,20 @@ const here = Astro.url.pathname.replace(/\/$/, "") || "/";
     document.body.style.overflow = open ? "hidden" : "";
   }
 
-  // Clear at the top of the page, frosted once it scrolls.
+  // Clear at the top of the page; the wash and its blur come in together
+  // over the first 160px of scroll, following it both ways.
   const navEl = document.querySelector<HTMLElement>(".site-nav")!;
+  const blurs = getComputedStyle(navEl).backdropFilter.includes("blur");
   let topQueued = false;
   const checkTop = () => {
     topQueued = false;
-    navEl.classList.toggle("at-top", scrollY < 8);
+    const a = Math.min(1, Math.max(0, scrollY / 160));
+    navEl.style.setProperty("--nav-a", a.toFixed(3));
+    if (blurs) {
+      const blur = a > 0 ? `blur(${(a * 14).toFixed(1)}px)` : "none";
+      navEl.style.backdropFilter = blur;
+      navEl.style.setProperty("-webkit-backdrop-filter", blur);
+    }
   };
   addEventListener(
     "scroll",
