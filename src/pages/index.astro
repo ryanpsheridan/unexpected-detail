@@ -31,6 +31,7 @@
   No gold text. Butter is the dot on dark; Mustard (#B8890F, 3:1 on
   paper) is the dot and the graphic accent on light.
 */
+import StepList from "../components/StepList.astro";
 import Layout from "../layouts/Layout.astro";
 import Logo from "../components/Logo.astro";
 import SiteFooter from "../components/SiteFooter.astro";
@@ -166,18 +167,7 @@ const story = [
       <div class="story" id="story" data-step="0" style={`--n:${story.length}`}>
         <div class="story-stage">
           <div class="wrap host-grid">
-            <ol class="story-list">
-              {
-                story.map((p, k) => (
-                  <li class="story-item" data-at={k}>
-                    <h3 class="t-h3 story-h">{p.h}</h3>
-                    <div class="story-b">
-                      <p class="t-m">{p.b}</p>
-                    </div>
-                  </li>
-                ))
-              }
-            </ol>
+            <StepList items={story} />
             <div class="host-photo">
               <div class="story-imgs">
                 {story.map((p, k) => <img src={p.src} width="944" height="1108" alt={p.alt} loading="lazy" data-at={k} />)}
@@ -776,55 +766,6 @@ const story = [
     gap: 32px clamp(32px, 5vw, 96px);
     align-items: center;
   }
-  .home .story-list {
-    display: grid;
-    gap: clamp(20px, 2.4vw, 32px);
-    max-width: 24rem;
-  }
-  .home .story-b > p {
-    max-width: 36ch;
-  }
-  .home .story-h {
-    color: color-mix(in srgb, var(--fg) 42%, transparent);
-    transition: color var(--duration-moderate) var(--ease-standard);
-  }
-  /* The rest of the line opens under its lead: a grid row that grows
-     from nothing to its height, with the words fading in as it does. */
-  .home .story-b {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 0.6s var(--ease-emphasized);
-  }
-  .home .story-b > p {
-    min-height: 0;
-    overflow: hidden;
-    color: color-mix(in srgb, var(--fg) 78%, transparent);
-    opacity: 0;
-    transition: opacity 0.5s var(--ease-standard);
-  }
-  .home .story-b > p::before {
-    content: "";
-    display: block;
-    height: 12px;
-  }
-  /* The current line: its lead in full ink, the rest open. Without
-     script, every line is open. */
-  .home .story[data-step="0"] [data-at="0"],
-  .home .story[data-step="1"] [data-at="1"],
-  .home .story[data-step="2"] [data-at="2"],
-  .home .story[data-step="3"] [data-at="3"],
-  :root:not(.js) .home .story-item {
-    & .story-h {
-      color: var(--fg);
-    }
-    & .story-b {
-      grid-template-rows: 1fr;
-    }
-    & .story-b > p {
-      opacity: 1;
-      transition-delay: 0.12s;
-    }
-  }
   .home .host-photo {
     justify-self: end;
     width: min(100%, 440px, calc((100svh - var(--nav-height) - 96px) * 944 / 1108));
@@ -977,10 +918,6 @@ const story = [
     .js .home .story-imgs img[data-at] {
       scale: none;
     }
-    .home .story-b,
-    .home .story-b > p {
-      transition: none;
-    }
     .js .home .feel :is(#feel-h > span, .feel-note, .trait > *),
     .js .home .host-h > span {
       translate: none;
@@ -1018,22 +955,12 @@ const story = [
     .home .story-imgs img {
       aspect-ratio: 4 / 3;
     }
-    .home .story-list,
-    .home .story-b > p {
-      max-width: none;
-    }
-    .home .story-list {
-      gap: 14px;
-    }
     /* The close fills the screen. */
     .home .yours {
       min-height: 100svh;
       display: grid;
       align-content: center;
       padding-block: clamp(96px, 14vw, 160px);
-    }
-    .home .story-b > p::before {
-      height: 8px;
     }
     .home .trait {
       grid-template-columns: 1fr;

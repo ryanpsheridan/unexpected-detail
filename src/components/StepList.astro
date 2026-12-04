@@ -1,0 +1,103 @@
+---
+/*
+  A stepped list, after empathy.com: short headings in a column, where the
+  current one is in full ink and opens to its line while the rest wait
+  dimmed. Used by the home page's "The best stories never make the bio."
+  and the evolution page's shapes.
+
+  The list doesn't track anything itself: the nearest ancestor carrying
+  data-step="k" (set by the page's scroll script, 0 to 4) marks item k as
+  current. Without script every item is open.
+
+  size picks the headings' step on the type scale: h3 where the list leads
+  its section, h4 where a section heading sits above it.
+*/
+interface Props {
+  items: { h: string; b: string }[];
+  size?: "h3" | "h4";
+  class?: string;
+}
+const { items, size = "h3", class: cls } = Astro.props;
+---
+
+<ol class:list={["step-list", cls]}>
+  {
+    items.map((p, k) => (
+      <li class="step-item" data-at={k}>
+        <h3 class={`t-${size} step-h`}>{p.h}</h3>
+        <div class="step-b">
+          <p class="t-m">{p.b}</p>
+        </div>
+      </li>
+    ))
+  }
+</ol>
+
+<style is:global>
+  .site .step-list {
+    display: grid;
+    gap: clamp(20px, 2.4vw, 32px);
+    max-width: 24rem;
+  }
+  .site .step-h {
+    color: color-mix(in srgb, var(--fg) 42%, transparent);
+    transition: color var(--duration-moderate) var(--ease-standard);
+  }
+  /* The line opens under its heading: a grid row that grows from nothing
+     to its height, with the words fading in as it does. */
+  .site .step-b {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.6s var(--ease-emphasized);
+  }
+  .site .step-b > p {
+    min-height: 0;
+    max-width: 36ch;
+    overflow: hidden;
+    color: color-mix(in srgb, var(--fg) 78%, transparent);
+    opacity: 0;
+    transition: opacity 0.5s var(--ease-standard);
+  }
+  .site .step-b > p::before {
+    content: "";
+    display: block;
+    height: 12px;
+  }
+  /* The current item, and every item without script. */
+  .site [data-step="0"] .step-item[data-at="0"],
+  .site [data-step="1"] .step-item[data-at="1"],
+  .site [data-step="2"] .step-item[data-at="2"],
+  .site [data-step="3"] .step-item[data-at="3"],
+  .site [data-step="4"] .step-item[data-at="4"],
+  :root:not(.js) .site .step-item {
+    & .step-h {
+      color: var(--fg);
+    }
+    & .step-b {
+      grid-template-rows: 1fr;
+    }
+    & .step-b > p {
+      opacity: 1;
+      transition-delay: 0.12s;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .site .step-b,
+    .site .step-b > p {
+      transition: none;
+    }
+  }
+  /* Phones: full width, a little tighter. */
+  @media (max-width: 820px) {
+    .site .step-list,
+    .site .step-b > p {
+      max-width: none;
+    }
+    .site .step-list {
+      gap: 14px;
+    }
+    .site .step-b > p::before {
+      height: 8px;
+    }
+  }
+</style>

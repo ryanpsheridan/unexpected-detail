@@ -48,7 +48,9 @@ Only when Ryan says the site goes public:
 - `/episodes`: the episode list (placeholders), hidden from the nav until
   there are episodes, and `noindex`.
 - `/evolution`: Brand evolution, a front-facing brand story told on the
-  scroll (type, shapes, the detail, color, then the logo). It never links
+  scroll (type, shapes, the detail, color, then the logo). It opens dark
+  with the title, a drawn rule and the idea lighting up word by word; the
+  shapes chapter uses the home page's stepped list (`StepList.astro`). It never links
   to the working rounds.
 - `/concept`: the final brand identity.
 - `/round-2`: round 06, the identity presentation with its live editor.

@@ -6,13 +6,16 @@
   linked from the nav.
 
   The story, top to bottom:
-  1. Dark. "How unexpected detail found its shape."
-  2. The idea, lit word by word with the scroll.
+  1. Dark, held for a moment: "How unexpected detail found its shape."
+     rises in, a rule draws under it, and the idea beneath lights up word
+     by word as the page scrolls (the home page's closing-line pattern).
   3. Type: the name passes through the faces we tried and lands on the
      Gloock artwork.
   4. Shapes: fifteen pieces move from one pattern to the next with the
      scroll (dots, a missing dot, a turned square) and end as the row of
-     lines. The odd one out in every pattern is the line that falls.
+     lines. The odd one out in every pattern is the line that falls. The
+     words are the home page's stepped list (StepList): the current
+     pattern lit and open, the rest dimmed.
   5. The detail: the dot of the i warms to Butter as it comes into view.
   6. Color: a tile moves through the palettes we explored and settles on
      Charcoal & Butter.
@@ -27,6 +30,7 @@
 import Layout from "../layouts/Layout.astro";
 import Logo from "../components/Logo.astro";
 import SiteFooter from "../components/SiteFooter.astro";
+import StepList from "../components/StepList.astro";
 import "../styles/site.css";
 
 const ideaWords =
@@ -102,23 +106,22 @@ const fontsHref =
 >
   <link rel="stylesheet" href={fontsHref} />
   <main id="main" class="site evo">
-    <!-- 1. Opening -->
-    <section class="evo-open on-dark" data-tone="dark" aria-labelledby="evo-h">
-      <div class="wrap">
-        <h1 id="evo-h" class="t-display evo-h">How unexpected detail found its shape.</h1>
-        <p class="t-l evo-lead">
-          The story of an identity for a podcast about everything that never makes the bio: the type, the
-          shapes, the detail and the color.
-        </p>
-      </div>
-    </section>
-
-    <!-- 2. The idea -->
-    <section class="evo-idea" aria-label="The idea">
-      <div class="wrap">
-        <p class="t-h2 idea-text" id="idea" aria-label={ideaWords.join(" ")}>
-          {ideaWords.map((w) => <span class="lw" aria-hidden="true">{w} </span>)}
-        </p>
+    <!-- 1. Opening: the title, a rule, and the idea lighting up -->
+    <section class="evo-open on-dark" id="open" data-tone="dark" aria-labelledby="evo-h">
+      <div class="open-stage">
+        <div class="wrap open-grid">
+          <h1 id="evo-h" class="t-h1 evo-h">How unexpected detail found its shape.</h1>
+          <span class="open-rule" aria-hidden="true"></span>
+          <p class="t-h4 idea-text" id="idea" aria-label={ideaWords.join(" ")} style={`--n:${ideaWords.length}`}>
+            {
+              ideaWords.map((w, i) => (
+                <>
+                  <span class="lw" style={`--i:${i}`} aria-hidden="true">{w}</span>{" "}
+                </>
+              ))
+            }
+          </p>
+        </div>
       </div>
     </section>
 
@@ -127,7 +130,7 @@ const fontsHref =
       <div class="stage">
         <div class="wrap stage-grid">
           <div class="stage-copy">
-            <h2 id="type-h" class="t-h3">The type</h2>
+            <h2 id="type-h" class="t-h3 chap-h">The type</h2>
             <p class="t-l stage-note">
               Lowercase, soft and minimal, and still clear in a square the size of a thumbnail. We set the
               name in a handful of faces before one felt like the show.
@@ -159,17 +162,8 @@ const fontsHref =
       <div class="stage">
         <div class="wrap stage-grid">
           <div class="stage-copy">
-            <h2 id="shape-h" class="t-h3">The shapes</h2>
-            <div class="captions">
-              {
-                shapeSteps.map((s, k) => (
-                  <div class="caption" data-at={k}>
-                    <h3 class="t-h5">{s.name}</h3>
-                    <p class="t-l stage-note">{s.body}</p>
-                  </div>
-                ))
-              }
-            </div>
+            <h2 id="shape-h" class="t-h3 chap-h">The shapes</h2>
+            <StepList class="shape-list" size="h4" items={shapeSteps.map((s) => ({ h: s.name, b: s.body }))} />
           </div>
           <div class="morph" aria-hidden="true">
             {
@@ -189,7 +183,7 @@ const fontsHref =
       <div class="wrap detail-grid">
         <div class="detail-art" aria-hidden="true"><Logo bare label="" /></div>
         <div>
-          <h2 id="detail-h" class="t-h3">The detail</h2>
+          <h2 id="detail-h" class="t-h3 chap-h">The detail</h2>
           <p class="t-l stage-note">
             Along the way the detail found its home: not a period hanging off the end, but the dot of the
             i. Easy to miss. Hard to forget once you’ve seen it.
@@ -203,7 +197,7 @@ const fontsHref =
       <div class="stage">
         <div class="wrap stage-grid">
           <div class="stage-copy">
-            <h2 id="color-h" class="t-h3">The color</h2>
+            <h2 id="color-h" class="t-h3 chap-h">The color</h2>
             <p class="t-l stage-note">
               Every palette was a dark ground and a light dot. Charcoal, taken a little warmer, with a
               butter yellow that only ever lands on the detail.
@@ -253,43 +247,48 @@ const fontsHref =
 <script>
   const root = document.documentElement;
   root.classList.add("js");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const clamp = (v: number) => Math.min(1, Math.max(0, v));
 
+  const open = document.getElementById("open")!;
   const idea = document.getElementById("idea")!;
-  const ideaWords = [...idea.querySelectorAll<HTMLElement>(".lw")];
   const stages = [...document.querySelectorAll<HTMLElement>(".scrolly")];
 
-  let queued = false;
-  const update = () => {
-    queued = false;
-    const vh = innerHeight;
-
-    // The idea lights word by word as it crosses the screen.
-    const r = idea.getBoundingClientRect();
-    const lit = Math.round(clamp((vh * 0.85 - r.top) / (vh * 0.55)) * ideaWords.length);
-    ideaWords.forEach((w, i) => w.classList.toggle("on", i < lit));
+  // The idea's light has a target (from the scroll) and a current value
+  // that eases toward it each frame, so it passes along the line smoothly.
+  let ip = 0;
+  let running = false;
+  const frame = () => {
+    const b = open.getBoundingClientRect();
+    const target = clamp(-b.top / Math.max(1, (b.height - innerHeight) * 0.85));
+    ip = reduce ? target : ip + (target - ip) * 0.2;
+    if (Math.abs(target - ip) < 0.0005) ip = target;
+    idea.style.setProperty("--ip", ip.toFixed(4));
 
     // Each stage steps through its states as its section scrolls past.
     for (const s of stages) {
-      const b = s.getBoundingClientRect();
+      const r = s.getBoundingClientRect();
       const stage = s.firstElementChild as HTMLElement;
-      const p = clamp(-b.top / Math.max(1, b.height - stage.offsetHeight));
+      const p = clamp(-r.top / Math.max(1, r.height - stage.offsetHeight));
       const n = Number(s.dataset.steps);
       s.dataset.step = String(Math.min(n - 1, Math.floor(p * n)));
     }
 
+    if (ip !== target) requestAnimationFrame(frame);
+    else running = false;
   };
   const kick = () => {
-    if (!queued) {
-      queued = true;
-      requestAnimationFrame(update);
+    if (!running) {
+      running = true;
+      requestAnimationFrame(frame);
     }
   };
   addEventListener("scroll", kick, { passive: true });
   addEventListener("resize", kick);
-  update();
+  kick();
 
-  // One-time arrivals: the opening, the detail and the finale.
+  // One-time arrivals, each when its top is about a third of the way up
+  // the screen: the chapter headings, the detail and the finale.
   const io = new IntersectionObserver(
     (entries) =>
       entries.forEach((e) => {
@@ -298,61 +297,95 @@ const fontsHref =
           io.unobserve(e.target);
         }
       }),
-    { threshold: 0.35 },
+    { rootMargin: "0px 0px -32% 0px" },
   );
-  document.querySelectorAll(".evo-open, .evo-detail, .evo-end").forEach((el) => io.observe(el));
+  document.querySelectorAll(".chap-h, .evo-detail, .evo-end").forEach((el) => io.observe(el));
 </script>
 
 <style is:global>
   /* ---------- 1. opening ---------- */
+  /* The stage holds for most of a screen of scroll while the idea lights
+     up, then the page moves on. */
   .evo .evo-open {
-    min-height: calc(100svh - var(--nav-height));
+    --ip: 0;
+    height: 185svh;
+    /* Runs up under the nav, so the page opens dark from the very top. */
+    margin-top: calc(-1 * var(--nav-height));
+  }
+  .evo .open-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
     display: flex;
     align-items: flex-end;
-    padding-block: clamp(96px, 14vh, 160px) clamp(56px, 10vh, 120px);
+    padding-block: calc(var(--nav-height) + 48px) clamp(56px, 10vh, 112px);
   }
-  .evo .evo-open > .wrap {
+  .evo .open-stage > .wrap {
     width: 100%;
   }
+  :root:not(.js) .evo .evo-open {
+    height: auto;
+  }
+  :root:not(.js) .evo .open-stage {
+    position: static;
+    height: auto;
+    min-height: 100svh;
+  }
+  .evo .open-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
   .evo .evo-h {
+    grid-column: 1 / -1;
     max-width: 12ch;
   }
-  .evo .evo-lead {
-    max-width: 38ch;
-    margin-top: clamp(32px, 5vh, 56px);
-    color: var(--muted);
-  }
-  .js .evo .evo-open :is(.evo-h, .evo-lead) {
-    opacity: 0;
-    translate: 0 14px;
-    transition:
-      opacity 0.6s var(--ease-standard),
-      translate 0.6s var(--ease-emphasized);
-  }
-  .js .evo .evo-open.is-in :is(.evo-h, .evo-lead) {
-    opacity: 1;
-    translate: none;
-  }
-  .js .evo .evo-open.is-in .evo-lead {
-    transition-delay: 0.3s;
-  }
-
-  /* ---------- 2. the idea ---------- */
-  .evo .evo-idea {
-    padding-block: clamp(140px, 22vh, 260px);
+  .evo .open-rule {
+    grid-column: 1 / -1;
+    height: 1px;
+    margin-block: clamp(40px, 7vh, 80px) clamp(28px, 4vh, 44px);
+    background: var(--rule);
+    transform-origin: 0 50%;
   }
   .evo .idea-text {
-    max-width: 24ch;
+    grid-column: 2;
+    max-width: 30ch;
   }
+  /* Each word goes from a faint trace of the ink to full ink, a few words
+     at a time, as the stage holds. */
   .evo .idea-text .lw {
-    display: inline;
+    --o: clamp(0, (var(--ip) * (var(--n) + 4) - var(--i)) / 4, 1);
+    color: color-mix(in srgb, var(--fg) calc(24% + var(--o) * 76%), transparent);
   }
-  .js .evo .lw {
-    color: color-mix(in srgb, var(--fg) 22%, transparent);
-    transition: color var(--duration-fast) var(--ease-standard);
+  :root:not(.js) .evo .idea-text {
+    --ip: 1;
   }
-  .js .evo .lw.on {
-    color: var(--fg);
+  /* On load: the title rises in, the rule draws across, the idea follows. */
+  .js .evo .evo-h {
+    animation: evo-in 0.7s var(--ease-emphasized) 0.1s both;
+  }
+  .js .evo .open-rule {
+    animation: evo-draw 1s var(--ease-emphasized) 0.35s both;
+  }
+  .js .evo .idea-text {
+    animation: evo-in 0.7s var(--ease-emphasized) 0.6s both;
+  }
+  @keyframes evo-draw {
+    from {
+      scale: 0 1;
+    }
+  }
+
+  /* Chapter headings rise in as they arrive. */
+  .js .evo .chap-h {
+    opacity: 0;
+    translate: 0 18px;
+    transition:
+      opacity 0.6s var(--ease-standard),
+      translate 0.8s var(--ease-emphasized);
+  }
+  .js .evo .chap-h.is-in {
+    opacity: 1;
+    translate: none;
   }
 
   /* ---------- the stages (3, 4, 6) ---------- */
@@ -407,17 +440,17 @@ const fontsHref =
     color: var(--fg);
   }
   /* Whatever is drawn for a step shows only while that step is current. */
-  .evo .scrolly [data-at] {
+  .evo .scrolly :is(.type-name, .tile)[data-at] {
     opacity: 0;
     transition:
       opacity var(--duration-moderate) var(--ease-standard),
       translate 0.6s var(--ease-emphasized);
   }
-  .evo [data-step="0"] [data-at="0"],
-  .evo [data-step="1"] [data-at="1"],
-  .evo [data-step="2"] [data-at="2"],
-  .evo [data-step="3"] [data-at="3"],
-  .evo [data-step="4"] [data-at="4"] {
+  .evo [data-step="0"] :is(.type-name, .tile)[data-at="0"],
+  .evo [data-step="1"] :is(.type-name, .tile)[data-at="1"],
+  .evo [data-step="2"] :is(.type-name, .tile)[data-at="2"],
+  .evo [data-step="3"] :is(.type-name, .tile)[data-at="3"],
+  .evo [data-step="4"] :is(.type-name, .tile)[data-at="4"] {
     opacity: 1;
   }
 
@@ -504,22 +537,8 @@ const fontsHref =
     rotate: 14deg;
     transition-delay: 0s, 0s, 0.75s;
   }
-  .evo .captions {
-    display: grid;
+  .evo .shape-list {
     margin-top: clamp(24px, 4vh, 40px);
-  }
-  .evo .caption {
-    grid-area: 1 / 1;
-    translate: 0 8px;
-  }
-  .evo .caption .stage-note {
-    margin-top: 10px;
-  }
-  .evo [data-step="0"] .caption[data-at="0"],
-  .evo [data-step="1"] .caption[data-at="1"],
-  .evo [data-step="2"] .caption[data-at="2"],
-  .evo [data-step="3"] .caption[data-at="3"] {
-    translate: none;
   }
 
   /* ---------- 5. the detail ---------- */
@@ -663,8 +682,10 @@ const fontsHref =
     .evo .ud-logo-dot {
       transition: none !important;
     }
-    .js .evo .evo-open :is(.evo-h, .evo-lead) {
-      opacity: 1;
+    .js .evo :is(.evo-h, .open-rule, .idea-text) {
+      animation: none;
+    }
+    .js .evo .chap-h {
       translate: none;
     }
     .js .evo .evo-end .end-lines span,
@@ -684,6 +705,9 @@ const fontsHref =
   }
 
   @media (max-width: 820px) {
+    .evo .idea-text {
+      grid-column: 1 / -1;
+    }
     .evo .stage-grid,
     .evo .detail-grid {
       grid-template-columns: 1fr;
