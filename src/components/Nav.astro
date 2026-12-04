@@ -135,6 +135,15 @@ const here = Astro.url.pathname.replace(/\/$/, "") || "/";
     --logo-dot: #eeca57;
   }
 
+  /* At the top of the page there is nothing to read past: no wash, no
+     blur, so the opening (the home page's photo) runs up behind the logo.
+     The frosted wash comes back once the page scrolls. */
+  .site-nav.at-top {
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
   /* Open, the nav takes the menu's colors so the close button reads. */
   :global(body.menu-open) .site-nav {
     background: var(--color-bg);
@@ -206,6 +215,25 @@ const here = Astro.url.pathname.replace(/\/$/, "") || "/";
     document.body.classList.toggle("menu-open", open);
     document.body.style.overflow = open ? "hidden" : "";
   }
+
+  // Clear at the top of the page, frosted once it scrolls.
+  const navEl = document.querySelector<HTMLElement>(".site-nav")!;
+  let topQueued = false;
+  const checkTop = () => {
+    topQueued = false;
+    navEl.classList.toggle("at-top", scrollY < 8);
+  };
+  addEventListener(
+    "scroll",
+    () => {
+      if (!topQueued) {
+        topQueued = true;
+        requestAnimationFrame(checkTop);
+      }
+    },
+    { passive: true },
+  );
+  checkTop();
 
   // Which ground is under the nav: light ink over any data-tone="dark"
   // section that crosses its middle.

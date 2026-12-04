@@ -81,7 +81,8 @@ From Ryan, and the November 2026 review with Marcy:
   `--logo-fg` and `--logo-dot`, set per ground in `site.css` to the assets'
   own colors. It sits top left in the nav (180px wide, one size, no shrink on scroll) and leads the
   footer. The nav is frosted on the public site (a see-through wash of the
-  ground with a blur behind it, no solid bar); over any section marked
+  ground with a blur behind it, no solid bar), and clear with no wash at
+  the top of the page, so the home hero's photo runs up behind the logo; over any section marked
   `data-tone="dark"` it switches to the dark wash and light ink by itself
   (`Nav.astro`). In the nav, the footer and the home hero it is drawn `bare`,
   without the falling line (the client, December 2026: the sticks belong

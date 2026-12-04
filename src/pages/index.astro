@@ -366,7 +366,7 @@ const story = [
      light. */
   .home .hero-bg {
     position: absolute;
-    inset: 0;
+    inset: calc(-1 * var(--nav-height)) 0 0;
     z-index: -1;
     opacity: calc((1 - var(--flip)) * 0.28);
     pointer-events: none;
