@@ -87,7 +87,8 @@ From Ryan, and the November 2026 review with Marcy:
   ground with a blur behind it, no solid bar), and clear with no wash at
   the top of the page, so the home hero's photo runs up behind the logo; over any section marked
   `data-tone="dark"` it switches to the dark wash and light ink by itself
-  (`Nav.astro`). In the nav, the footer and the home hero it is drawn `bare`,
+  (`Nav.astro`). It slides up out of view as the page scrolls down
+  and back in as soon as it scrolls up, on every page. In the nav, the footer and the home hero it is drawn `bare`,
   without the falling line (the client, December 2026: the sticks belong
   to the brand, not the logo there); the full artwork stays on the
   evolution page's finale and the concept page. The favicon is the artwork's i; `og.png` is rendered from
@@ -130,7 +131,7 @@ From Ryan, and the November 2026 review with Marcy:
   effects never pin the page in a way that feels like the scroll stopped.
 - The footer: the bare logo, then "Designed by Ryan Sheridan Studio"
   (linking to https://ryansheridan.studio/start-a-project) where the
-  tagline used to be, where to listen, and the handle.
+  tagline used to be, where to listen, and an Instagram icon, all in the same muted ink. The hero carries "Episode 1 coming soon" with the brand dot under its short line.
 - Product facts, audience and voice live in `PRODUCT.md`.
 - The home page opens dark and flips to light as the visitor scrolls into
   "Curiosity flips the frame", as one continuous change, and back to dark

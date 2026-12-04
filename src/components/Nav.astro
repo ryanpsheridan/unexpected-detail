@@ -61,7 +61,13 @@ const here = Astro.url.pathname.replace(/\/$/, "") || "/";
     color: var(--nav-fg, var(--color-text));
     /* No color transition: a page that changes its ground with the scroll
        (the home page's flip) drives these every frame, and a transition
-       on top would make the nav trail behind the page. */
+       on top would make the nav trail behind the page. Only its position
+       moves: it slides away as the page scrolls down and back in as soon
+       as it scrolls up. */
+    transition: translate var(--duration-moderate) var(--ease-emphasized);
+  }
+  .site-nav.is-away {
+    translate: 0 -100%;
   }
 
   /* The same measure as the page content (.wrap: 1440px with the gutter
@@ -222,13 +228,24 @@ const here = Astro.url.pathname.replace(/\/$/, "") || "/";
     document.body.style.overflow = open ? "hidden" : "";
   }
 
-  // Clear at the top of the page, frosted once it scrolls.
+  // Clear at the top of the page, frosted once it scrolls. Past its own
+  // height it slides away while the page scrolls down and comes back the
+  // moment it scrolls up; it stays put while the menu is open or while
+  // focus is inside it.
   const navEl = document.querySelector<HTMLElement>(".site-nav")!;
   let topQueued = false;
+  let lastY = scrollY;
   const checkTop = () => {
     topQueued = false;
-    navEl.classList.toggle("at-top", scrollY < 8);
+    const y = scrollY;
+    navEl.classList.toggle("at-top", y < 8);
+    const dy = y - lastY;
+    if (Math.abs(dy) < 4) return;
+    lastY = y;
+    const keep = y < navEl.offsetHeight || overlay.classList.contains("open") || navEl.contains(document.activeElement);
+    navEl.classList.toggle("is-away", !keep && dy > 0);
   };
+  navEl.addEventListener("focusin", () => navEl.classList.remove("is-away"));
   addEventListener(
     "scroll",
     () => {

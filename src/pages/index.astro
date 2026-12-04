@@ -123,6 +123,8 @@ const story = [
                   <span aria-hidden="true">Curiosity <span class="flipword"><span class="ff ff-front">flips</span><span class="ff ff-back">flips</span></span> the frame.</span>
                 </h1>
                 <p class="t-m hero-desc">A podcast hosted by Marcy, about everything that never makes the bio.</p>
+                <!-- A status, not a link: there is nothing to play yet. -->
+                <p class="hero-soon"><span class="hero-soon-dot" aria-hidden="true"></span>Episode 1 coming soon</p>
               </div>
               <Logo bare class="hero-logo" />
             </div>
@@ -462,7 +464,21 @@ const story = [
   /* One sequence, under two seconds: the row rises left to right, the
      line falls, and the headline arrives as it lands. The fall is the one signature move on the page; everything
      else is a plain fade and a short rise. */
-  .js .home :is(.hero-logo, .hero-h, .hero-desc) {
+  .home .hero-soon {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: clamp(20px, 3vh, 32px);
+    font-size: 15px;
+  }
+  /* The brand's dot (Butter on dark, Mustard on light), as a small mark. */
+  .home .hero-soon-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--dot);
+  }
+  .js .home :is(.hero-logo, .hero-h, .hero-desc, .hero-soon) {
     opacity: 0;
     animation: ud-in 0.6s var(--ease-emphasized) 1.15s forwards;
   }
@@ -471,6 +487,9 @@ const story = [
   }
   .js .home .hero-desc {
     animation-delay: 1.2s;
+  }
+  .js .home .hero-soon {
+    animation-delay: 1.25s;
   }
 
   /* "flips": a card with the word on both faces. The scroll turns it over
@@ -934,7 +953,7 @@ const story = [
      panel is open. */
   @media (prefers-reduced-motion: reduce) {
     .js .home .hero-lines span,
-    .js .home :is(.hero-logo, .hero-h, .hero-desc) {
+    .js .home :is(.hero-logo, .hero-h, .hero-desc, .hero-soon) {
       animation: none;
       opacity: 1;
     }
