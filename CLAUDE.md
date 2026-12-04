@@ -112,7 +112,7 @@ From Ryan, and the November 2026 review with Marcy:
   the four traits as a ruled list on the right, one opacity fade, no
   line drawing); "The best stories never make the bio." on a floating dark
   panel that opens to full width, with a held stage (after empathy.com: a
-  list of four lines, the current one lit and open to its second sentence,
+  list of four short headings, the current one lit and open to its line,
   the rest dimmed, and four photos of Marcy on the right, changing
   together; no stepper), behind which the page turns dark and stays dark (Ryan: no
   flip back to paper before the footer); and the dark close, with the

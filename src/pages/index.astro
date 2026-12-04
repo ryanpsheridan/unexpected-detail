@@ -55,33 +55,33 @@ const traits = [
 ];
 
 // "The best stories never make the bio.": the list on the left and the
-// photo on the right change together as the page scrolls. Each line is
-// the original copy, split into a lead (always shown) and the rest (shown
-// while it is the current line).
+// photo on the right change together as the page scrolls. Each item is a
+// short heading (always shown) over the original line (shown while it is
+// the current item).
 const story = [
   {
     src: "/photos/marcy-car.webp",
     alt: "Marcy in the driver’s seat of her car",
-    h: "What stayed with Marcy wasn’t the credits.",
-    b: "It was the side conversations, the stories people tell once the formal part is over.",
+    h: "Side conversations",
+    b: "What stayed with Marcy wasn’t the credits. It was the side conversations, the stories people tell once the formal part is over.",
   },
   {
     src: "/photos/story-set.webp",
     alt: "Marcy in a director’s chair on a soundstage",
-    h: "On every set, the best talk happens in the chairs.",
-    b: "Between takes, while everyone waits for the light.",
+    h: "In the chairs",
+    b: "On every set, the best talk happens in the chairs: between takes, while everyone waits for the light.",
   },
   {
     src: "/photos/story-script.webp",
     alt: "Marcy and a colleague going over pages by the water",
-    h: "Good questions. Great detours.",
-    b: "The plan is where a conversation starts, never where it ends.",
+    h: "Great detours",
+    b: "Good questions. Great detours. The plan is where a conversation starts, never where it ends.",
   },
   {
     src: "/photos/story-rooftop.webp",
     alt: "Marcy and a friend on a rooftop terrace",
-    h: "This show brings those conversations into the open.",
-    b: "One guest at a time.",
+    h: "Into the open",
+    b: "This show brings those conversations into the open, one guest at a time.",
   },
 ];
 
@@ -180,9 +180,9 @@ const story = [
               {
                 story.map((p, k) => (
                   <li class="story-item" data-at={k}>
-                    <h3 class="t-h4 story-h">{p.h}</h3>
+                    <h3 class="t-h3 story-h">{p.h}</h3>
                     <div class="story-b">
-                      <p class="t-l">{p.b}</p>
+                      <p class="t-m">{p.b}</p>
                     </div>
                   </li>
                 ))
@@ -692,10 +692,10 @@ const story = [
   .home .story-list {
     display: grid;
     gap: clamp(20px, 2.4vw, 32px);
-    max-width: 32rem;
+    max-width: 24rem;
   }
   .home .story-b > p {
-    max-width: 40ch;
+    max-width: 36ch;
   }
   .home .story-h {
     color: color-mix(in srgb, var(--fg) 42%, transparent);
@@ -718,7 +718,7 @@ const story = [
   .home .story-b > p::before {
     content: "";
     display: block;
-    height: 14px;
+    height: 12px;
   }
   /* The current line: its lead in full ink, the rest open. Without
      script, every line is open. */
@@ -796,7 +796,29 @@ const story = [
     height: 100%;
     object-fit: cover;
     filter: grayscale(0.6);
-    mask-image: linear-gradient(to bottom, transparent, #000 35%, #000 70%, transparent);
+    /* Eased in and out (smoothstep stops), so the photo has no edge
+       where it starts or ends. */
+    mask-image: linear-gradient(
+      to bottom,
+      rgb(0 0 0 / 0.000) 0.0%,
+      rgb(0 0 0 / 0.043) 6.0%,
+      rgb(0 0 0 / 0.156) 12.0%,
+      rgb(0 0 0 / 0.316) 18.0%,
+      rgb(0 0 0 / 0.500) 24.0%,
+      rgb(0 0 0 / 0.684) 30.0%,
+      rgb(0 0 0 / 0.844) 36.0%,
+      rgb(0 0 0 / 0.957) 42.0%,
+      rgb(0 0 0 / 1.000) 48.0%,
+      rgb(0 0 0 / 1.000) 74.0%,
+      rgb(0 0 0 / 0.957) 77.2%,
+      rgb(0 0 0 / 0.844) 80.5%,
+      rgb(0 0 0 / 0.684) 83.8%,
+      rgb(0 0 0 / 0.500) 87.0%,
+      rgb(0 0 0 / 0.316) 90.2%,
+      rgb(0 0 0 / 0.156) 93.5%,
+      rgb(0 0 0 / 0.043) 96.8%,
+      rgb(0 0 0 / 0.000) 100.0%
+    );
   }
   :root:not(.js) .home .yours-bg {
     opacity: 0.2;
