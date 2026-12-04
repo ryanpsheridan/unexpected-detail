@@ -17,6 +17,9 @@ interface Props {
 
 import { tokensToCss } from "../data/tokens";
 import "../styles/global.css";
+// The public site's shared styles, loaded before any page's own, so a
+// page can always override them (everything in it is scoped to .site).
+import "../styles/site.css";
 import Nav from "../components/Nav.astro";
 import { BLOCK_INDEXING } from "../data/environment";
 

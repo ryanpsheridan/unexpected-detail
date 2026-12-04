@@ -65,7 +65,10 @@ From Ryan, and the November 2026 review with Marcy:
 - Super minimal, in the concept page's system, not the look of the deck and
   one-pager PDFs. Paper, ink, hairlines, small section labels, one idea per
   spread, and a lot of white space. The page tells the story in order.
-  Shared styles are in `src/styles/site.css`.
+  Shared styles are in `src/styles/site.css`, imported by
+  `Layout.astro` so it always loads before a page's own styles (in a
+  production build, a page's import alone can put it last, and its
+  `.site .wrap` padding then overrides the page's spacing).
 - Gloock is for the logo, and for numbering and stats. Everything else is Geist.
 - No gold text, on any ground: it isn't accessible. Yellow is for the dot of
   the i and small graphics only: Butter (`#E8CB6A`) on dark grounds, Mustard
@@ -108,12 +111,14 @@ From Ryan, and the November 2026 review with Marcy:
   after the concept page's opening (the line row; then the bare logo
   large on the right as the focal point, and beside it the headline at
   H2, "Curiosity flips" on one line and "the frame." under it, with the
-  line about the show; the road at dusk far behind); on paper, "A
+  line about the show; the road at dusk far behind; as the page flips
+  to light, the strokes and the logo keep their white and fade away with
+  the photo, and only the headline and its line turn dark); on paper, "A
   podcast built around..." and "Smart. Warm. A little offbeat." as two
   beats that play once as they come into view, then the four traits as
   ruled rows after empathy.com's "Build lasting relationships" section
-  (trait large on the left; on the right its line and a wide photo from
-  the client's behind-the-scenes set under it), with a full breath of
+  (trait large on the left with its line under it; a wide photo from the
+  client's behind-the-scenes set on the right), with a full breath of
   ground (20vw) between the hero, each beat and Marcy; then Marcy on a
   dark card floating on the paper, inset to the content edges with round
   corners, that stays a card (it no longer opens to full width): her car

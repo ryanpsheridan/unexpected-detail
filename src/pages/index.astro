@@ -18,8 +18,8 @@
      the final edit." and its note, then "Smart. Warm. A little offbeat."
      and its note; each plays once as it comes into view. Then the four
      traits as ruled rows (after empathy.com): the trait large on the
-     left, and on the right what it means with a moment from the sets
-     under it. Nothing pins.
+     left with what it means under it, and a moment from the sets on the
+     right. Nothing pins.
   3. A dark card floating on the page (it stays a card): Marcy's
      portrait, and beside it what brought her to the show, in one
      statement and one quieter line.
@@ -161,17 +161,17 @@ const hostMore =
         </h2>
         <p class="t-l feel-note">Thoughtfully produced without feeling produced. Fun without feeling forced.</p>
       </div>
-      <!-- The four traits as ruled rows: the trait large on the left, and
-           on the right what it means and a moment from the sets. -->
+      <!-- The four traits as ruled rows: the trait large on the left with
+           its line under it, a moment from the sets on the right. -->
       <ul class="wrap traits">
         {
           traits.map((t) => (
             <li class="trait reveal">
-              <h3 class="t-h3 trait-t">{t.t}</h3>
-              <div class="trait-r">
+              <div class="trait-l">
+                <h3 class="t-h3">{t.t}</h3>
                 <p class="t-l">{t.b}</p>
-                <img src={t.src} width="1280" height="720" alt={t.alt} loading="lazy" />
               </div>
+              <img src={t.src} width="1280" height="720" alt={t.alt} loading="lazy" />
             </li>
           ))
         }
@@ -388,10 +388,13 @@ const hostMore =
   .home .hero-lines {
     margin-bottom: clamp(40px, 8vh, 96px);
   }
+  /* The strokes and the logo keep their white as the page turns light,
+     and fade away with the photo; only the headline and its line turn
+     with the page (December 2026). */
   .home .hero-lines span {
     width: 1px;
     height: clamp(120px, 26vh, 300px);
-    background: currentColor;
+    background: rgb(250 249 246 / calc(1 - var(--fp)));
     transform-origin: 50% 100%;
   }
   .home .hero-lines .fall {
@@ -421,6 +424,8 @@ const hostMore =
     color: var(--muted);
   }
   .home .hero-logo {
+    --logo-fg: rgb(255 255 255 / calc(1 - var(--fp)));
+    --logo-dot: rgb(238 202 87 / calc(1 - var(--fp)));
     width: 100%;
     height: auto;
   }
@@ -545,7 +550,7 @@ const hostMore =
     color: var(--muted);
   }
   .home .traits {
-    margin-top: clamp(72px, 9vw, 128px);
+    margin-top: clamp(96px, 11vw, 160px);
     padding-bottom: var(--space);
   }
   .home .trait {
@@ -556,22 +561,23 @@ const hostMore =
     padding-block: clamp(48px, 6vw, 88px);
     border-top: 1px solid var(--rule);
   }
-  .home .trait-t {
+  .home .trait-l h3 {
     max-width: 14ch;
   }
-  .home .trait-r p {
-    max-width: 34ch;
+  .home .trait-l p {
+    max-width: 30ch;
+    margin-top: clamp(14px, 1.6vw, 22px);
     color: var(--muted);
   }
-  .home .trait-r img {
+  .home .trait img {
     display: block;
     width: 100%;
     height: auto;
     aspect-ratio: 16 / 9;
     object-fit: cover;
-    margin-top: clamp(24px, 3vw, 36px);
     border-radius: 4px;
   }
+
   .js .home .beat .w {
     opacity: 0;
     translate: 0 0.3em;
@@ -745,6 +751,9 @@ const hostMore =
     }
     .home .trait {
       grid-template-columns: 1fr;
+    }
+    .home .trait img {
+      order: 1;
     }
     .home .yours-row {
       grid-template-columns: 1fr;
