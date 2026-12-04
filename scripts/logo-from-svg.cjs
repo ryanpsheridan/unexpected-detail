@@ -20,24 +20,28 @@ const tpl = `---
     --logo-dot   the dot of the i            (#B8890F on light, #EECA57 on dark)
 
   Those defaults are the supplied assets' own colors (site.css sets them
-  per ground). \`mono\` draws the single-color version: the dot takes the
+  per ground). \`bare\` leaves out the falling line (the sticks), for the
+  nav and footer, where the client wants the name alone; the line stays
+  a brand element. \`mono\` draws the single-color version: the dot takes the
   letter color. Size it with width or height in CSS; the viewBox keeps the
   proportions. Regenerate with scripts/logo-from-svg.cjs, never
   by hand: the artwork is final.
 */
 interface Props {
   mono?: boolean;
+  /** Without the falling line: the two words alone. */
+  bare?: boolean;
   class?: string;
   /** The accessible name. Pass "" when a parent already names it (a link). */
   label?: string;
 }
-const { mono = false, class: cls, label = "unexpected detail" } = Astro.props;
+const { mono = false, bare = false, class: cls, label = "unexpected detail" } = Astro.props;
 // Each copy needs its own gradient id (the nav and the footer share a page).
 const gid = \`ud-logo-i-\${Math.random().toString(36).slice(2, 8)}\`;
 ---
 
 <svg
-  class:list={["ud-logo", { "ud-logo--mono": mono }, cls]}
+  class:list={["ud-logo", { "ud-logo--mono": mono, "ud-logo--bare": bare }, cls]}
   viewBox="0 0 800 216"
   fill="currentColor"
   role={label ? "img" : undefined}
@@ -67,6 +71,10 @@ ${lines}
   }
   .ud-logo--mono .ud-logo-dot {
     stop-color: currentColor;
+  }
+  /* The sticks are the artwork's only rects. */
+  .ud-logo--bare rect {
+    display: none;
   }
 </style>
 `;

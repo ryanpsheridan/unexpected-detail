@@ -37,7 +37,7 @@ Only when Ryan says the site goes public:
 
 1. Set `SITE_PRIVATE` to `false`.
 2. Narrow the `X-Robots-Tag` header in `vercel.json` to the review pages
-   (`/concept`, `/round-1`, `/round-2`), which stay private for good. They
+   (`/concept`, `/evolution`, `/round-1`, `/round-2`), which stay private for good. They
    also pass `noindex` to the layout, so they stay out of search either way.
 3. Add a sitemap that lists only the public pages.
 
@@ -45,12 +45,18 @@ Only when Ryan says the site goes public:
 
 - `/`: the podcast's home page (round one of the site design).
 - `/contact`: the contact form (a prototype until a form service is chosen).
+- `/episodes`: the episode list (placeholders), hidden from the nav until
+  there are episodes, and `noindex`.
+- `/evolution`: Brand evolution, one row per round, each linking to where
+  it lives, ending on the final logo.
 - `/concept`: the final brand identity.
 - `/round-2`: round 06, the identity presentation with its live editor.
 - `/round-1`: rounds 01 to 05 of the identity exploration.
 
-The nav (`src/components/Nav.astro`) links Home, Contact and Concept. The
-rounds are linked from the foot of the concept page.
+The nav (`src/components/Nav.astro`) links Home, Contact, Concept and Brand
+evolution. The rounds are linked from the evolution page and the foot of the
+concept page. The footer carries a small "Designed by Ryan Sheridan Studio"
+credit linking to https://ryansheridan.studio/.
 
 ## Design direction for the site
 
@@ -74,7 +80,10 @@ From Ryan, and the November 2026 review with Marcy:
   rebuild it from text or bars, or edit its paths. Colors come from
   `--logo-fg` and `--logo-dot`, set per ground in `site.css` to the assets'
   own colors. It sits top left in the nav (180px wide, one size, no shrink on scroll) and leads the
-  footer. The favicon is the artwork's i; `og.png` is rendered from
+  footer. In the nav, the footer and the home hero it is drawn `bare`,
+  without the falling line (the client, December 2026: the sticks belong
+  to the brand, not the logo there); the full artwork stays on the
+  evolution and concept pages. The favicon is the artwork's i; `og.png` is rendered from
   `logo-light-color.svg`. (`<Wordmark lines />` remains only on the
   concept and round pages, which show the construction.)
 - Motion: one system on the duration and easing tokens (see the note in
@@ -86,7 +95,13 @@ From Ryan, and the November 2026 review with Marcy:
   16px) and S. Use the `.t-*` classes; don't invent one-off sizes.
 - The site's dark surface is `#241F1C`: the brand charcoal, a touch darker
   and warmer. The home page opens dark, flips light at "Curiosity flips the
-  frame", and flips back to dark for the last section. Scroll-linked effects
+  frame", and flips back to dark for the last section.
+- The home page, condensed in December 2026: a hero after the concept
+  page's opening (the line row, then the headline bottom left and the bare
+  logo large on the right), "A podcast built around...", the energy
+  section with all four traits in one view, Marcy's panel (a new car photo
+  of her is coming to replace `marcy.webp`), and the dark close. The
+  handoff and episode list were removed. Scroll-linked effects
   never pin the page in a way that feels like the scroll stopped.
 - Product facts, audience and voice live in `PRODUCT.md`.
 - The home page opens dark and flips to light as the visitor scrolls into

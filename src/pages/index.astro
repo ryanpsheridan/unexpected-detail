@@ -4,28 +4,30 @@
   of the December 2026 launch (PRODUCT.md). In the concept page's system,
   on the type scale in src/styles/site.css.
 
-  The story, top to bottom:
-  1. Dark. The falling line, full width, rises left to right and one line
-     tips over; "Curiosity flips the frame." rises in beneath it.
-     As the page scrolls, "flips" turns over like a card, slowly, over the
-     first 60% of a screen, and the page turns light at the same pace. Nothing pins.
+  The story, top to bottom (condensed after the December 2026 review):
+  1. Dark, after the concept page's opening: the falling line, full
+     width, rises left to right and one line tips over; beneath it the
+     headline and a short line sit bottom left and the logo, without its
+     sticks, sits large on the right. As the page scrolls, "flips" turns
+     over like a card and the page turns light at the same pace. Nothing pins.
   2. "A podcast built around what rarely makes the final edit." arrives
      word by word, a rule draws across beneath it, and the note settles
      under its right end. Then the page moves on.
-  3. After a breath: Smart. Warm. A little offbeat. holds on the left
-     while the four traits pass on the right.
+  3. Smart. Warm. A little offbeat. with the four traits beside it, all
+     in one view: no long scroll past each one.
   4. A floating dark panel (after berryreader.com) that opens to full width
      and stays open: Marcy, and the side conversations, lit word by word
      with the scroll (after simplysheetdesign.com).
-  5. The handoff: a line the reader draws with their own scroll.
-  6. Episodes: the heading holds while placeholder episodes pass.
-  7. The page flips back to dark: Everyone has one. What's yours?
+  5. The page flips back to dark: Everyone has one. What's yours?
+
+  The handoff and the episode list are gone from here; the episodes live
+  at /episodes, out of the nav until there are some.
 
   No gold text. Butter is the dot on dark; Mustard (#B8890F, 3:1 on
   paper) is the dot and the graphic accent on light.
 */
 import Layout from "../layouts/Layout.astro";
-import Wordmark from "../components/Wordmark.astro";
+import Logo from "../components/Logo.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import "../styles/wordmark.css";
 import "../styles/site.css";
@@ -49,23 +51,6 @@ const traits = [
   { t: "Warm and easy", b: "Comfortable and spontaneous. Never intimidating." },
 ];
 
-const handoff = [
-  { k: "The last guest", b: "leaves a question for someone they have never met." },
-  { k: "This episode", b: "opens with it. The new guest answers, then leaves one of their own." },
-  { k: "The next guest", b: "hears it for the first time, on the mic." },
-];
-
-// Placeholders until Riverside publishes real episodes. Each row will open
-// its own page at /episodes/NN; those pages don't exist yet.
-const episodes = [
-  { n: "01", title: "The first conversation", guest: "Guest to be announced", when: "December 2026" },
-  ...Array.from({ length: 8 }, (_, i) => ({
-    n: String(i + 2).padStart(2, "0"),
-    title: "Episode title to come",
-    guest: "Guest to be announced",
-    when: "2027",
-  })),
-];
 ---
 
 <Layout
@@ -86,11 +71,17 @@ const episodes = [
                 ))
               }
             </div>
-            <h1 id="hero-h" class="t-h1 hero-h" aria-label={heroLine}>
-              <span aria-hidden="true">Curiosity <span class="flipword"><span class="ff ff-front">flips</span><span class="ff ff-back">flips</span></span> the frame.</span>
-            </h1>
-            <!-- A placeholder: it goes nowhere until the first episode is out. -->
-            <button class="go hero-go" type="button">Hear the first episode <span aria-hidden="true">→</span></button>
+            <div class="hero-foot">
+              <div class="hero-text">
+                <h1 id="hero-h" class="t-h3 hero-h" aria-label={heroLine}>
+                  <span aria-hidden="true">Curiosity <span class="flipword"><span class="ff ff-front">flips</span><span class="ff ff-back">flips</span></span> the frame.</span>
+                </h1>
+                <p class="t-m hero-desc">A podcast hosted by Marcy, about everything that never makes the bio.</p>
+                <!-- A placeholder: it goes nowhere until the first episode is out. -->
+                <button class="go hero-go" type="button">Hear the first episode <span aria-hidden="true">→</span></button>
+              </div>
+              <Logo bare class="hero-logo" />
+            </div>
           </div>
         </div>
       </div>
@@ -118,19 +109,19 @@ const episodes = [
       </div>
     </section>
 
-    <!-- 3. The energy: after a breath, the heading holds while traits pass -->
+    <!-- 3. The energy: the heading and the four traits, in one view -->
     <section class="energy" aria-labelledby="energy-h">
-      <div class="wrap pin-grid">
-        <div class="pin">
+      <div class="wrap">
+        <div class="energy-head">
           <h2 id="energy-h" class="t-h2"><span>Smart. Warm.</span><span>A little offbeat.</span></h2>
-          <p class="note">Thoughtfully produced without feeling produced. Fun without feeling forced.</p>
+          <p class="t-l note">Thoughtfully produced without feeling produced. Fun without feeling forced.</p>
         </div>
         <ul class="traits">
           {
             traits.map((t) => (
               <li class="trait">
-                <h3 class="t-h3">{t.t}</h3>
-                <p class="t-l">{t.b}</p>
+                <h3 class="t-h5">{t.t}</h3>
+                <p class="t-m">{t.b}</p>
               </li>
             ))
           }
@@ -138,7 +129,7 @@ const episodes = [
       </div>
     </section>
 
-    <!-- 4. The host, on a floating panel -->
+    <!-- 4. The host, on a floating panel (a new photo of Marcy, also in a car, is on its way) -->
     <section class="float" id="float" aria-labelledby="host-h">
       <div class="float-panel on-dark">
         <div class="wrap">
@@ -160,59 +151,7 @@ const episodes = [
       </div>
     </section>
 
-    <!-- 5. The handoff -->
-    <section class="handoff" aria-labelledby="handoff-h">
-      <div class="wrap">
-        <h2 id="handoff-h" class="t-h2"><span>Every guest leaves a question</span><span>for the next.</span></h2>
-        <ol class="chain" id="chain" style="--n:3">
-          {
-            handoff.map((h, i) => (
-              <li style={`--i:${i}`}>
-                <span class="chain-stop" aria-hidden="true" />
-                <h3 class="t-h4">{h.k}</h3>
-                <p class="t-m chain-b">{h.b}</p>
-              </li>
-            ))
-          }
-        </ol>
-      </div>
-    </section>
-
-    <!-- 6. Episodes (placeholders) -->
-    <section class="episodes" aria-labelledby="ep-h">
-      <div class="wrap pin-grid">
-        <div class="pin">
-          <h2 id="ep-h" class="t-h2">Episodes</h2>
-          <p class="note">
-            New conversations on Apple Podcasts, Spotify and YouTube, from December. Everything here is a
-            placeholder until the first one is out.
-          </p>
-        </div>
-        <ol class="ep-list">
-          {
-            episodes.map((e) => (
-              <li>
-                <a class="ep" href={`/episodes/${e.n}`} data-soon>
-                  <span class="ep-art" aria-hidden="true">
-                    <span class="num">{e.n}</span>
-                  </span>
-                  <span class="ep-text">
-                    <span class="t-h5 ep-title">{e.title}</span>
-                    <span class="t-s ep-guest">{e.guest}</span>
-                  </span>
-                  <span class="t-s ep-when">{e.when}</span>
-                  <span class="ep-go" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="20" height="20"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
-                  </span>
-                </a>
-              </li>
-            ))
-          }
-        </ol>
-      </div>
-    </section>
-
-    <!-- 7. Back to dark -->
+    <!-- 5. Back to dark -->
     <section class="yours" id="join" aria-labelledby="yours-h">
       <div class="wrap">
         <h2 id="yours-h" class="t-display"><span>Everyone has one.</span><span>What’s yours?</span></h2>
@@ -252,7 +191,6 @@ const episodes = [
   const frame = $("frame");
   const join = $("join");
   const float = $("float");
-  const chain = $("chain");
 
   // Marcy's line lights word by word, as on simplysheetdesign.com.
   const marcy = $("marcy-text");
@@ -290,7 +228,6 @@ const episodes = [
       note: ease(clamp((fp - 0.62) / 0.16)),
       f2: ease(clamp((vh * 0.95 - jt) / (vh * 0.45))),
       fi: ease(clamp((vh - fr.top) / (vh * 0.75))),
-      hp: clamp((vh * 0.85 - chain.getBoundingClientRect().top) / (vh * 0.5)),
       lit: clamp((vh * 0.82 - mr.top) / (vh * 0.5)),
     };
   };
@@ -312,7 +249,6 @@ const episodes = [
     frame.style.setProperty("--rp", cur.rule.toFixed(4));
     frame.style.setProperty("--np", cur.note.toFixed(4));
     float.style.setProperty("--fi", cur.fi.toFixed(4));
-    chain.style.setProperty("--hp", cur.hp.toFixed(4));
 
     const lit = Math.round(cur.lit * marcyWords.length);
     marcyWords.forEach((w, i) => w.classList.toggle("on", i < lit));
@@ -329,22 +265,6 @@ const episodes = [
   addEventListener("scroll", kick, { passive: true });
   addEventListener("resize", kick);
   kick();
-
-  // The trait nearest the middle of the screen is the one in focus.
-  const traits = [...document.querySelectorAll<HTMLElement>(".trait")];
-  const io = new IntersectionObserver(
-    (entries) =>
-      entries.forEach((e) => {
-        if (e.isIntersecting) traits.forEach((t) => t.classList.toggle("is-on", t === e.target));
-      }),
-    { rootMargin: "-45% 0px -45% 0px" },
-  );
-  traits.forEach((t) => io.observe(t));
-
-  // Episode pages don't exist yet: the rows show their hover, go nowhere.
-  document.querySelectorAll<HTMLAnchorElement>("a[data-soon]").forEach((a) =>
-    a.addEventListener("click", (e) => e.preventDefault()),
-  );
 
   // Prototype form: confirm on screen, send nothing.
   document.querySelectorAll<HTMLFormElement>("form[data-proto]").forEach((form) =>
@@ -418,12 +338,34 @@ const episodes = [
   .home .hero-lines .fall {
     transform: rotate(14deg);
   }
+  /* After the concept page's opening: the words bottom left, the logo
+     large on the right, both on the same baseline. */
+  .home .hero-foot {
+    justify-self: stretch;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 40px clamp(40px, 6vw, 112px);
+  }
+  .home .hero-text {
+    display: grid;
+    justify-items: start;
+    max-width: 30ch;
+  }
+  .home .hero-logo {
+    flex: none;
+    width: min(56%, 820px);
+    height: auto;
+  }
   .home .hero-h {
-    max-width: 16ch;
     perspective: 1200px;
   }
+  .home .hero-desc {
+    margin-top: 16px;
+    color: var(--muted);
+  }
   .home .hero-go {
-    margin-top: clamp(28px, 4vh, 44px);
+    margin-top: clamp(24px, 3.4vh, 36px);
     padding: 0 0 4px;
     background: none;
     border: 0;
@@ -438,9 +380,15 @@ const episodes = [
      line falls, and the headline arrives as it lands, the link just
      behind. The fall is the one signature move on the page; everything
      else is a plain fade and a short rise. */
-  .js .home :is(.hero-h, .hero-go) {
+  .js .home :is(.hero-logo, .hero-h, .hero-desc, .hero-go) {
     opacity: 0;
     animation: ud-in 0.6s var(--ease-emphasized) 1.15s forwards;
+  }
+  .js .home .hero-logo {
+    animation-delay: 1.05s;
+  }
+  .js .home .hero-desc {
+    animation-delay: 1.2s;
   }
   .js .home .hero-go {
     animation-delay: 1.25s;
@@ -531,7 +479,7 @@ const episodes = [
     --wp: 0;
     --rp: 0;
     --np: 0;
-    height: 280svh;
+    height: 210svh;
   }
   .home .frame-grid {
     display: grid;
@@ -572,45 +520,34 @@ const episodes = [
     height: auto;
   }
 
-  /* ---------- pinned heading, passing content (3 and 6) ---------- */
-  .home .pin-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-    gap: clamp(40px, 6vw, 112px);
-    align-items: start;
-  }
-  .home .pin {
-    position: sticky;
-    top: calc(var(--nav-height) + clamp(40px, 9vh, 112px));
-  }
-  .home .pin .note {
-    margin-top: 24px;
-  }
-
   /* ---------- 3. energy ---------- */
-  /* A long breath after the second section, then the heading holds on the
-     left while the traits pass on the right, the one in the middle of the
-     screen in focus. */
+  /* All in one view: the heading with its note, then the four traits in a
+     row under one hairline. */
   .home .energy {
-    padding-block: clamp(160px, 26vh, 300px) clamp(120px, 16vw, 220px);
+    padding-block: clamp(120px, 18vh, 220px) clamp(96px, 12vw, 180px);
+  }
+  .home .energy-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px clamp(40px, 6vw, 112px);
+    align-items: end;
+  }
+  .home .energy-head .note {
+    max-width: 30ch;
+    justify-self: end;
+    color: var(--muted);
   }
   .home .traits {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(24px, 3vw, 48px);
+    margin-top: clamp(48px, 7vh, 88px);
+    padding-top: 28px;
     border-top: 1px solid var(--rule);
   }
-  .home .trait {
-    min-height: 44vh;
-    padding-block: 28px clamp(48px, 10vh, 96px);
-    border-bottom: 1px solid var(--rule);
-    opacity: 0.4;
-    transition: opacity var(--duration-slow) var(--ease-standard);
-  }
-  .home .trait.is-on,
-  :root:not(.js) .home .trait {
-    opacity: 1;
-  }
   .home .trait p {
-    margin-top: 14px;
-    max-width: 34ch;
+    margin-top: 12px;
+    max-width: 28ch;
     color: var(--muted);
   }
 
@@ -674,136 +611,7 @@ const episodes = [
     color: var(--muted);
   }
 
-  /* ---------- 5. the handoff ---------- */
-  .home .handoff {
-    padding-block: clamp(120px, 16vw, 220px);
-  }
-  .home .chain {
-    --hp: 0;
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: clamp(24px, 4vw, 64px);
-    margin-top: clamp(64px, 9vw, 128px);
-    padding-top: 44px;
-  }
-  /* The rail, and the line drawn along it by the scroll. */
-  .home .chain::before,
-  .home .chain::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-  }
-  .home .chain::before {
-    background: var(--rule);
-  }
-  .home .chain::after {
-    background: var(--fg);
-    transform: scaleX(var(--hp));
-    transform-origin: 0 50%;
-  }
-  /* Stops sit above the rail and the line (the halo needs to cover them),
-     so the dimming goes on the text, not the whole item. */
-  .home .chain::before,
-  .home .chain::after {
-    z-index: 0;
-  }
-  .home .chain li {
-    position: relative;
-    z-index: 1;
-    /* Lit once the line reaches its stop. */
-    --lit: clamp(0, calc((var(--hp) * (var(--n) - 1) - var(--i)) * 4 + 1), 1);
-  }
-  .home .chain li > :not(.chain-stop) {
-    opacity: calc(0.35 + 0.65 * var(--lit));
-  }
-  /* Each stop is a ring with a clear gap around it: the ground-colored
-     halo hides the rail and the drawn line where they pass through. */
-  .home .chain-stop {
-    position: absolute;
-    top: -50px;
-    left: -6px;
-    z-index: 1;
-    width: 13px;
-    height: 13px;
-    border-radius: 50%;
-    /* Solid dark brown, no border; faint until the line reaches it. */
-    background: color-mix(in srgb, var(--ud-charcoal) calc(25% + var(--lit) * 75%), var(--bg));
-    box-shadow: 0 0 0 6px var(--bg);
-  }
-  .home .chain-b {
-    margin-top: 10px;
-    max-width: 30ch;
-    color: var(--muted);
-  }
-
-  /* ---------- 6. episodes ---------- */
-  .home .episodes {
-    padding-bottom: clamp(120px, 16vw, 220px);
-  }
-  .home .ep-list {
-    border-top: 1px solid var(--fg);
-  }
-  .home .ep {
-    display: grid;
-    grid-template-columns: clamp(72px, 7vw, 104px) 1fr auto 28px;
-    align-items: center;
-    gap: clamp(16px, 2vw, 28px);
-    padding-block: 20px;
-    border-bottom: 1px solid var(--rule);
-    color: inherit;
-  }
-  .home .ep-art {
-    position: relative;
-    aspect-ratio: 1;
-    display: grid;
-    place-items: center;
-    border-radius: 4px;
-    overflow: hidden;
-    background: color-mix(in srgb, var(--fg) 7%, var(--bg));
-    transition: background-color var(--duration-fast) var(--ease-standard);
-  }
-  .home .ep-art .num {
-    font-size: clamp(22px, 2vw, 30px);
-    color: var(--muted);
-    transition: color var(--duration-fast) var(--ease-standard);
-  }
-  .home .ep-text {
-    display: grid;
-    gap: 4px;
-  }
-  .home .ep-guest,
-  .home .ep-when {
-    color: var(--muted);
-  }
-  .home .ep-go {
-    display: grid;
-    place-items: center;
-    opacity: 0;
-    translate: -6px 0;
-    transition:
-      opacity var(--duration-fast) var(--ease-standard),
-      translate var(--duration-moderate) var(--ease-emphasized);
-  }
-  .home .ep:is(:hover, :focus-visible) .ep-art {
-    background: var(--ud-charcoal);
-  }
-  /* Hover: the tile goes dark and the arrow comes in. Nothing else moves. */
-  .home .ep:is(:hover, :focus-visible) .ep-art .num {
-    color: var(--ud-paper);
-  }
-  .home .ep:is(:hover, :focus-visible) .ep-go {
-    opacity: 1;
-    translate: 0 0;
-  }
-  .home .ep:focus-visible {
-    outline-offset: 4px;
-  }
-
-  /* ---------- 7. back to dark ---------- */
+  /* ---------- 5. back to dark ---------- */
   .home .yours {
     padding-block: clamp(120px, 18vw, 260px) clamp(80px, 10vw, 144px);
   }
@@ -839,7 +647,7 @@ const episodes = [
      panel is open. */
   @media (prefers-reduced-motion: reduce) {
     .js .home .hero-lines span,
-    .js .home :is(.hero-h, .hero-go) {
+    .js .home :is(.hero-logo, .hero-h, .hero-desc, .hero-go) {
       animation: none;
       opacity: 1;
     }
@@ -860,58 +668,32 @@ const episodes = [
     .home .float-panel {
       clip-path: none;
     }
-    .home .trait,
-    .home .ep *,
-    .home .ep-art {
-      transition: none;
-    }
   }
 
   @media (max-width: 820px) {
     .home .frame {
-      height: 240svh;
+      height: 190svh;
     }
-    .home .pin-grid,
+    .home .energy-head,
     .home .host-grid,
     .home .yours-row {
       grid-template-columns: 1fr;
     }
-    .home .pin {
-      position: static;
+    .home .energy-head .note {
+      justify-self: start;
+    }
+    .home .traits {
+      grid-template-columns: 1fr 1fr;
+      row-gap: 32px;
+    }
+    .home .hero-foot {
+      flex-direction: column-reverse;
+      align-items: stretch;
+    }
+    .home .hero-logo {
+      width: 100%;
     }
     .home .hero-lines span:nth-child(even) {
-      display: none;
-    }
-    .home .trait {
-      min-height: 0;
-      padding-block: 24px 32px;
-    }
-    .home .chain {
-      grid-template-columns: 1fr;
-      padding: 0 0 0 32px;
-    }
-    .home .chain::before,
-    .home .chain::after {
-      top: 0;
-      bottom: 0;
-      left: 0;
-      right: auto;
-      width: 1px;
-      height: auto;
-    }
-    .home .chain::after {
-      transform: scaleY(var(--hp));
-      transform-origin: 50% 0;
-    }
-    .home .chain-stop {
-      top: 6px;
-      left: -38px;
-    }
-    .home .ep {
-      grid-template-columns: 64px 1fr;
-    }
-    .home .ep-when,
-    .home .ep-go {
       display: none;
     }
     .home .sub-row {

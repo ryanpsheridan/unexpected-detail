@@ -1,0 +1,200 @@
+---
+/*
+  Brand evolution: how the identity got from the first round of logo
+  studies to the final artwork, one ruled row per step, each opening the
+  page where that round lives. Linked from the nav, at the client's ask in
+  December 2026. A review page like /concept and the rounds: noindex for
+  good, and private when the site goes public (CLAUDE.md).
+
+  Numbers here carry information (the round), so they are set in Gloock.
+  The final logo closes the page, in the supplied artwork's own colors.
+*/
+import Layout from "../layouts/Layout.astro";
+import Logo from "../components/Logo.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import "../styles/site.css";
+
+const steps = [
+  {
+    n: "01",
+    title: "Logo studies",
+    body: "Type and alignment studies in light and dark, with the first thumbnail directions.",
+    href: "/round-1#round-01",
+  },
+  {
+    n: "02",
+    title: "Picks and alternates",
+    body: "Marcy’s picks from round one, each beside a close alternate, and the first dark tiles.",
+    href: "/round-1#round-02",
+  },
+  {
+    n: "03",
+    title: "Flush right",
+    body: "Every logo flush right with a hanging period, in the three typefaces that landed.",
+    href: "/round-1#round-03",
+  },
+  {
+    n: "04",
+    title: "Contenders",
+    body: "Logos and design elements together, narrowed to the ones still in the running.",
+    href: "/round-1#round-04",
+  },
+  {
+    n: "05",
+    title: "The stagger",
+    body: "The staggered Gloock wordmark and the patterns, every one in light and dark.",
+    href: "/round-1#round-05",
+  },
+  {
+    n: "06",
+    title: "The identity presentation",
+    body: "The whole system on one page, with a live editor for the typeface and color.",
+    href: "/round-2",
+  },
+  {
+    n: "07",
+    title: "The final identity",
+    body: "Gloock with Geist, the dot of the i, and Charcoal & Butter.",
+    href: "/concept",
+  },
+];
+---
+
+<Layout
+  title="Brand evolution, unexpected detail"
+  description="How the unexpected detail identity came together, round by round."
+  noindex={true}
+>
+  <main id="main" class="site evolution">
+    <section class="evo" aria-labelledby="evo-h">
+      <div class="wrap evo-grid">
+        <div class="evo-intro">
+          <h1 id="evo-h" class="t-h1">Brand evolution</h1>
+          <p class="t-l note">
+            Six rounds from the first logo studies to the final identity. Each step opens the page where it
+            lives.
+          </p>
+        </div>
+        <ol class="evo-list">
+          {
+            steps.map((s) => (
+              <li>
+                <a class="step" href={s.href}>
+                  <span class="num step-n">{s.n}</span>
+                  <span class="step-text">
+                    <span class="t-h5">{s.title}</span>
+                    <span class="t-m step-body">{s.body}</span>
+                  </span>
+                  <span class="step-go" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <div class="wrap evo-end">
+        <Logo class="evo-logo" />
+      </div>
+    </section>
+    <SiteFooter />
+  </main>
+</Layout>
+
+<style>
+  .evo {
+    padding-block: clamp(80px, 12vw, 176px) clamp(96px, 12vw, 176px);
+  }
+  .evo-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: clamp(40px, 6vw, 112px);
+    align-items: start;
+  }
+  .evo-intro {
+    position: sticky;
+    top: calc(var(--nav-height) + clamp(40px, 9vh, 112px));
+  }
+  .evo-intro .note {
+    margin-top: 24px;
+    max-width: 34ch;
+    color: var(--muted);
+  }
+  .evo-list {
+    border-top: 1px solid var(--fg);
+  }
+  .step {
+    display: grid;
+    grid-template-columns: clamp(48px, 5vw, 72px) 1fr 28px;
+    align-items: baseline;
+    gap: clamp(16px, 2vw, 28px);
+    padding-block: 24px;
+    border-bottom: 1px solid var(--rule);
+    color: inherit;
+  }
+  .step-n {
+    font-size: clamp(22px, 2vw, 30px);
+    color: var(--muted);
+    transition: color var(--duration-fast) var(--ease-standard);
+  }
+  .step-text {
+    display: grid;
+    gap: 6px;
+  }
+  .step-body {
+    max-width: 44ch;
+    color: var(--muted);
+  }
+  .step-go {
+    align-self: center;
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    translate: -6px 0;
+    transition:
+      opacity var(--duration-fast) var(--ease-standard),
+      translate var(--duration-moderate) var(--ease-emphasized);
+  }
+  /* Hover: the number takes the ink and the arrow comes in. */
+  .step:is(:hover, :focus-visible) .step-n {
+    color: var(--fg);
+  }
+  .step:is(:hover, :focus-visible) .step-go {
+    opacity: 1;
+    translate: 0 0;
+  }
+  .step:focus-visible {
+    outline-offset: 4px;
+  }
+  /* Where it ended up: the primary logo, sticks and all. */
+  .evo-end {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: clamp(96px, 12vw, 176px);
+  }
+  .evo-logo {
+    width: min(100%, 560px);
+    height: auto;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .step *,
+    .step-go {
+      transition: none;
+    }
+  }
+  @media (max-width: 820px) {
+    .evo-grid {
+      grid-template-columns: 1fr;
+    }
+    .evo-intro {
+      position: static;
+    }
+    .step-go {
+      display: none;
+    }
+    .step {
+      grid-template-columns: 44px 1fr;
+    }
+  }
+</style>
