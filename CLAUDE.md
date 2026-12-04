@@ -65,7 +65,10 @@ From Ryan, and the November 2026 review with Marcy:
 - Super minimal, in the concept page's system, not the look of the deck and
   one-pager PDFs. Paper, ink, hairlines, small section labels, one idea per
   spread, and a lot of white space. The page tells the story in order.
-  Shared styles are in `src/styles/site.css`.
+  Shared styles are in `src/styles/site.css`, imported by
+  `Layout.astro` so it always loads before a page's own styles (in a
+  production build, a page's import alone can put it last, and its
+  `.site .wrap` padding then overrides the page's spacing).
 - Gloock is for the logo, and for numbering and stats. Everything else is Geist.
 - No gold text, on any ground: it isn't accessible. Yellow is for the dot of
   the i and small graphics only: Butter (`#E8CB6A`) on dark grounds, Mustard
@@ -81,10 +84,8 @@ From Ryan, and the November 2026 review with Marcy:
   `--logo-fg` and `--logo-dot`, set per ground in `site.css` to the assets'
   own colors. It sits top left in the nav (180px wide, one size, no shrink on scroll) and leads the
   footer. The nav is frosted on the public site (a see-through wash of the
-  ground with a blur behind it, no solid bar), and clear at the top of the
-  page, the wash and blur coming in over 160px of scroll so nothing
-  snaps; on the home page it holds clear until the hero's flip to light
-  is done (`data-nav-clear="0.6"`), so no bar ever shows over the photo; over any section marked
+  ground with a blur behind it, no solid bar), and clear with no wash at
+  the top of the page, so the home hero's photo runs up behind the logo; over any section marked
   `data-tone="dark"` it switches to the dark wash and light ink by itself
   (`Nav.astro`). In the nav, the footer and the home hero it is drawn `bare`,
   without the falling line (the client, December 2026: the sticks belong
@@ -106,15 +107,13 @@ From Ryan, and the November 2026 review with Marcy:
   hero, dark, after the concept page's opening (the line row, then the
   headline bottom left and the bare logo large on the right, over the
   road at dusk far behind, as the beach is behind the close); "A podcast
-  built around..." on paper, one held stage with two beats: the line
-  arrives word by word, the rule draws, the note settles; then the line
-  leaves word by word and "Smart. Warm. A little offbeat." arrives the
-  same way over the same rule, with the four traits lighting in row by
-  row where the note was; "The best stories never make the bio." on a floating dark
-  panel that opens to full width, with a held stage (the words on the
-  container edge, a stepper of four short hairlines (the current
-  one white, the rest faint) outside the container in the margin left of
-  them, and four photos of Marcy on the right, changing together), behind which the page turns dark and stays dark (Ryan: no
+  built around..." on paper, whose second half, on the same paper, is how
+  the show feels ("Smart. Warm. A little offbeat." smaller on the left,
+  the four traits as a ruled list on the right, one opacity fade, no
+  line drawing); "The best stories never make the bio." on a floating dark
+  panel that opens to full width, with a held stage (a vertical stepper in
+  the margin, the words, and four photos of Marcy on the right, changing
+  together), behind which the page turns dark and stays dark (Ryan: no
   flip back to paper before the footer); and the dark close, with the
   beach shoot far behind it. Photos are in `public/photos/`, from the
   client's December 2026 set. Use the photos as grounds and moments, not
