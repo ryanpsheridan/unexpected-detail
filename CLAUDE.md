@@ -80,8 +80,9 @@ From Ryan, and the November 2026 review with Marcy:
   rebuild it from text or bars, or edit its paths. Colors come from
   `--logo-fg` and `--logo-dot`, set per ground in `site.css` to the assets'
   own colors. It sits top left in the nav (180px wide, one size, no shrink on scroll) and leads the
-  footer. The nav is transparent on the public site; over any section
-  marked `data-tone="dark"` it switches to light ink by itself
+  footer. The nav is frosted on the public site (a see-through wash of the
+  ground with a blur behind it, no solid bar); over any section marked
+  `data-tone="dark"` it switches to the dark wash and light ink by itself
   (`Nav.astro`). In the nav, the footer and the home hero it is drawn `bare`,
   without the falling line (the client, December 2026: the sticks belong
   to the brand, not the logo there); the full artwork stays on the
@@ -101,12 +102,13 @@ From Ryan, and the November 2026 review with Marcy:
 - The home page, condensed in December 2026: a hero after the concept
   page's opening (the line row, then the headline bottom left and the bare
   logo large on the right), "A podcast built around...", the energy
-  section with all four traits in one view, Marcy's panel ("The best
-  stories never make the bio.", then a held stage where four photos of
-  her change on the left and the words change on the right), a
-  full-screen band of behind-the-scenes photos with a line per photo
-  (those two are back to back as two takes for Ryan's review; one may
-  go), and the dark close with the beach shoot far
+  section with all four traits in one view (its hairline draws with the
+  scroll, picking up section 2's rule, and each trait rises as the line
+  reaches it), the host story on paper ("The best stories never make the
+  bio.", then a held stage: a vertical stepper in the margin, the words,
+  and four photos of Marcy on the right, changing together), and the dark
+  close. Only the opening and the close are dark: no two dark sections
+  back to back with the beach shoot far
   behind it. Photos are in `public/photos/`, from the client's December
   2026 set, each in a wide crop and a tall one for phones. Use the photos
   as grounds and moments, not as galleries. The

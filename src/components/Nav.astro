@@ -56,6 +56,8 @@ const here = Astro.url.pathname.replace(/\/$/, "") || "/";
     align-items: center;
     padding: 0 var(--page-padding, clamp(16px, 4.4vw, 64px));
     background: var(--nav-bg, #faf9f6);
+    -webkit-backdrop-filter: var(--nav-blur, none);
+    backdrop-filter: var(--nav-blur, none);
     color: var(--nav-fg, var(--color-text));
     /* No color transition: a page that changes its ground with the scroll
        (the home page's flip) drives these every frame, and a transition
@@ -127,6 +129,7 @@ const here = Astro.url.pathname.replace(/\/$/, "") || "/";
 
   /* Over a dark section: light ink and the light artwork's colors. */
   .site-nav.over-dark {
+    --nav-bg: rgb(36 31 28 / 0.76);
     --nav-fg: #faf9f6;
     --logo-fg: #fff;
     --logo-dot: #eeca57;
