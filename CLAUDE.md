@@ -53,10 +53,12 @@ Only when Ryan says the site goes public:
   type, alignment, shapes and color chapters all use the home page's
   stepped list (`StepList.astro`),
   and its row of lines arrives upright and falls on one more step of
-  scroll. After the type (the faces centered on each other) comes the
-  alignment: the alignments tried in round one, the two lines gliding
-  between them, landing on the artwork. It ends on the home page's close
-  (`Close.astro`). It never links
+  scroll. Order: type (each face on one line, centered), alignment (one
+  line, centered stack, stagger reversed, stagger right, where the bare
+  artwork lands with its dot still in ink), shapes, color, then "The
+  final" (the hero's line row rising with one line falling, over the
+  artwork as its dot warms), then the home page's close (`Close.astro`).
+  The chapter lists are names only. It never links
   to the working rounds.
 - `/concept`: the final brand identity.
 - `/round-2`: round 06, the identity presentation with its live editor.
