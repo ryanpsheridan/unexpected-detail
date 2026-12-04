@@ -117,8 +117,8 @@ From Ryan, and the November 2026 review with Marcy:
   frame", and turns dark again behind the host panel for the rest of the page.
 - The home page, condensed and reordered in December 2026. In order: the
   hero, dark, after the concept page's opening (the line row, then the
-  headline bottom left and the bare logo large on the right, over the
-  road at dusk far behind, as the beach is behind the close); "A podcast
+  headline bottom left and the bare logo large on the right, on the
+  plain dark ground: the road photo was removed, Ryan, December 2026); "A podcast
   built around..." on paper; "The best stories never make the bio." on a
   floating dark panel that opens to full width, with a held stage (after
   empathy.com: a list of four short headings, the current one lit and open
@@ -147,7 +147,6 @@ From Ryan, and the November 2026 review with Marcy:
 - The home page opens dark and flips to light as the visitor scrolls into
   "Curiosity flips the frame", as one continuous change, and back to dark
   behind the host panel. The hero's content holds (sticky) for the whole
-  flip, then scrolls on once the page is fully light; the nav and the
-  road photo behind are not held (Ryan, December 2026).
+  flip, then scrolls on once the page is fully light; the nav is not held (Ryan, December 2026).
 - Listener-facing pages leave out the conversation rhythm (the five beats),
   which stays internal, and the old mission line.

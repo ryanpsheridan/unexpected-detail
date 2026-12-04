@@ -101,10 +101,6 @@ const story = [
     <!-- 1. Opening: the line, then the headline; as the page scrolls away,
          "flips" turns over, and the page turns light with it -->
     <section class="hero" id="hero" aria-labelledby="hero-h">
-      <picture class="hero-bg" aria-hidden="true">
-        <source media="(max-width: 820px)" srcset="/photos/hero-road-tall.webp" />
-        <img src="/photos/hero-road-wide.webp" width="1920" height="1080" alt="" fetchpriority="high" />
-      </picture>
       <div class="hero-in">
         <div class="wrap">
           <div class="hero-col">
@@ -345,34 +341,11 @@ const story = [
     /* The hero holds while the page turns light: its content is sticky
        inside a section one flip taller than the screen (the flip takes
        60% of a screen of scroll), so it stays put through the turn and
-       scrolls on once the page is fully light. The nav and the photo
-       behind are not held. */
+       scrolls on once the page is fully light. The nav is not held. */
     height: calc(160svh - var(--nav-height));
   }
   :root:not(.js) .home .hero {
     height: auto;
-  }
-  /* The road at dusk, far behind the opening, like the beach behind the
-     close: muted, fading out at the foot, and gone as the page turns
-     light. */
-  .home .hero-bg {
-    position: absolute;
-    inset: calc(-1 * var(--nav-height)) 0 auto;
-    height: 100svh;
-    z-index: -1;
-    opacity: calc((1 - var(--flip)) * 0.28);
-    pointer-events: none;
-  }
-  .home .hero-bg img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 30%;
-    filter: grayscale(0.5);
-    mask-image: linear-gradient(to bottom, #000 45%, transparent);
-  }
-  :root:not(.js) .home .hero-bg {
-    opacity: 0.28;
   }
   .home .hero-in {
     position: sticky;
