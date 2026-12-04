@@ -27,7 +27,9 @@
      artwork on light grounds, the light artwork on dark ones. */
   --logo-fg: #141414;
   --logo-dot: #b8890f;
-  --nav-bg: var(--bg);
+  /* The nav is transparent; over a dark section (data-tone="dark") it
+     switches to light ink on its own (Nav.astro). */
+  --nav-bg: transparent;
   --nav-fg: var(--fg);
   --gutter: clamp(16px, 4.4vw, 64px);
   --page-padding: var(--gutter);

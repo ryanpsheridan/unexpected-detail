@@ -258,8 +258,6 @@ const fontsHref =
   const idea = document.getElementById("idea")!;
   const ideaWords = [...idea.querySelectorAll<HTMLElement>(".lw")];
   const stages = [...document.querySelectorAll<HTMLElement>(".scrolly")];
-  const darks = [...document.querySelectorAll<HTMLElement>("[data-tone='dark']")];
-  const navH = () => parseFloat(getComputedStyle(root).getPropertyValue("--nav-height")) || 64;
 
   let queued = false;
   const update = () => {
@@ -280,15 +278,6 @@ const fontsHref =
       s.dataset.step = String(Math.min(n - 1, Math.floor(p * n)));
     }
 
-    // The nav takes the dark ground when one sits under it.
-    const y = navH() / 2;
-    root.classList.toggle(
-      "nav-dark",
-      darks.some((d) => {
-        const b = d.getBoundingClientRect();
-        return b.top <= y && b.bottom >= y;
-      }),
-    );
   };
   const kick = () => {
     if (!queued) {
@@ -315,14 +304,6 @@ const fontsHref =
 </script>
 
 <style is:global>
-  /* The nav sits on paper, and on charcoal while a dark section is under it. */
-  :root:has(.site.evo).nav-dark {
-    --nav-bg: var(--ud-charcoal);
-    --nav-fg: var(--ud-paper);
-    --logo-fg: #fff;
-    --logo-dot: #eeca57;
-  }
-
   /* ---------- 1. opening ---------- */
   .evo .evo-open {
     min-height: calc(100svh - var(--nav-height));

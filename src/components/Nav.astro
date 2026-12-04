@@ -6,7 +6,9 @@
   right, and a full-screen menu. Sticky, 64px tall (--nav-height), so
   anything else sticky on a page offsets by it.
 
-  A page can recolor it with --nav-bg and --nav-fg, and the logo with
+  On the public site (site.css) it is transparent, and while a section
+  marked data-tone="dark" sits under it, it takes light ink and the light
+  artwork's colors by itself. A page can recolor it with --nav-bg and --nav-fg, and the logo with
   --logo-fg and --logo-dot (the home page does, so the nav flips with the
   page from dark to light). Without them it sits on the identity's paper
   (#faf9f6) in ink, with the logo in the dark artwork's own colors.
@@ -123,6 +125,13 @@ const here = Astro.url.pathname.replace(/\/$/, "") || "/";
     transform: translateY(-3.75px) rotate(-45deg);
   }
 
+  /* Over a dark section: light ink and the light artwork's colors. */
+  .site-nav.over-dark {
+    --nav-fg: #faf9f6;
+    --logo-fg: #fff;
+    --logo-dot: #eeca57;
+  }
+
   /* Open, the nav takes the menu's colors so the close button reads. */
   :global(body.menu-open) .site-nav {
     background: var(--color-bg);
@@ -193,6 +202,34 @@ const here = Astro.url.pathname.replace(/\/$/, "") || "/";
     hamburger.setAttribute("aria-label", open ? "Close menu" : "Menu");
     document.body.classList.toggle("menu-open", open);
     document.body.style.overflow = open ? "hidden" : "";
+  }
+
+  // Which ground is under the nav: light ink over any data-tone="dark"
+  // section that crosses its middle.
+  const nav = document.querySelector<HTMLElement>(".site-nav")!;
+  const darks = [...document.querySelectorAll<HTMLElement>("[data-tone='dark']")];
+  if (darks.length) {
+    let queued = false;
+    const check = () => {
+      queued = false;
+      const y = nav.offsetHeight / 2;
+      nav.classList.toggle(
+        "over-dark",
+        darks.some((d) => {
+          const b = d.getBoundingClientRect();
+          return b.top <= y && b.bottom >= y;
+        }),
+      );
+    };
+    const kick = () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(check);
+      }
+    };
+    addEventListener("scroll", kick, { passive: true });
+    addEventListener("resize", kick);
+    check();
   }
 
   hamburger.addEventListener("click", () => setMenu(!overlay.classList.contains("open")));
