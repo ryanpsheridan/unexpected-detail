@@ -56,7 +56,7 @@ Only when Ryan says the site goes public:
 
 The nav (`src/components/Nav.astro`) links Home, Contact, Concept and Brand
 evolution. The rounds are linked only from the foot of the concept page. The footer carries a small "Designed by Ryan Sheridan Studio"
-credit linking to https://ryansheridan.studio/.
+credit linking to https://ryansheridan.studio/start-a-project.
 
 ## Design direction for the site
 
@@ -99,21 +99,24 @@ From Ryan, and the November 2026 review with Marcy:
 - The site's dark surface is `#241F1C`: the brand charcoal, a touch darker
   and warmer. The home page opens dark, flips light at "Curiosity flips the
   frame", and flips back to dark for the last section.
-- The home page, condensed in December 2026: a hero after the concept
-  page's opening (the line row, then the headline bottom left and the bare
-  logo large on the right), "A podcast built around...", the energy
-  section with all four traits in one view (its hairline draws with the
-  scroll, picking up section 2's rule, and each trait rises as the line
-  reaches it), the host story on paper ("The best stories never make the
-  bio.", then a held stage: a vertical stepper in the margin, the words,
-  and four photos of Marcy on the right, changing together), and the dark
-  close. Only the opening and the close are dark: no two dark sections
-  back to back with the beach shoot far
-  behind it. Photos are in `public/photos/`, from the client's December
-  2026 set, each in a wide crop and a tall one for phones. Use the photos
-  as grounds and moments, not as galleries. The
-  handoff and episode list were removed. Scroll-linked effects
-  never pin the page in a way that feels like the scroll stopped.
+- The home page, condensed and reordered in December 2026, alternating
+  dark and light so no two dark (or two similar light) sections sit
+  together: the hero, dark, after the concept page's opening (the line
+  row, then the headline bottom left and the bare logo large on the
+  right); "A podcast built around..." on paper; "The best stories never
+  make the bio." on a floating dark panel that opens to full width, with
+  a held stage (a vertical stepper in the margin, the words, and four
+  photos of Marcy on the right, changing together); "Smart. Warm. A
+  little offbeat." with all four traits in one view (its hairline draws
+  with the scroll and each trait rises as the line reaches it); and the
+  dark close, with the beach shoot far behind it. Photos are in
+  `public/photos/`, from the client's December 2026 set. Use the photos as
+  grounds and moments, not as galleries. The handoff and episode list
+  were removed. Scroll-linked effects never pin the page in a way that
+  feels like the scroll stopped.
+- The footer: the bare logo, then "Designed by Ryan Sheridan Studio"
+  (linking to https://ryansheridan.studio/start-a-project) where the
+  tagline used to be, where to listen, and the handle.
 - Product facts, audience and voice live in `PRODUCT.md`.
 - The home page opens dark and flips to light as the visitor scrolls into
   "Curiosity flips the frame", as one continuous change. The rest stays light.

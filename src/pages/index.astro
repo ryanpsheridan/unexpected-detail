@@ -13,13 +13,14 @@
   2. "A podcast built around what rarely makes the final edit." arrives
      word by word, a rule draws across beneath it, and the note settles
      under its right end. Then the page moves on.
-  3. Smart. Warm. A little offbeat. with the four traits in one view. The
-     rule that drew under section 2 carries on here: the hairline over the
-     traits draws left to right with the scroll, and each trait comes up
-     as the line reaches it.
-  4. On paper: "The best stories never make the bio.", then a held stage:
-     a vertical stepper in the margin, the words beside it, and four
-     photos of Marcy on the right, changing together with the scroll.
+  3. A floating dark panel (after berryreader.com) that opens to full width
+     and stays open: "The best stories never make the bio.", then a held
+     stage: a vertical stepper in the margin, the words, and four photos of
+     Marcy on the right, changing together with the scroll. It sits
+     between the two light sections so they never read as one.
+  4. Smart. Warm. A little offbeat. with the four traits in one view; the
+     hairline over the traits draws left to right with the scroll, and
+     each trait comes up as the line reaches it.
   5. The page flips back to dark: Everyone has one. What's yours?
 
   The handoff and the episode list are gone from here; the episodes live
@@ -136,7 +137,35 @@ const story = [
       </div>
     </section>
 
-    <!-- 3. The energy: the heading and the four traits, in one view -->
+    <!-- 3. The host, on a floating dark panel that opens to full width. The
+         stage holds while a stepper marks the slide, the words change, and
+         four photos of Marcy change beside them. -->
+    <section class="host float" id="float" aria-labelledby="host-h">
+      <div class="float-panel on-dark" data-tone="dark">
+      <div class="wrap">
+        <h2 id="host-h" class="t-h2 host-h"><span>The best stories</span><span>never make the bio.</span></h2>
+      </div>
+      <div class="story" id="story" data-step="0" style={`--n:${story.length}`}>
+        <div class="story-stage">
+          <div class="wrap host-grid">
+            <ol class="stepper" aria-hidden="true">
+              {story.map(() => <li />)}
+            </ol>
+            <div class="story-texts">
+              {story.map((p, k) => <p class="t-h3 story-text" data-at={k}>{p.text}</p>)}
+            </div>
+            <div class="host-photo">
+              <div class="story-imgs">
+                {story.map((p, k) => <img src={p.src} width="944" height="1108" alt={p.alt} loading="lazy" data-at={k} />)}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- 4. The energy: the heading and the four traits, in one view -->
     <section class="energy" aria-labelledby="energy-h">
       <div class="wrap">
         <div class="energy-head">
@@ -153,32 +182,6 @@ const story = [
             ))
           }
         </ul>
-      </div>
-    </section>
-
-    <!-- 4. The host. The stage holds while a stepper marks the slide, the
-         words change, and four photos of Marcy change beside them. -->
-    <section class="host" aria-labelledby="host-h">
-      <div class="wrap">
-        <h2 id="host-h" class="t-h2 host-h"><span>The best stories</span><span>never make the bio.</span></h2>
-      </div>
-      <div class="story" id="story" data-step="0" style={`--n:${story.length}`}>
-        <div class="story-stage">
-          <div class="wrap host-grid">
-            <ol class="stepper" aria-hidden="true">
-              {story.map(() => <li />)}
-            </ol>
-            <div class="story-texts">
-              {story.map((p, k) => <p class="t-h3 story-text" data-at={k}>{p.text}</p>)}
-            </div>
-            <figure class="host-photo">
-              <div class="story-imgs">
-                {story.map((p, k) => <img src={p.src} width="944" height="1108" alt={p.alt} loading="lazy" data-at={k} />)}
-              </div>
-              <figcaption class="t-s">Hosted by Marcy</figcaption>
-            </figure>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -226,6 +229,7 @@ const story = [
   const frame = $("frame");
   const join = $("join");
   const traitsEl = $("traits");
+  const float = $("float");
 
   const storyEl = $("story");
 
@@ -244,6 +248,7 @@ const story = [
     const fp = pinned(frame);
     const jt = join.getBoundingClientRect().top;
     const tr = traitsEl.getBoundingClientRect();
+    const fr = float.getBoundingClientRect();
     return {
       // "flips" turns over with the scroll, slowly enough to watch: the
       // whole turn takes 60% of a screen of scrolling, eased in and out so
@@ -255,7 +260,9 @@ const story = [
       note: ease(clamp((fp - 0.62) / 0.16)),
       f2: ease(clamp((vh * 0.95 - jt) / (vh * 0.45))),
       // The traits' hairline draws as it rises through the lower half of
-      // the screen, picking up where section 2's rule left off.
+      // the screen.
+      // The panel opens from inset with round corners to full width.
+      fi: ease(clamp((vh - fr.top) / (vh * 0.75))),
       tp: clamp((vh * 0.92 - tr.top) / (vh * 0.42)),
     };
   };
@@ -277,6 +284,7 @@ const story = [
     frame.style.setProperty("--rp", cur.rule.toFixed(4));
     frame.style.setProperty("--np", cur.note.toFixed(4));
     traitsEl.style.setProperty("--tp", cur.tp.toFixed(4));
+    float.style.setProperty("--fi", cur.fi.toFixed(4));
 
     // The story steps from slide to slide with the scroll.
     const step = (el: HTMLElement, p: number) => {
@@ -556,7 +564,7 @@ const story = [
   /* All in one view: the heading with its note, then the four traits in a
      row under one hairline. */
   .home .energy {
-    padding-block: clamp(72px, 10vh, 140px) clamp(96px, 12vw, 180px);
+    padding-block: clamp(120px, 16vh, 200px) clamp(96px, 12vw, 180px);
   }
   .home .energy-head {
     display: grid;
@@ -613,9 +621,25 @@ const story = [
     color: var(--muted);
   }
 
-  /* ---------- 4. the host ---------- */
-  .home .host {
-    padding-top: clamp(64px, 8vw, 120px);
+  /* ---------- 3. the host, on the floating panel ---------- */
+  /* The panel is always full width, so its content never changes width;
+     only its visible edge grows, by a clip that starts one gutter in on
+     each side with round corners and opens to the full screen. */
+  .home .float {
+    --fi: 0;
+  }
+  .home .float-panel {
+    padding-top: clamp(96px, 14vw, 200px);
+    clip-path: inset(
+      0 calc((1 - var(--fi)) * var(--gutter)) round calc((1 - var(--fi)) * 24px)
+    );
+  }
+  :root:not(.js) .home .float {
+    --fi: 1;
+  }
+  /* Content keeps clear of the clipped edge even before the panel opens. */
+  .home .float-panel .wrap {
+    padding-inline: calc(var(--gutter) + clamp(20px, 4vw, 64px));
   }
   .home .host-h {
     max-width: 16ch;
@@ -659,7 +683,7 @@ const story = [
   }
   .home .host-photo {
     justify-self: end;
-    width: min(100%, 440px, calc((100svh - var(--nav-height) - 120px) * 944 / 1108));
+    width: min(100%, 440px, calc((100svh - var(--nav-height) - 96px) * 944 / 1108));
   }
   .home .story-imgs {
     display: grid;
@@ -673,14 +697,11 @@ const story = [
     aspect-ratio: 944 / 1108;
     object-fit: cover;
   }
-  .home .host-photo figcaption {
-    margin-top: 12px;
-    color: var(--muted);
-  }
 
   /* The stepper: a hairline rail with a stop per slide. An ink line fills
      down to the current stop; stops passed are ink, the current one is
-     the brand's dot (Mustard, a small graphic), the rest are open. */
+     the brand's dot (Butter on the dark panel, a small graphic), the rest
+     are open. */
   .home .stepper {
     --sp: 0;
     position: relative;
@@ -732,8 +753,8 @@ const story = [
   .home .story[data-step="1"] .stepper li:nth-child(2),
   .home .story[data-step="2"] .stepper li:nth-child(3),
   .home .story[data-step="3"] .stepper li:nth-child(4) {
-    background: var(--ud-mustard);
-    border-color: var(--ud-mustard);
+    background: var(--dot);
+    border-color: var(--dot);
   }
 
   /* One slide at a time: the current photo fades over the last and
@@ -841,6 +862,9 @@ const story = [
     }
     .home .trait {
       translate: none;
+    }
+    .home .float-panel {
+      clip-path: none;
     }
     .js .home .story-imgs img[data-at] {
       scale: none;

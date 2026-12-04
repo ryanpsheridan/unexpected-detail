@@ -11,12 +11,9 @@ import Logo from "./Logo.astro";
 <footer class="site-foot">
   <div class="wrap foot-row">
     <a href="/" class="foot-logo" aria-label="unexpected detail, home"><Logo bare label="" /></a>
-    <p>Curiosity flips the frame.</p>
+    <p>Designed by <a class="credit" href="https://ryansheridan.studio/start-a-project" target="_blank" rel="noopener">Ryan Sheridan Studio</a></p>
     <p class="muted">Apple Podcasts · Spotify · YouTube, from December 2026</p>
     <p class="muted">@unexpecteddetail</p>
-  </div>
-  <div class="wrap credit">
-    <p class="muted">Designed by <a href="https://ryansheridan.studio/" target="_blank" rel="noopener">Ryan Sheridan Studio</a></p>
   </div>
 </footer>
 
@@ -50,19 +47,15 @@ import Logo from "./Logo.astro";
   .foot-row p {
     line-height: 1.4;
   }
-  /* The studio credit: one small line under the row. */
+  /* The studio credit, in the row where the tagline used to sit. */
   .credit {
-    margin-top: 20px;
-    font-size: 12px;
-  }
-  .credit a {
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
-    transition: color var(--duration-fast) var(--ease-standard);
+    transition: opacity var(--duration-fast) var(--ease-standard);
   }
-  .credit a:hover {
-    color: var(--fg);
+  .credit:hover {
+    opacity: 0.6;
   }
   @media (max-width: 820px) {
     .foot-row {
