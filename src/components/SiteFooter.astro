@@ -6,19 +6,13 @@
   --muted from site.css.
 */
 import Logo from "./Logo.astro";
-
-interface Props {
-  /** Where to listen. The home page sets it just above, so it leaves it out here. */
-  listen?: boolean;
-}
-const { listen = true } = Astro.props;
 ---
 
 <footer class="site-foot">
   <div class="wrap foot-row">
     <a href="/" class="foot-logo" aria-label="unexpected detail, home"><Logo bare label="" /></a>
     <p>Designed by <a class="credit" href="https://ryansheridan.studio/start-a-project" target="_blank" rel="noopener">Ryan Sheridan Studio</a></p>
-    {listen && <p class="muted">Apple Podcasts · Spotify · YouTube, from December 2026</p>}
+    <p class="muted">Apple Podcasts · Spotify · YouTube, from December 2026</p>
     <p class="muted">@unexpecteddetail</p>
   </div>
 </footer>
