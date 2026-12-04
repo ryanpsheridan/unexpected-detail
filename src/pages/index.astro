@@ -12,15 +12,16 @@
      over like a card and the page turns light at the same pace. Nothing pins.
   2. "A podcast built around what rarely makes the final edit." arrives
      word by word, a rule draws across beneath it, and the note settles
-     under its right end. Then, on the same paper, the second half of the
-     section: how it feels. Smart. Warm. A little offbeat. on the left and
-     the four traits as a ruled list on the right, fading in once.
+     under its right end.
   3. A floating dark panel (after berryreader.com) that opens to full width
      and stays open: "The best stories never make the bio.", then a held
      stage (after empathy.com): a list of four lines on the left, where the
      current one is lit and opens to its second sentence while the rest
      wait dimmed, and four photos of Marcy on the right, changing together
      with the scroll. The page turns dark behind it and stays dark to the end.
+  3b. How it feels, in light ink on the dark ground: Smart. Warm. A little
+     offbeat. on the left and the four traits as a ruled list on the
+     right, fading in once.
   4. Everyone has an unexpected detail. What's yours?
 
   The handoff and the episode list are gone from here; the episodes live
@@ -145,26 +146,6 @@ const story = [
       </div>
     </section>
 
-    <!-- 2b. How it feels: the second half of section 2, on the same paper -->
-    <section class="feel" id="feel" aria-labelledby="feel-h">
-      <div class="wrap feel-grid">
-        <div class="feel-head">
-          <h2 id="feel-h" class="t-h3"><span>Smart. Warm.</span> <span>A little offbeat.</span></h2>
-          <p class="t-m feel-note">Thoughtfully produced without feeling produced. Fun without feeling forced.</p>
-        </div>
-        <ul class="traits">
-          {
-            traits.map((t) => (
-              <li class="trait">
-                <h3 class="t-h5">{t.t}</h3>
-                <p class="t-m">{t.b}</p>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-    </section>
-
     <!-- 3. The host, on a floating dark panel that opens to full width. The
          stage holds while the list lights one line at a time and four
          photos of Marcy change beside it. -->
@@ -196,6 +177,27 @@ const story = [
           </div>
         </div>
       </div>
+      </div>
+    </section>
+
+    <!-- 3b. How it feels: after the host panel, on the dark ground that
+         carries on to the footer -->
+    <section class="feel" id="feel" aria-labelledby="feel-h">
+      <div class="wrap feel-grid">
+        <div class="feel-head">
+          <h2 id="feel-h" class="t-h3"><span>Smart. Warm.</span> <span>A little offbeat.</span></h2>
+          <p class="t-m feel-note">Thoughtfully produced without feeling produced. Fun without feeling forced.</p>
+        </div>
+        <ul class="traits">
+          {
+            traits.map((t) => (
+              <li class="trait">
+                <h3 class="t-h5">{t.t}</h3>
+                <p class="t-m">{t.b}</p>
+              </li>
+            ))
+          }
+        </ul>
       </div>
     </section>
 
@@ -241,7 +243,7 @@ const story = [
 
   const hero = $("hero");
   const frame = $("frame");
-  const join = $("join");
+  const feelEl = $("feel");
   const float = $("float");
 
   const storyEl = $("story");
@@ -259,7 +261,7 @@ const story = [
   const targets = () => {
     const vh = innerHeight;
     const fp = pinned(frame);
-    const jt = join.getBoundingClientRect().top;
+    const jt = feelEl.getBoundingClientRect().top;
     const fr = float.getBoundingClientRect();
     return {
       // "flips" turns over with the scroll, slowly enough to watch: the
@@ -271,8 +273,9 @@ const story = [
       rule: ease(clamp((fp - 0.42) / 0.2)),
       note: ease(clamp((fp - 0.62) / 0.16)),
       // The page turns dark again behind the host panel, while the panel
-      // still covers the screen, so the rest of the page (the close and
-      // the footer) sits on one dark ground with no flash of paper.
+      // still covers the screen, so the rest of the page (how it feels,
+      // the close and the footer) sits on one dark ground with no flash
+      // of paper.
       f2: ease(clamp((vh * 1.6 - jt) / (vh * 0.45))),
       // The panel opens from inset with round corners to full width.
       fi: ease(clamp((vh - fr.top) / (vh * 0.75))),
@@ -318,7 +321,7 @@ const story = [
   kick();
 
   // How it feels: one quiet fade as it arrives, nothing else.
-  const feel = $("feel");
+  const feel = feelEl;
   const feelIo = new IntersectionObserver(
     ([e]) => {
       if (e.isIntersecting) {
@@ -358,7 +361,7 @@ const story = [
     --flip: 1;
     --wp: 1;
   }
-  :root:not(.js) .home :is(.hero, .yours, .site-foot) {
+  :root:not(.js) .home :is(.hero, .feel, .yours, .site-foot) {
     --bg: var(--ud-charcoal);
     --fg: var(--ud-paper);
     --muted: color-mix(in srgb, var(--ud-paper) 68%, transparent);
@@ -591,12 +594,11 @@ const story = [
     height: auto;
   }
 
-  /* ---------- 2b. how it feels ---------- */
-  /* The second half of section 2: smaller than the line above it, so it
-     reads as a continuation, not a new section. The heading and its note
-     on the left, the traits as a ruled list on the right. */
+  /* ---------- 3b. how it feels ---------- */
+  /* After the host panel, on the dark ground, in light ink: the heading
+     and its note on the left, the traits as a ruled list on the right. */
   .home .feel {
-    padding-block: clamp(32px, 5vh, 72px) clamp(120px, 16vw, 220px);
+    padding-top: clamp(120px, 16vw, 220px);
   }
   .home .feel-grid {
     display: grid;

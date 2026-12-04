@@ -107,15 +107,15 @@ From Ryan, and the November 2026 review with Marcy:
   hero, dark, after the concept page's opening (the line row, then the
   headline bottom left and the bare logo large on the right, over the
   road at dusk far behind, as the beach is behind the close); "A podcast
-  built around..." on paper, whose second half, on the same paper, is how
-  the show feels ("Smart. Warm. A little offbeat." smaller on the left,
-  the four traits as a ruled list on the right, one opacity fade, no
-  line drawing); "The best stories never make the bio." on a floating dark
-  panel that opens to full width, with a held stage (after empathy.com: a
-  list of four short headings, the current one lit and open to its line,
-  the rest dimmed, and four photos of Marcy on the right, changing
-  together; no stepper), behind which the page turns dark and stays dark (Ryan: no
-  flip back to paper before the footer); and the dark close, with the
+  built around..." on paper; "The best stories never make the bio." on a
+  floating dark panel that opens to full width, with a held stage (after
+  empathy.com: a list of four short headings, the current one lit and open
+  to its line, the rest dimmed, and four photos of Marcy on the right,
+  changing together; no stepper), behind which the page turns dark and
+  stays dark (Ryan: no flip back to paper before the footer); then how the
+  show feels, in light ink on that dark ground ("Smart. Warm. A little
+  offbeat." smaller on the left, the four traits as a ruled list on the
+  right, one opacity fade, no line drawing); and the dark close, with the
   beach shoot far behind it. Photos are in `public/photos/`, from the
   client's December 2026 set. Use the photos as grounds and moments, not
   as galleries. The handoff and episode list were removed. Scroll-linked
