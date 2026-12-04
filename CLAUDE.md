@@ -43,7 +43,8 @@ Only when Ryan says the site goes public:
 
 ## Pages
 
-- `/`: the podcast's home page (round one of the site design).
+- `/`: the podcast's home page (round one of the site design), drawn by
+  `HomePage.astro`; `/2` is the same page with no color turn, for review.
 - `/contact`: the contact form (a prototype until a form service is chosen).
 - `/episodes`: the episode list (placeholders), hidden from the nav until
   there are episodes, and `noindex`.
@@ -147,9 +148,14 @@ From Ryan, and the November 2026 review with Marcy:
 - Product facts, audience and voice live in `PRODUCT.md`.
 - The home page opens dark and turns light, then back to dark behind the
   host panel. On staging (December 2026, being tried): the hero holds
-  still on its own dark ground (`on-dark`), and only "flips" turns over
-  in the first 40% of a screen of scroll; the page turns light only as
-  the hero scrolls off, its foot fading into the page. Production still
-  has the earlier version, where the whole hero changes with the flip.
+  still on its own dark ground (`on-dark`), its photo melting into the
+  dark, and only "flips" turns over in the first 40% of a screen of
+  scroll. Two versions of where the page turns light, both from
+  `src/components/HomePage.astro`: `/` (`flip="frame"`) keeps "A podcast
+  built around..." dark while its words light up, and turns the page
+  light as its rule draws across; `/2` (`flip="after"`, noindex) has no
+  turn at all, the paper simply starting below the hero. Production
+  still has the earlier version, where the whole hero changes with the
+  flip.
 - Listener-facing pages leave out the conversation rhythm (the five beats),
   which stays internal, and the old mission line.
