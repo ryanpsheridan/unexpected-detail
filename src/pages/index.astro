@@ -979,18 +979,39 @@ const story = [
     .home .feel-grid {
       grid-template-columns: 1fr;
     }
-    /* Phones: the photo on top, then the list. */
+    /* Phones: the panel's content sits on the same gutter as the
+       sections below it, and the panel opens from half a gutter in, so
+       the content still clears its edge while it opens (the opening rule
+     is below, outside this block, so less motion can still drop it). */
+    .home .float-panel .wrap {
+      padding-inline: var(--gutter);
+    }
+    /* The photo on top, full width at 4:3, then the list, full width. */
     .home .host-grid {
       grid-template-columns: 1fr;
       gap: 24px;
     }
     .home .host-photo {
       order: -1;
-      justify-self: start;
-      width: min(100%, calc((100svh - var(--nav-height) - 400px) * 944 / 1108));
+      justify-self: stretch;
+      width: 100%;
+    }
+    .home .story-imgs img {
+      aspect-ratio: 4 / 3;
+    }
+    .home .story-list,
+    .home .story-b > p {
+      max-width: none;
     }
     .home .story-list {
       gap: 14px;
+    }
+    /* The close fills the screen. */
+    .home .yours {
+      min-height: 100svh;
+      display: grid;
+      align-content: center;
+      padding-block: clamp(96px, 14vw, 160px);
     }
     .home .story-b > p::before {
       height: 8px;
@@ -1007,6 +1028,13 @@ const story = [
     }
     .home .hero-lines span:nth-child(even) {
       display: none;
+    }
+  }
+  @media (max-width: 820px) and (prefers-reduced-motion: no-preference) {
+    .home .float-panel {
+      clip-path: inset(
+        0 calc((1 - var(--fi)) * var(--gutter) / 2) round calc((1 - var(--fi)) * 16px)
+      );
     }
   }
 </style>

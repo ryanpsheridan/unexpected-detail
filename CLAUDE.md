@@ -122,7 +122,9 @@ From Ryan, and the November 2026 review with Marcy:
   yours?" centered at H1, its words lighting up with the scroll (after
   empathy.com's closing line; color only), then one button, "Follow us on
   Instagram". The sign-up form and the "Share yours" note were removed
-  from the home page (Ryan, December 2026). Photos are in `public/photos/`, from the
+  from the home page (Ryan, December 2026). On phones the story's photo runs full
+  width at 4:3 with the list full width under it, on the same gutter as
+  the sections below, and the close fills the screen. Photos are in `public/photos/`, from the
   client's December 2026 set. Use the photos as grounds and moments, not
   as galleries. The handoff and episode list were removed. Scroll-linked
   effects never pin the page in a way that feels like the scroll stopped.
