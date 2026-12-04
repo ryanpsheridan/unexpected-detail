@@ -50,7 +50,9 @@ Only when Ryan says the site goes public:
 - `/evolution`: Brand evolution, a front-facing brand story told on the
   scroll (type, shapes, the detail, color, then the logo). It opens dark
   with the title, a drawn rule and the idea lighting up word by word; the
-  shapes chapter uses the home page's stepped list (`StepList.astro`). It never links
+  shapes chapter uses the home page's stepped list (`StepList.astro`),
+  and its row of lines arrives upright and falls on one more step of
+  scroll. It ends on the home page's close (`Close.astro`). It never links
   to the working rounds.
 - `/concept`: the final brand identity.
 - `/round-2`: round 06, the identity presentation with its live editor.
@@ -93,7 +95,8 @@ From Ryan, and the November 2026 review with Marcy:
   and back in as soon as it scrolls up, on every page. In the nav, the footer and the home hero it is drawn `bare`,
   without the falling line (the client, December 2026: the sticks belong
   to the brand, not the logo there); the full artwork stays on the
-  evolution page's finale and the concept page. The favicon is the artwork's i; `og.png` is rendered from
+  concept page (the evolution page now ends on the home page's close,
+  `Close.astro`, Ryan, December 2026). The favicon is the artwork's i; `og.png` is rendered from
   `logo-light-color.svg`. (`<Wordmark lines />` remains only on the
   concept and round pages, which show the construction.)
 - Motion: one system on the duration and easing tokens (see the note in

@@ -9,15 +9,15 @@
   data-step="k" (set by the page's scroll script, 0 to 4) marks item k as
   current. Without script every item is open.
 
-  size picks the headings' step on the type scale: h3 where the list leads
-  its section, h4 where a section heading sits above it.
+  size picks the headings' step on the type scale: h4 where the list leads
+  its section, h5 where a section heading sits right above it.
 */
 interface Props {
   items: { h: string; b: string }[];
-  size?: "h3" | "h4";
+  size?: "h4" | "h5";
   class?: string;
 }
-const { items, size = "h3", class: cls } = Astro.props;
+const { items, size = "h4", class: cls } = Astro.props;
 ---
 
 <ol class:list={["step-list", cls]}>

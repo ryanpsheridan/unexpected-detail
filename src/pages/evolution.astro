@@ -15,11 +15,12 @@
      scroll (dots, a missing dot, a turned square) and end as the row of
      lines. The odd one out in every pattern is the line that falls. The
      words are the home page's stepped list (StepList): the current
-     pattern lit and open, the rest dimmed.
+     pattern lit and open, the rest dimmed. The row of lines arrives
+     upright and holds; one more step of scroll tips the odd one over.
   5. The detail: the dot of the i warms to Butter as it comes into view.
   6. Color: a tile moves through the palettes we explored and settles on
      Charcoal & Butter.
-  7. Dark again: the line rises and falls, and the logo lands.
+  7. The close, shared with the home page (Close.astro).
 
   The chapters with a stage (3, 4, 6) hold their stage while the scroll
   steps through it, then move on; each step is a short glide, never a
@@ -31,6 +32,7 @@ import Layout from "../layouts/Layout.astro";
 import Logo from "../components/Logo.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import StepList from "../components/StepList.astro";
+import Close from "../components/Close.astro";
 import "../styles/site.css";
 
 const ideaWords =
@@ -93,8 +95,6 @@ const palettes = [
   { name: "Charcoal & Butter", bg: "#241F1C", dot: "#E8CB6A" },
 ];
 
-const finaleLines = 37;
-const finaleFall = 22;
 
 const fontsHref =
   "https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Serif+4:wght@600&family=Young+Serif&display=swap";
@@ -135,7 +135,7 @@ const fontsHref =
               Lowercase, soft and minimal, and still clear in a square the size of a thumbnail. We set the
               name in a handful of faces before one felt like the show.
             </p>
-            <ol class="steps-list t-s" aria-hidden="true">
+            <ol class="steps-list t-l" aria-hidden="true">
               {faces.map((f) => <li>{f.name}</li>)}
               <li>Gloock</li>
             </ol>
@@ -158,12 +158,20 @@ const fontsHref =
     </section>
 
     <!-- 4. Shapes -->
-    <section class="scrolly shapes" data-steps={shapeSteps.length} data-step={shapeSteps.length - 1} style={`--steps:${shapeSteps.length}`} aria-labelledby="shape-h">
+    <section
+      class="scrolly shapes"
+      data-steps={shapeSteps.length + 1}
+      data-last={shapeSteps.length - 1}
+      data-step={shapeSteps.length - 1}
+      data-fall
+      style={`--steps:${shapeSteps.length + 1}`}
+      aria-labelledby="shape-h"
+    >
       <div class="stage">
         <div class="wrap stage-grid">
           <div class="stage-copy">
             <h2 id="shape-h" class="t-h3 chap-h">The shapes</h2>
-            <StepList class="shape-list" size="h4" items={shapeSteps.map((s) => ({ h: s.name, b: s.body }))} />
+            <StepList class="shape-list" size="h5" items={shapeSteps.map((s) => ({ h: s.name, b: s.body }))} />
           </div>
           <div class="morph" aria-hidden="true">
             {
@@ -202,7 +210,7 @@ const fontsHref =
               Every palette was a dark ground and a light dot. Charcoal, taken a little warmer, with a
               butter yellow that only ever lands on the detail.
             </p>
-            <ol class="steps-list t-s" aria-hidden="true">
+            <ol class="steps-list t-l" aria-hidden="true">
               {palettes.map((p) => <li>{p.name}</li>)}
             </ol>
           </div>
@@ -219,26 +227,8 @@ const fontsHref =
       </div>
     </section>
 
-    <!-- 7. The logo -->
-    <section class="evo-end on-dark" id="end" data-tone="dark" aria-labelledby="end-h">
-      <div class="wrap">
-        <div class="end-lines" aria-hidden="true">
-          {
-            Array.from({ length: finaleLines }, (_, i) => (
-              <span class:list={{ fall: i === finaleFall }} style={`--x:${(i / (finaleLines - 1)).toFixed(4)}`} />
-            ))
-          }
-        </div>
-        <div class="end-foot">
-          <div class="end-text">
-            <h2 id="end-h" class="t-h3">Curiosity flips the frame.</h2>
-            <p class="t-m end-note">Quiet type, one line out of step, and one small detail you have to look for.</p>
-            <a class="go" href="/">Meet the show <span aria-hidden="true">→</span></a>
-          </div>
-          <Logo class="end-logo" label="" />
-        </div>
-      </div>
-    </section>
+    <!-- 7. The close, as on the home page -->
+    <Close />
 
     <SiteFooter />
   </main>
@@ -271,7 +261,12 @@ const fontsHref =
       const stage = s.firstElementChild as HTMLElement;
       const p = clamp(-r.top / Math.max(1, r.height - stage.offsetHeight));
       const n = Number(s.dataset.steps);
-      s.dataset.step = String(Math.min(n - 1, Math.floor(p * n)));
+      const raw = Math.min(n - 1, Math.floor(p * n));
+      // The shapes have one more step than patterns: the row of lines
+      // arrives upright, and only on the next step does the odd one fall.
+      const last = s.dataset.last === undefined ? n - 1 : Number(s.dataset.last);
+      s.dataset.step = String(Math.min(raw, last));
+      if (s.dataset.last !== undefined) s.toggleAttribute("data-fall", raw > last);
     }
 
     if (ip !== target) requestAnimationFrame(frame);
@@ -288,7 +283,7 @@ const fontsHref =
   kick();
 
   // One-time arrivals, each when its top is about a third of the way up
-  // the screen: the chapter headings, the detail and the finale.
+  // the screen: the chapter headings and the detail.
   const io = new IntersectionObserver(
     (entries) =>
       entries.forEach((e) => {
@@ -299,7 +294,7 @@ const fontsHref =
       }),
     { rootMargin: "0px 0px -32% 0px" },
   );
-  document.querySelectorAll(".chap-h, .evo-detail, .evo-end").forEach((el) => io.observe(el));
+  document.querySelectorAll(".chap-h, .evo-detail").forEach((el) => io.observe(el));
 </script>
 
 <style is:global>
@@ -422,15 +417,18 @@ const fontsHref =
     margin-top: 20px;
     color: var(--muted);
   }
-  /* The steps as a quiet list; the current one in ink. */
+  /* The steps as a quiet list; the current one in ink, stepped a few
+     pixels to the right. */
   .evo .steps-list {
     display: grid;
-    gap: 6px;
+    gap: 10px;
     margin-top: clamp(28px, 5vh, 48px);
-    color: color-mix(in srgb, var(--fg) 32%, transparent);
+    color: color-mix(in srgb, var(--fg) 38%, transparent);
   }
   .evo .steps-list li {
-    transition: color var(--duration-moderate) var(--ease-standard);
+    transition:
+      color var(--duration-moderate) var(--ease-standard),
+      translate var(--duration-moderate) var(--ease-emphasized);
   }
   .evo [data-step="0"] .steps-list li:nth-child(1),
   .evo [data-step="1"] .steps-list li:nth-child(2),
@@ -438,6 +436,7 @@ const fontsHref =
   .evo [data-step="3"] .steps-list li:nth-child(4),
   .evo [data-step="4"] .steps-list li:nth-child(5) {
     color: var(--fg);
+    translate: 8px 0;
   }
   /* Whatever is drawn for a step shows only while that step is current. */
   .evo .scrolly :is(.type-name, .tile)[data-at] {
@@ -532,10 +531,11 @@ const fontsHref =
   .evo .shapes[data-step="0"] .odd .m-in {
     background: var(--ud-mustard);
   }
-  /* The last step: once the row has formed, the odd one tips over. */
-  .evo .shapes[data-step="3"] .odd .m-in {
+  /* One more step of scroll once the row has formed upright: the odd one
+     tips over, and only then does the page move on. Scrolling back up
+     stands it up again. */
+  .evo .shapes[data-fall] .odd .m-in {
     rotate: 14deg;
-    transition-delay: 0s, 0s, 0.75s;
   }
   .evo .shape-list {
     margin-top: clamp(24px, 4vh, 40px);
@@ -586,82 +586,6 @@ const fontsHref =
     height: auto;
   }
 
-  /* ---------- 7. the logo ---------- */
-  .evo .evo-end {
-    min-height: calc(100svh - var(--nav-height));
-    display: flex;
-    align-items: flex-end;
-    padding-block: clamp(96px, 14vh, 160px) clamp(56px, 10vh, 120px);
-  }
-  .evo .evo-end > .wrap {
-    width: 100%;
-  }
-  .evo .end-lines {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    margin-bottom: clamp(48px, 9vh, 104px);
-  }
-  .evo .end-lines span {
-    width: 1px;
-    height: clamp(120px, 26vh, 300px);
-    background: currentColor;
-    transform-origin: 50% 100%;
-  }
-  .evo .end-lines .fall {
-    rotate: 14deg;
-  }
-  .evo .end-foot {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 40px clamp(40px, 6vw, 112px);
-  }
-  .evo .end-text {
-    max-width: 30ch;
-  }
-  .evo .end-note {
-    margin-top: 14px;
-    color: var(--muted);
-  }
-  .evo .end-logo {
-    flex: none;
-    width: min(56%, 820px);
-    height: auto;
-  }
-  /* On arrival: the row rises left to right, one line falls, and the
-     words and the logo come in as it lands. */
-  .js .evo .evo-end .end-lines span {
-    scale: 1 0;
-  }
-  .js .evo .evo-end :is(.end-text, .end-logo) {
-    opacity: 0;
-  }
-  .js .evo .evo-end.is-in .end-lines span {
-    animation: evo-rise 0.7s var(--ease-emphasized) calc(0.1s + var(--x) * 0.3s) forwards;
-  }
-  .js .evo .evo-end.is-in .end-lines .fall {
-    rotate: 0deg;
-    animation:
-      evo-rise 0.7s var(--ease-emphasized) calc(0.1s + var(--x) * 0.3s) forwards,
-      evo-fall 0.7s cubic-bezier(0.55, 0, 0.3, 1) 0.85s forwards;
-  }
-  .js .evo .evo-end.is-in :is(.end-text, .end-logo) {
-    animation: evo-in 0.6s var(--ease-emphasized) 1.15s forwards;
-  }
-  .js .evo .evo-end.is-in .end-logo {
-    animation-delay: 1.05s;
-  }
-  @keyframes evo-rise {
-    to {
-      scale: 1 1;
-    }
-  }
-  @keyframes evo-fall {
-    to {
-      rotate: 14deg;
-    }
-  }
   @keyframes evo-in {
     from {
       opacity: 0;
@@ -673,8 +597,7 @@ const fontsHref =
     }
   }
 
-  /* Less motion: every step still changes, without the glide, and the
-     finale is in place from the start. */
+  /* Less motion: every step still changes, without the glide. */
   @media (prefers-reduced-motion: reduce) {
     .evo *,
     .evo .m,
@@ -687,20 +610,6 @@ const fontsHref =
     }
     .js .evo .chap-h {
       translate: none;
-    }
-    .js .evo .evo-end .end-lines span,
-    .js .evo .evo-end.is-in .end-lines span {
-      animation: none;
-      scale: 1 1;
-    }
-    .js .evo .evo-end .end-lines .fall,
-    .js .evo .evo-end.is-in .end-lines .fall {
-      animation: none;
-      rotate: 14deg;
-    }
-    .js .evo .evo-end :is(.end-text, .end-logo) {
-      animation: none;
-      opacity: 1;
     }
   }
 
@@ -729,16 +638,6 @@ const fontsHref =
     }
     .evo .stage-note {
       margin-top: 12px;
-    }
-    .evo .end-lines span:nth-child(even) {
-      display: none;
-    }
-    .evo .end-foot {
-      flex-direction: column-reverse;
-      align-items: stretch;
-    }
-    .evo .end-logo {
-      width: 100%;
     }
   }
 </style>
