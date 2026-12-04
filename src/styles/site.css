@@ -27,12 +27,12 @@
      artwork on light grounds, the light artwork on dark ones. */
   --logo-fg: #141414;
   --logo-dot: #b8890f;
-  /* The nav is frosted: a see-through wash of the page's own ground with
-     a blur behind it, so it reads as transparent but text passing under
-     never collides with the logo. Over a dark section (data-tone="dark")
-     it switches to the dark wash and light ink on its own (Nav.astro). */
-  --nav-bg: color-mix(in srgb, var(--bg) 76%, transparent);
-  --nav-blur: blur(14px);
+  /* The nav has no background on the public site: no wash, no blur
+     (Ryan, December 2026). It slides away as the page scrolls down, so
+     text rarely passes under it. Over a dark section (data-tone="dark")
+     it takes light ink on its own (Nav.astro). */
+  --nav-bg: transparent;
+  --nav-blur: none;
   --nav-fg: var(--fg);
   --gutter: clamp(16px, 4.4vw, 64px);
   --page-padding: var(--gutter);
@@ -214,6 +214,12 @@
     color: inherit;
     opacity: 0.6;
   }
+}
+
+/* No wash over dark sections either (Nav.astro sets one there); the open
+   menu keeps its own ground. */
+:root:has(.site) body:not(.menu-open) .site-nav.over-dark {
+  background: transparent;
 }
 
 /* ---------- fields ---------- */

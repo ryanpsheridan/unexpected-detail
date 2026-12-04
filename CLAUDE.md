@@ -58,7 +58,7 @@ Only when Ryan says the site goes public:
   artwork lands with its dot still in ink), shapes, color, then "The
   final" (the hero's line row rising with one line falling, over the
   artwork as its dot warms), then the home page's close (`Close.astro`).
-  The chapter lists are names only. It never links
+  The chapter lists are names only, set close together at L. It never links
   to the working rounds.
 - `/concept`: the final brand identity.
 - `/round-2`: round 06, the identity presentation with its live editor.
@@ -93,11 +93,12 @@ From Ryan, and the November 2026 review with Marcy:
   rebuild it from text or bars, or edit its paths. Colors come from
   `--logo-fg` and `--logo-dot`, set per ground in `site.css` to the assets'
   own colors. It sits top left in the nav (180px wide, one size, no shrink on scroll) and leads the
-  footer. The nav is frosted on the public site (a see-through wash of the
-  ground with a blur behind it, no solid bar), and clear with no wash at
-  the top of the page, so the home hero's photo runs up behind the logo; over any section marked
-  `data-tone="dark"` it switches to the dark wash and light ink by itself
-  (`Nav.astro`). It slides up out of view as the page scrolls down
+  footer. The nav has no background on the public site, anywhere on the page:
+  no wash and no blur (Ryan, December 2026), so the home hero's photo
+  runs up behind the logo; over any section marked `data-tone="dark"` it
+  takes light ink by itself (`Nav.astro`). The home hero does not pin:
+  holding it through the flip was tried and dropped (too much sticking
+  and changing at once). It slides up out of view as the page scrolls down
   and back in as soon as it scrolls up, on every page. In the nav, the footer and the home hero it is drawn `bare`,
   without the falling line (the client, December 2026: the sticks belong
   to the brand, not the logo there); the full artwork stays on the
@@ -117,8 +118,8 @@ From Ryan, and the November 2026 review with Marcy:
   frame", and turns dark again behind the host panel for the rest of the page.
 - The home page, condensed and reordered in December 2026. In order: the
   hero, dark, after the concept page's opening (the line row, then the
-  headline bottom left and the bare logo large on the right, on the
-  plain dark ground: the road photo was removed, Ryan, December 2026); "A podcast
+  headline bottom left and the bare logo large on the right, over the
+  road at dusk far behind, as the beach is behind the close); "A podcast
   built around..." on paper; "The best stories never make the bio." on a
   floating dark panel that opens to full width, with a held stage (after
   empathy.com: a list of four short headings, the current one lit and open
@@ -146,7 +147,6 @@ From Ryan, and the November 2026 review with Marcy:
 - Product facts, audience and voice live in `PRODUCT.md`.
 - The home page opens dark and flips to light as the visitor scrolls into
   "Curiosity flips the frame", as one continuous change, and back to dark
-  behind the host panel. The hero's content holds (sticky) for the whole
-  flip, then scrolls on once the page is fully light; the nav is not held (Ryan, December 2026).
+  behind the host panel.
 - Listener-facing pages leave out the conversation rhythm (the five beats),
   which stays internal, and the old mission line.

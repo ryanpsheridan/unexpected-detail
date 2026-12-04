@@ -664,6 +664,16 @@ const fontsHref =
   .evo .shape-list {
     margin-top: clamp(24px, 4vh, 40px);
   }
+  /* The chapter lists are names only, so they sit close, a step down the
+     scale from the home page's list (L rather than H5). */
+  .evo .step-list.shape-list {
+    gap: clamp(6px, 0.8vw, 12px);
+  }
+  .evo .shape-list .step-h {
+    font-size: var(--t-l);
+    line-height: 1.4;
+    font-weight: 400;
+  }
 
   /* ---------- 6. the final ---------- */
   /* The line row from the home page's hero, over the artwork and its
