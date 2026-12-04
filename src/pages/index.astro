@@ -20,7 +20,7 @@
      stage: a vertical stepper in the margin, the words, and four photos of
      Marcy on the right, changing together with the scroll. The page turns
      dark behind it and stays dark to the end.
-  4. Everyone has one. What's yours?
+  4. Everyone has an unexpected detail. What's yours?
 
   The handoff and the episode list are gone from here; the episodes live
   at /episodes, out of the nav until there are some.
@@ -189,9 +189,7 @@ const story = [
         <img src="/photos/close-beach-wide.webp" width="1920" height="1080" alt="" loading="lazy" />
       </picture>
       <div class="wrap">
-        <h2 id="yours-h" class="t-display"><span>Everyone has one.</span><span>What’s yours?</span></h2>
-        <!-- Says what "one" is: the tagline stays as the client wrote it. -->
-        <p class="t-l yours-lead">Everyone has an unexpected detail, the story that never makes the bio.</p>
+        <h2 id="yours-h" class="t-display yours-h"><span>Everyone has an unexpected detail.</span><span>What’s yours?</span></h2>
         <div class="yours-row">
           <form class="sub" data-proto>
             <label class="field">
@@ -774,7 +772,7 @@ const story = [
     position: absolute;
     inset: 0;
     z-index: -1;
-    opacity: calc((1 - var(--flip)) * 0.3);
+    opacity: calc((1 - var(--flip)) * 0.2);
     pointer-events: none;
   }
   .home .yours-bg img {
@@ -785,12 +783,18 @@ const story = [
     mask-image: linear-gradient(to bottom, transparent, #000 35%, #000 70%, transparent);
   }
   :root:not(.js) .home .yours-bg {
-    opacity: 0.3;
+    opacity: 0.2;
   }
-  .home .yours-lead {
-    max-width: 34ch;
-    margin-top: clamp(20px, 3vw, 32px);
-    color: var(--muted);
+  /* Legible over the photo: the photo sits at 20%, and the small text
+     here (label, placeholder, the preview note, the link) is brighter
+     than the site's usual muted ink, 6:1 or better over the brightest
+     part of the beach. */
+  .home .yours {
+    --muted: color-mix(in srgb, var(--fg) 82%, transparent);
+    --rule: color-mix(in srgb, var(--fg) 40%, transparent);
+  }
+  .home .yours-h {
+    max-width: 14ch;
   }
   .home .yours-row {
     display: grid;
