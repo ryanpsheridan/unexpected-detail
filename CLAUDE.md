@@ -65,10 +65,7 @@ From Ryan, and the November 2026 review with Marcy:
 - Super minimal, in the concept page's system, not the look of the deck and
   one-pager PDFs. Paper, ink, hairlines, small section labels, one idea per
   spread, and a lot of white space. The page tells the story in order.
-  Shared styles are in `src/styles/site.css`, imported by
-  `Layout.astro` so it always loads before a page's own styles (in a
-  production build, a page's import alone can put it last, and its
-  `.site .wrap` padding then overrides the page's spacing).
+  Shared styles are in `src/styles/site.css`.
 - Gloock is for the logo, and for numbering and stats. Everything else is Geist.
 - No gold text, on any ground: it isn't accessible. Yellow is for the dot of
   the i and small graphics only: Butter (`#E8CB6A`) on dark grounds, Mustard
@@ -83,12 +80,11 @@ From Ryan, and the November 2026 review with Marcy:
   rebuild it from text or bars, or edit its paths. Colors come from
   `--logo-fg` and `--logo-dot`, set per ground in `site.css` to the assets'
   own colors. It sits top left in the nav (180px wide, one size, no shrink on scroll) and leads the
-  footer. The nav is frosted on the public site (a mostly opaque wash of the
-  ground, 90%, with a blur behind it), and clear at the top of the
+  footer. The nav is frosted on the public site (a see-through wash of the
+  ground with a blur behind it, no solid bar), and clear at the top of the
   page, the wash and blur coming in over 160px of scroll so nothing
-  snaps; on the home page it holds clear over the hero photo until the
-  headline is about to pass under it (`data-nav-clear="#hero-h"`), and
-  is full by the time it does, so the logo never sits on the type; over any section marked
+  snaps; on the home page it holds clear until the hero's flip to light
+  is done (`data-nav-clear="0.6"`), so no bar ever shows over the photo; over any section marked
   `data-tone="dark"` it switches to the dark wash and light ink by itself
   (`Nav.astro`). In the nav, the footer and the home hero it is drawn `bare`,
   without the falling line (the client, December 2026: the sticks belong
@@ -106,34 +102,24 @@ From Ryan, and the November 2026 review with Marcy:
 - The site's dark surface is `#241F1C`: the brand charcoal, a touch darker
   and warmer. The home page opens dark, flips light at "Curiosity flips the
   frame", and turns dark again behind the host panel for the rest of the page.
-- The home page, condensed and reordered in December 2026, then refined
-  in several design passes the same month. In order: the hero, dark,
-  after the concept page's opening (the line row; then the bare logo
-  large on the right as the focal point, and beside it the headline at
-  H2, "Curiosity flips" on one line and "the frame." under it, with the
-  line about the show; the road at dusk far behind; as the page flips
-  to light, the strokes and the logo keep their white and fade away with
-  the photo, and only the headline and its line turn dark); on paper, "A
-  podcast built around..." and "Smart. Warm. A little offbeat." as two
-  beats that play once as they come into view, then the four traits as
-  ruled rows after empathy.com's "Build lasting relationships" section
-  (trait large on the left with its line under it; a wide photo from the
-  client's behind-the-scenes set on the right), with a full breath of
-  ground (20vw) between the hero, each beat and Marcy; then Marcy on a
-  dark card floating on the paper, inset to the content edges with round
-  corners, that stays a card (it no longer opens to full width): her car
-  portrait and one statement ("What stayed with Marcy wasn't the
-  credits...") with one quieter line; then the page turns dark again as
-  the close comes up: "Everyone has an unexpected detail. What's yours?"
-  over the beach shoot, with the list (a preview form) and "Share
-  yours"; then the site footer. Removed in December 2026, not to come
-  back: the handoff section, "The best stories never make the bio."
-  heading and the small photo frames. While the page flips, the ground
-  moves with the scroll but the ink switches at one point (0.45), so text
-  is never grey on grey; "flips" shows one face at a time. Photos are in
-  `public/photos/`, from the client's December 2026 set. The episode list
-  stays off the home page until there are episodes. No pinned stages on
-  the home page.
+- The home page, condensed and reordered in December 2026. In order: the
+  hero, dark, after the concept page's opening (the line row, then the
+  headline bottom left and the bare logo large on the right, over the
+  road at dusk far behind, as the beach is behind the close); "A podcast
+  built around..." on paper, one held stage with two beats: the line
+  arrives word by word, the rule draws, the note settles; then the line
+  leaves word by word and "Smart. Warm. A little offbeat." arrives the
+  same way over the same rule, with the four traits lighting in row by
+  row where the note was; "The best stories never make the bio." on a floating dark
+  panel that opens to full width, with a held stage (the words on the
+  container edge, a stepper of four short hairlines (the current
+  one white, the rest faint) outside the container in the margin left of
+  them, and four photos of Marcy on the right, changing together), behind which the page turns dark and stays dark (Ryan: no
+  flip back to paper before the footer); and the dark close, with the
+  beach shoot far behind it. Photos are in `public/photos/`, from the
+  client's December 2026 set. Use the photos as grounds and moments, not
+  as galleries. The handoff and episode list were removed. Scroll-linked
+  effects never pin the page in a way that feels like the scroll stopped.
 - The footer: the bare logo, then "Designed by Ryan Sheridan Studio"
   (linking to https://ryansheridan.studio/start-a-project) where the
   tagline used to be, where to listen, and the handle.
