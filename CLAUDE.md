@@ -118,7 +118,11 @@ From Ryan, and the November 2026 review with Marcy:
   right; as it arrives the heading lines and note rise in, then the rules
   draw left to right one after another, each trait settling in behind its
   rule); and the dark close, with the
-  beach shoot far behind it. Photos are in `public/photos/`, from the
+  beach shoot far behind it: "Everyone has an unexpected detail. What's
+  yours?" centered at H1, its words lighting up with the scroll (after
+  empathy.com's closing line; color only), then one button, "Follow us on
+  Instagram". The sign-up form and the "Share yours" note were removed
+  from the home page (Ryan, December 2026). Photos are in `public/photos/`, from the
   client's December 2026 set. Use the photos as grounds and moments, not
   as galleries. The handoff and episode list were removed. Scroll-linked
   effects never pin the page in a way that feels like the scroll stopped.

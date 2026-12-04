@@ -22,7 +22,8 @@
   3b. How it feels, in light ink on the dark ground: Smart. Warm. A little
      offbeat. on the left and the four traits as a ruled list on the
      right, fading in once.
-  4. Everyone has an unexpected detail. What's yours?
+  4. Everyone has an unexpected detail. What's yours? Centered, its words
+     lighting up with the scroll, then "Follow us on Instagram".
 
   The handoff and the episode list are gone from here; the episodes live
   at /episodes, out of the nav until there are some.
@@ -46,6 +47,12 @@ const heroFall = 32;
 const heroLine = "Curiosity flips the frame.";
 
 // The second section's line arrives word by word with the scroll.
+// The close: two lines whose words light up one after another with the
+// scroll (after empathy.com's closing line).
+const closeLines = ["Everyone has an unexpected detail.", "What’s yours?"];
+const closeStart = closeLines.map((_, l) => closeLines.slice(0, l).join(" ").split(" ").filter(Boolean).length);
+const closeWords = closeLines.join(" ").split(" ").length;
+
 const frameWords = "A podcast built around what rarely makes the final edit.".split(" ");
 
 const traits = [
@@ -208,24 +215,20 @@ const story = [
         <img src="/photos/close-beach-wide.webp" width="1920" height="1080" alt="" loading="lazy" />
       </picture>
       <div class="wrap">
-        <h2 id="yours-h" class="t-display yours-h"><span>Everyone has an unexpected detail.</span><span>What’s yours?</span></h2>
-        <div class="yours-row">
-          <form class="sub" data-proto>
-            <label class="field">
-              <span>Hear the first episode the day it’s out</span>
-              <div class="sub-row">
-                <input type="email" name="email" placeholder="you@email.com" autocomplete="email" required />
-                <button class="btn-ink" type="submit">Count me in</button>
-              </div>
-            </label>
-            <p class="done" role="status" hidden>You’re on the list. See you in December.</p>
-            <p class="proto">Preview: this form doesn’t send anything yet.</p>
-          </form>
-          <p class="note">
-            Or send us your unexpected detail, or a question you’d love to hear a guest answer.
-            <a class="go" href="/contact">Share yours <span aria-hidden="true">→</span></a>
-          </p>
-        </div>
+        <h2 id="yours-h" class="t-h1 yours-h" aria-label={closeLines.join(" ")} style={`--n:${closeWords}`}>
+          {
+            closeLines.map((line, l) => (
+              <span class="yours-line" aria-hidden="true">
+                {line.split(" ").map((w, k) => (
+                  <>
+                    <span class="w" style={`--i:${closeStart[l] + k}`}>{w}</span>{" "}
+                  </>
+                ))}
+              </span>
+            ))
+          }
+        </h2>
+        <a class="btn-ink yours-cta" href="https://www.instagram.com/unexpecteddetail/">Follow us on Instagram</a>
       </div>
     </section>
 
@@ -247,6 +250,7 @@ const story = [
   const float = $("float");
 
   const storyEl = $("story");
+  const closeH = $("yours-h");
 
   // A pinned section's progress: 0 as it pins, 1 as it lets go.
   const pinned = (el: HTMLElement) => {
@@ -279,6 +283,9 @@ const story = [
       f2: ease(clamp((vh * 1.6 - jt) / (vh * 0.45))),
       // The panel opens from inset with round corners to full width.
       fi: ease(clamp((vh - fr.top) / (vh * 0.75))),
+      // The closing line lights up as it rises from the bottom of the
+      // screen to a little above the middle.
+      yp: clamp((vh * 0.92 - closeH.getBoundingClientRect().top) / (vh * 0.5)),
     };
   };
 
@@ -299,6 +306,7 @@ const story = [
     frame.style.setProperty("--rp", cur.rule.toFixed(4));
     frame.style.setProperty("--np", cur.note.toFixed(4));
     float.style.setProperty("--fi", cur.fi.toFixed(4));
+    closeH.style.setProperty("--yp", cur.yp.toFixed(4));
 
     // The story steps from slide to slide with the scroll.
     const step = (el: HTMLElement, p: number) => {
@@ -333,14 +341,6 @@ const story = [
   );
   feelIo.observe(feel);
 
-  // Prototype form: confirm on screen, send nothing.
-  document.querySelectorAll<HTMLFormElement>("form[data-proto]").forEach((form) =>
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      form.querySelector<HTMLElement>(".done")!.hidden = false;
-      form.reset();
-    }),
-  );
 </script>
 
 <style is:global>
@@ -868,41 +868,31 @@ const story = [
   :root:not(.js) .home .yours-bg {
     opacity: 0.2;
   }
-  /* Legible over the photo: the photo sits at 20%, and the small text
-     here (label, placeholder, the preview note, the link) is brighter
-     than the site's usual muted ink, 6:1 or better over the brightest
-     part of the beach. */
-  .home .yours {
-    --muted: color-mix(in srgb, var(--fg) 82%, transparent);
-    --rule: color-mix(in srgb, var(--fg) 40%, transparent);
+  /* Centered: the line, then the one way to follow along. */
+  .home .yours .wrap {
+    display: grid;
+    justify-items: center;
+    text-align: center;
   }
   .home .yours-h {
-    max-width: 14ch;
+    --yp: 0;
+    max-width: 18ch;
   }
-  .home .yours-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 48px clamp(40px, 6vw, 112px);
-    align-items: end;
-    margin-top: clamp(56px, 7vw, 104px);
+  .home .yours-line {
+    display: block;
   }
-  .home .sub {
-    display: grid;
-    gap: 14px;
-    max-width: 520px;
+  /* Each word goes from a faint trace of the ink to full ink, a few words
+     at a time, so the light passes along the line rather than flicking
+     on word by word. Color only: nothing moves. */
+  .home .yours-h .w {
+    --o: clamp(0, (var(--yp) * (var(--n) + 3) - var(--i)) / 3, 1);
+    color: color-mix(in srgb, var(--fg) calc(18% + var(--o) * 82%), transparent);
   }
-  .home .sub-row {
-    display: flex;
-    gap: 12px;
-    align-items: end;
+  :root:not(.js) .home .yours-h {
+    --yp: 1;
   }
-  .home .sub-row .btn-ink {
-    flex: none;
-    white-space: nowrap;
-  }
-  .home .yours .note .go {
-    display: flex;
-    width: fit-content;
+  .home .yours-cta {
+    margin-top: clamp(40px, 5vw, 64px);
   }
 
   /* Less motion: everything is in place from the start. Colors still
@@ -952,8 +942,7 @@ const story = [
     .home .frame {
       height: 190svh;
     }
-    .home .feel-grid,
-    .home .yours-row {
+    .home .feel-grid {
       grid-template-columns: 1fr;
     }
     /* Phones: the photo on top, then the list. */
@@ -984,10 +973,6 @@ const story = [
     }
     .home .hero-lines span:nth-child(even) {
       display: none;
-    }
-    .home .sub-row {
-      flex-direction: column;
-      align-items: stretch;
     }
   }
 </style>
