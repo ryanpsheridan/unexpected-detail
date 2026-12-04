@@ -101,7 +101,8 @@ From Ryan, and the November 2026 review with Marcy:
   frame", and turns dark again behind the host panel for the rest of the page.
 - The home page, condensed and reordered in December 2026. In order: the
   hero, dark, after the concept page's opening (the line row, then the
-  headline bottom left and the bare logo large on the right); "A podcast
+  headline bottom left and the bare logo large on the right, over the
+  road at dusk far behind, as the beach is behind the close); "A podcast
   built around..." on paper, whose second half, on the same paper, is how
   the show feels ("Smart. Warm. A little offbeat." smaller on the left,
   the four traits as a ruled list on the right, one opacity fade, no
