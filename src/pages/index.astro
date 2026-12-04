@@ -570,8 +570,11 @@ const story = [
     opacity: var(--np);
     translate: 0 calc((1 - var(--np)) * 14px);
   }
+  /* Room after the hero: the headline sits about three quarters of a
+     screen below the hero's last line, and more room again before the
+     panel. */
   .home .frame {
-    margin-bottom: clamp(48px, 7vw, 112px);
+    margin-block: 44svh clamp(48px, 7vw, 112px);
   }
   :root:not(.js) .home .frame {
     --wp: 1;

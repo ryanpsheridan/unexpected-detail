@@ -171,10 +171,7 @@ const fontsHref =
               Lowercase, soft and minimal, and still clear in a square the size of a thumbnail. We set the
               name in a handful of faces before one felt like the show.
             </p>
-            <ol class="steps-list t-l" aria-hidden="true">
-              {faces.map((f) => <li>{f.name}</li>)}
-              <li>Gloock</li>
-            </ol>
+            <StepList class="shape-list" size="h5" items={[...faces.map((f) => ({ h: f.name })), { h: "Gloock" }]} />
           </div>
           <div class="type-art" aria-hidden="true">
             {
@@ -272,9 +269,7 @@ const fontsHref =
               Every palette was a dark ground and a light dot. Charcoal, taken a little warmer, with a
               butter yellow that only ever lands on the detail.
             </p>
-            <ol class="steps-list t-l" aria-hidden="true">
-              {palettes.map((p) => <li>{p.name}</li>)}
-            </ol>
+            <StepList class="shape-list" size="h5" items={palettes.map((p) => ({ h: p.name }))} />
           </div>
           <div class="tile-wrap" aria-hidden="true">
             {
@@ -478,27 +473,6 @@ const fontsHref =
     max-width: 34ch;
     margin-top: 20px;
     color: var(--muted);
-  }
-  /* The steps as a quiet list; the current one in ink, stepped a few
-     pixels to the right. */
-  .evo .steps-list {
-    display: grid;
-    gap: 10px;
-    margin-top: clamp(28px, 5vh, 48px);
-    color: color-mix(in srgb, var(--fg) 38%, transparent);
-  }
-  .evo .steps-list li {
-    transition:
-      color var(--duration-moderate) var(--ease-standard),
-      translate var(--duration-moderate) var(--ease-emphasized);
-  }
-  .evo [data-step="0"] .steps-list li:nth-child(1),
-  .evo [data-step="1"] .steps-list li:nth-child(2),
-  .evo [data-step="2"] .steps-list li:nth-child(3),
-  .evo [data-step="3"] .steps-list li:nth-child(4),
-  .evo [data-step="4"] .steps-list li:nth-child(5) {
-    color: var(--fg);
-    translate: 8px 0;
   }
   /* Whatever is drawn for a step shows only while that step is current. */
   .evo .scrolly :is(.type-name, .tile)[data-at] {
@@ -768,9 +742,6 @@ const fontsHref =
     .evo :is(.type-art, .align-art) {
       width: min(100%, 52svh);
       justify-self: center;
-    }
-    .evo .steps-list {
-      display: none;
     }
     .evo .stage-note {
       margin-top: 12px;

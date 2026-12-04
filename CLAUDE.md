@@ -50,7 +50,8 @@ Only when Ryan says the site goes public:
 - `/evolution`: Brand evolution, a front-facing brand story told on the
   scroll (type, shapes, the detail, color, then the logo). It opens dark
   with the title, a drawn rule and the idea lighting up word by word; the
-  shapes chapter uses the home page's stepped list (`StepList.astro`),
+  type, alignment, shapes and color chapters all use the home page's
+  stepped list (`StepList.astro`),
   and its row of lines arrives upright and falls on one more step of
   scroll. After the type (the faces centered on each other) comes the
   alignment: the alignments tried in round one, the two lines gliding
