@@ -194,6 +194,8 @@ const story = [
       </picture>
       <div class="wrap">
         <h2 id="yours-h" class="t-display"><span>Everyone has one.</span><span>What’s yours?</span></h2>
+        <!-- Says what "one" is: the tagline stays as the client wrote it. -->
+        <p class="t-l yours-lead">Everyone has an unexpected detail, the story that never makes the bio.</p>
         <div class="yours-row">
           <form class="sub" data-proto>
             <label class="field">
@@ -813,6 +815,11 @@ const story = [
   }
   :root:not(.js) .home .yours-bg {
     opacity: 0.3;
+  }
+  .home .yours-lead {
+    max-width: 34ch;
+    margin-top: clamp(20px, 3vw, 32px);
+    color: var(--muted);
   }
   .home .yours-row {
     display: grid;
