@@ -106,10 +106,9 @@ From Ryan, and the November 2026 review with Marcy:
   the show feels ("Smart. Warm. A little offbeat." smaller on the left,
   the four traits as a ruled list on the right, one opacity fade, no
   line drawing); "The best stories never make the bio." on a floating dark
-  panel that opens to full width, with a held stage (the words on the
-  container edge, a stepper of four sticks in the margin outside them with
-  the current one Butter and tipped like the falling line, and four photos
-  of Marcy bleeding off the right edge, each wiping up over the last), behind which the page turns dark and stays dark (Ryan: no
+  panel that opens to full width, with a held stage (a vertical stepper in
+  the margin, the words, and four photos of Marcy on the right, changing
+  together), behind which the page turns dark and stays dark (Ryan: no
   flip back to paper before the footer); and the dark close, with the
   beach shoot far behind it. Photos are in `public/photos/`, from the
   client's December 2026 set. Use the photos as grounds and moments, not

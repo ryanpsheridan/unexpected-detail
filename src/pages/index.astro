@@ -17,7 +17,7 @@
      the four traits as a ruled list on the right, fading in once.
   3. A floating dark panel (after berryreader.com) that opens to full width
      and stays open: "The best stories never make the bio.", then a held
-     stage: a stepper in the margin, the words, and four photos of
+     stage: a vertical stepper in the margin, the words, and four photos of
      Marcy on the right, changing together with the scroll. The page turns
      dark behind it and stays dark to the end.
   4. Everyone has an unexpected detail. What's yours?
@@ -162,18 +162,19 @@ const story = [
       <div class="wrap">
         <h2 id="host-h" class="t-h2 host-h"><span>The best stories</span><span>never make the bio.</span></h2>
       </div>
-      <div class="story" id="story" data-step="0" style={`--n:${story.length};--s:0`}>
+      <div class="story" id="story" data-step="0" style={`--n:${story.length}`}>
         <div class="story-stage">
-          <div class="host-photo">
-            {story.map((p, k) => <img src={p.src} width="944" height="1108" alt={p.alt} loading="lazy" style={`--k:${k}`} />)}
-          </div>
           <div class="wrap host-grid">
-            <div class="stepper" aria-hidden="true">
-              <span class="num step-n">{story.map((_, k) => <span data-at={k}>{String(k + 1).padStart(2, "0")}</span>)}</span>
-              <ol>{story.map(() => <li />)}</ol>
-            </div>
+            <ol class="stepper" aria-hidden="true">
+              {story.map(() => <li />)}
+            </ol>
             <div class="story-texts">
               {story.map((p, k) => <p class="t-h3 story-text" data-at={k}>{p.text}</p>)}
+            </div>
+            <div class="host-photo">
+              <div class="story-imgs">
+                {story.map((p, k) => <img src={p.src} width="944" height="1108" alt={p.alt} loading="lazy" data-at={k} />)}
+              </div>
             </div>
           </div>
         </div>
@@ -282,11 +283,7 @@ const story = [
     // The story steps from slide to slide with the scroll.
     const step = (el: HTMLElement, p: number) => {
       const n = Number(getComputedStyle(el).getPropertyValue("--n")) || 1;
-      const k = Math.min(n - 1, Math.floor(p * n));
-      if (el.dataset.step !== String(k)) {
-        el.dataset.step = String(k);
-        el.style.setProperty("--s", String(k));
-      }
+      el.dataset.step = String(Math.min(n - 1, Math.floor(p * n)));
     };
     step(storyEl, pinned(storyEl));
 
@@ -615,8 +612,10 @@ const story = [
   :root:not(.js) .home .float {
     --fi: 1;
   }
-  /* The panel's content aligns with the rest of the page, on the
-     container's own edge. */
+  /* Content keeps clear of the clipped edge even before the panel opens. */
+  .home .float-panel .wrap {
+    padding-inline: calc(var(--gutter) + clamp(20px, 4vw, 64px));
+  }
   .home .host-h {
     max-width: 16ch;
   }
@@ -643,106 +642,110 @@ const story = [
     height: auto;
     padding-block: clamp(56px, 8vw, 112px);
   }
-  /* The words sit in the content column, aligned with the heading; the
-     stepper sits in the margin left of them; the photo bleeds off the
-     right edge of the screen, the full height of the stage. */
-  .home .story-stage {
-    position: sticky;
-  }
+  /* Stepper in the margin, the words, then the photo on the right. */
   .home .host-grid {
-    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 6fr) minmax(0, 5fr);
+    gap: 32px clamp(32px, 5vw, 96px);
+    align-items: center;
   }
   .home .story-texts {
     display: grid;
-    max-width: 48%;
   }
   .home .story-text {
     grid-area: 1 / 1;
     max-width: 20ch;
   }
   .home .host-photo {
-    position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    width: min(44vw, 760px);
+    justify-self: end;
+    width: min(100%, 440px, calc((100svh - var(--nav-height) - 96px) * 944 / 1108));
+  }
+  .home .story-imgs {
     display: grid;
     overflow: hidden;
+    border-radius: 4px;
   }
-  /* Each photo wipes up over the last, from the bottom edge, and settles
-     from a slight zoom as it does; scrolling back, it wipes away down.
-     A photo shows once the story reaches it (--k <= --s), so the ones
-     passed stay underneath. */
-  .home .host-photo img {
+  .home .story-imgs img {
     grid-area: 1 / 1;
     width: 100%;
-    height: 100%;
+    height: auto;
+    aspect-ratio: 944 / 1108;
     object-fit: cover;
-    object-position: 50% 30%;
-    --hide: clamp(0, var(--k) - var(--s), 1);
-    clip-path: inset(calc(var(--hide) * 100%) 0 0 0);
-    scale: calc(1 + var(--hide) * 0.08);
-    transition:
-      clip-path 1s var(--ease-emphasized),
-      scale 1.4s var(--ease-emphasized);
   }
 
-  /* The stepper, in the margin: the slide's number in Gloock over four
-     short lines, the brand's sticks. Lines passed are ink, the rest are
-     faint, and the current one is the falling line: Butter, tipped over. */
+  /* The stepper: a hairline rail with a stop per slide. An ink line fills
+     down to the current stop; stops passed are ink, the current one is
+     the brand's dot (Butter on the dark panel, a small graphic), the rest
+     are open. */
   .home .stepper {
+    --sp: 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: min(280px, 36svh);
+  }
+  .home .story[data-step="1"] .stepper { --sp: 0.3333; }
+  .home .story[data-step="2"] .stepper { --sp: 0.6667; }
+  .home .story[data-step="3"] .stepper { --sp: 1; }
+  .home .stepper::before,
+  .home .stepper::after {
+    content: "";
     position: absolute;
-    top: 50%;
-    left: 0;
-    width: var(--gutter);
-    translate: 0 -50%;
-    display: grid;
-    justify-items: center;
-    gap: 20px;
+    top: 5px;
+    bottom: 5px;
+    left: 5px;
+    width: 1px;
   }
-  .home .step-n {
-    display: grid;
-    font-size: 15px;
-    line-height: 1;
-    color: var(--muted);
+  .home .stepper::before {
+    background: var(--rule);
   }
-  .home .step-n span {
-    grid-area: 1 / 1;
-  }
-  .home .stepper ol {
-    display: grid;
-    gap: 12px;
+  .home .stepper::after {
+    background: var(--fg);
+    transform: scaleY(var(--sp));
+    transform-origin: 50% 0;
+    transition: transform 0.6s var(--ease-emphasized);
   }
   .home .stepper li {
-    width: 2px;
-    height: 32px;
-    background: color-mix(in srgb, var(--fg) 22%, transparent);
+    position: relative;
+    z-index: 1;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--fg) 35%, transparent);
+    background: var(--bg);
     transition:
       background-color var(--duration-moderate) var(--ease-standard),
-      rotate 0.6s var(--ease-emphasized);
+      border-color var(--duration-moderate) var(--ease-standard);
   }
   .home .story[data-step="1"] .stepper li:nth-child(-n + 1),
   .home .story[data-step="2"] .stepper li:nth-child(-n + 2),
   .home .story[data-step="3"] .stepper li:nth-child(-n + 3) {
     background: var(--fg);
+    border-color: var(--fg);
   }
   .home .story[data-step="0"] .stepper li:nth-child(1),
   .home .story[data-step="1"] .stepper li:nth-child(2),
   .home .story[data-step="2"] .stepper li:nth-child(3),
   .home .story[data-step="3"] .stepper li:nth-child(4) {
     background: var(--dot);
-    rotate: 14deg;
+    border-color: var(--dot);
   }
 
-  /* One slide at a time: the words rise in, the number fades. */
+  /* One slide at a time: the current photo fades over the last and
+     settles from a slight zoom; its words rise in. */
   .js .home .story [data-at] {
     opacity: 0;
     transition:
       opacity 0.7s var(--ease-standard),
-      translate 0.7s var(--ease-emphasized);
+      translate 0.7s var(--ease-emphasized),
+      scale 1.2s var(--ease-emphasized);
   }
   .js .home .story-text[data-at] {
     translate: 0 16px;
+  }
+  .js .home .story-imgs img[data-at] {
+    scale: 1.04;
   }
   .js .home .story[data-step="0"] [data-at="0"],
   .js .home .story[data-step="1"] [data-at="1"],
@@ -750,9 +753,10 @@ const story = [
   .js .home .story[data-step="3"] [data-at="3"] {
     opacity: 1;
     translate: none;
-    transition-delay: 0.12s;
+    scale: none;
+    transition-delay: 0.08s;
   }
-  /* Without script, the first slide. */
+  /* Without script, the first slide of each. */
   :root:not(.js) .home .story [data-at]:not([data-at="0"]) {
     display: none;
   }
@@ -845,14 +849,8 @@ const story = [
     .home .float-panel {
       clip-path: none;
     }
-    .home .host-photo img {
-      clip-path: none;
+    .js .home .story-imgs img[data-at] {
       scale: none;
-      opacity: calc(1 - var(--hide));
-      transition: opacity var(--duration-moderate) var(--ease-standard);
-    }
-    .home .stepper li {
-      transition: background-color var(--duration-moderate) var(--ease-standard);
     }
     .js .home .story [data-at] {
       translate: none !important;
@@ -867,43 +865,34 @@ const story = [
     .home .yours-row {
       grid-template-columns: 1fr;
     }
-    /* Phones: the photo across the top of the stage, edge to edge, the
-       words under it, and the stepper laid flat beneath them. */
-    .home .story-stage {
-      flex-direction: column;
-      align-items: stretch;
-      justify-content: flex-start;
-    }
-    .home .host-photo {
-      position: relative;
-      width: 100%;
-      height: 46svh;
-      flex: none;
-    }
+    /* Phones: the photo on top, the words, then the stepper laid flat. */
     .home .host-grid {
-      padding-top: 28px;
-      display: grid;
+      grid-template-columns: 1fr;
       gap: 24px;
     }
-    .home .story-texts {
-      max-width: none;
+    .home .host-photo {
+      order: -1;
+      justify-self: start;
+      width: min(100%, calc((100svh - var(--nav-height) - 280px) * 944 / 1108));
     }
     .home .stepper {
-      position: static;
       order: 1;
-      translate: none;
+      flex-direction: row;
+      width: 120px;
+      height: 11px;
+    }
+    .home .stepper::before,
+    .home .stepper::after {
+      top: 5px;
+      bottom: auto;
+      left: 5px;
+      right: 5px;
       width: auto;
-      display: flex;
-      align-items: center;
-      justify-items: start;
-      gap: 16px;
+      height: 1px;
     }
-    .home .stepper ol {
-      display: flex;
-      gap: 10px;
-    }
-    .home .stepper li {
-      height: 20px;
+    .home .stepper::after {
+      transform: scaleX(var(--sp));
+      transform-origin: 0 50%;
     }
     .home .trait {
       grid-template-columns: 1fr;
