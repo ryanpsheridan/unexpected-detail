@@ -6,9 +6,12 @@
   --muted from site.css.
 */
 import Logo from "./Logo.astro";
+// dark: on the charcoal ground, for a page that ends on the dark close
+// without turning its own ground dark (the evolution page).
+const { dark = false } = Astro.props as { dark?: boolean };
 ---
 
-<footer class="site-foot">
+<footer class:list={["site-foot", { "on-dark": dark }]} data-tone={dark ? "dark" : undefined}>
   <div class="wrap foot-row">
     <a href="/" class="foot-logo" aria-label="unexpected detail, home"><Logo bare label="" /></a>
     <p class="muted">Designed by <a class="credit" href="https://ryansheridan.studio/start-a-project" target="_blank" rel="noopener">Ryan Sheridan Studio</a></p>

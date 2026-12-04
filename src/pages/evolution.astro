@@ -274,7 +274,7 @@ const fontsHref =
     <!-- 7. The close, as on the home page -->
     <Close />
 
-    <SiteFooter />
+    <SiteFooter dark />
   </main>
 </Layout>
 
@@ -581,8 +581,10 @@ const fontsHref =
   .evo .aligns[data-step="2"] .al-u {
     --dx: 1.1;
   }
-  /* Stagger, right: once the lines have glided into it, the set type
-     gives way to the artwork, without its line and with the dot in ink. */
+  /* Stagger, right: the set type gives way to the artwork (without its
+     line, the dot in ink) as the lines glide, in one crossfade, so the
+     type never lands and then swaps for the artwork at a slightly
+     different size. */
   .evo .align-final {
     --logo-dot: var(--fg);
     opacity: 0;
@@ -594,11 +596,13 @@ const fontsHref =
   }
   .evo .aligns[data-step="3"] .align-final {
     opacity: 1;
-    transition-delay: 0.7s;
+    transition: opacity 0.6s var(--ease-standard) 0.15s;
   }
   .evo .aligns[data-step="3"] .align-name {
     opacity: 0;
-    transition-delay: 0.7s;
+    transition:
+      opacity 0.45s var(--ease-standard),
+      scale 0.8s var(--ease-emphasized);
   }
 
   /* ---------- 4. shapes ---------- */

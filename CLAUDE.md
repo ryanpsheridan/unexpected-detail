@@ -145,8 +145,11 @@ From Ryan, and the November 2026 review with Marcy:
   (linking to https://ryansheridan.studio/start-a-project) where the
   tagline used to be, where to listen, and an Instagram icon, all in the same muted ink. The hero carries "Episode 1 coming soon" with the brand dot under its short line.
 - Product facts, audience and voice live in `PRODUCT.md`.
-- The home page opens dark and flips to light as the visitor scrolls into
-  "Curiosity flips the frame", as one continuous change, and back to dark
-  behind the host panel.
+- The home page opens dark and turns light, then back to dark behind the
+  host panel. On staging (December 2026, being tried): the hero holds
+  still on its own dark ground (`on-dark`), and only "flips" turns over
+  in the first 40% of a screen of scroll; the page turns light only as
+  the hero scrolls off, its foot fading into the page. Production still
+  has the earlier version, where the whole hero changes with the flip.
 - Listener-facing pages leave out the conversation rhythm (the five beats),
   which stays internal, and the old mission line.
