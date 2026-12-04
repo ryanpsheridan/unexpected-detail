@@ -190,8 +190,8 @@ const story = [
         </div>
         <ul class="traits">
           {
-            traits.map((t) => (
-              <li class="trait">
+            traits.map((t, i) => (
+              <li class="trait" style={`--i:${i}`}>
                 <h3 class="t-h5">{t.t}</h3>
                 <p class="t-m">{t.b}</p>
               </li>
@@ -329,7 +329,7 @@ const story = [
         feelIo.disconnect();
       }
     },
-    { threshold: 0.25 },
+    { rootMargin: "0px 0px -20% 0px" },
   );
   feelIo.observe(feel);
 
@@ -615,27 +615,70 @@ const story = [
     margin-top: 20px;
     color: var(--muted);
   }
+  /* The rules are drawn lines (pseudo-elements), so they can draw in. */
   .home .traits {
-    border-bottom: 1px solid var(--rule);
+    position: relative;
   }
   .home .trait {
+    position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 8px clamp(24px, 3vw, 48px);
     align-items: baseline;
     padding-block: 20px;
-    border-top: 1px solid var(--rule);
+  }
+  .home .trait::before,
+  .home .traits::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--rule);
+    transform-origin: 0 50%;
+  }
+  .home .trait::before {
+    top: 0;
+  }
+  .home .traits::after {
+    --i: 4;
+    bottom: 0;
   }
   .home .trait p {
     color: var(--muted);
   }
-  /* One fade as it arrives: opacity only, no travel, no line drawing. */
-  .js .home .feel {
+  /* As it arrives: the two heading lines and the note rise in, then the
+     rules draw left to right one after another, each trait settling in
+     just behind its rule. Every piece is visible by default and only
+     hidden once script is running. */
+  .js .home .feel :is(#feel-h > span, .feel-note, .trait > *) {
     opacity: 0;
-    transition: opacity 0.7s var(--ease-standard);
+    translate: 0 14px;
+    transition:
+      opacity 0.6s var(--ease-standard) var(--d, 0s),
+      translate 0.8s var(--ease-emphasized) var(--d, 0s);
   }
-  .js .home .feel.is-in {
+  .js .home .feel #feel-h > span:nth-child(2) {
+    --d: 0.08s;
+  }
+  .js .home .feel .feel-note {
+    --d: 0.18s;
+  }
+  .js .home .feel .trait > * {
+    --d: calc(0.34s + var(--i) * 0.09s);
+  }
+  .js .home .feel .trait::before,
+  .js .home .feel .traits::after {
+    scale: 0 1;
+    transition: scale 0.9s var(--ease-emphasized) calc(0.24s + var(--i) * 0.09s);
+  }
+  .js .home .feel.is-in :is(#feel-h > span, .feel-note, .trait > *) {
     opacity: 1;
+    translate: none;
+  }
+  .js .home .feel.is-in .trait::before,
+  .js .home .feel.is-in .traits::after {
+    scale: 1 1;
   }
 
   /* ---------- 3. the host, on the floating panel ---------- */
@@ -895,6 +938,13 @@ const story = [
     .home .story-b,
     .home .story-b > p {
       transition: none;
+    }
+    .js .home .feel :is(#feel-h > span, .feel-note, .trait > *) {
+      translate: none;
+    }
+    .js .home .feel .trait::before,
+    .js .home .feel .traits::after {
+      scale: 1 1;
     }
   }
 

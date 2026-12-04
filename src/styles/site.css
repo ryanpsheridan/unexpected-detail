@@ -209,9 +209,11 @@
   border-bottom: 1px solid currentColor;
   transition: opacity var(--duration-fast) var(--ease-standard);
 }
-.site .go:hover {
-  color: inherit;
-  opacity: 0.6;
+@media (hover: hover) and (pointer: fine) {
+  .site .go:hover {
+    color: inherit;
+    opacity: 0.6;
+  }
 }
 
 /* ---------- fields ---------- */
@@ -311,10 +313,18 @@
   font-size: 15px;
   font-weight: 500;
   cursor: pointer;
-  transition: opacity var(--duration-fast) var(--ease-standard);
+  transition:
+    opacity var(--duration-fast) var(--ease-standard),
+    scale var(--duration-instant) var(--ease-emphasized);
 }
-.site .btn-ink:hover {
-  opacity: 0.8;
+@media (hover: hover) and (pointer: fine) {
+  .site .btn-ink:hover {
+    opacity: 0.8;
+  }
+}
+/* Press feedback: the button gives a little under the finger. */
+.site .btn-ink:active {
+  scale: 0.97;
 }
 .site .done {
   font-size: 15px;

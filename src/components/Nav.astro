@@ -87,9 +87,11 @@ const here = Astro.url.pathname.replace(/\/$/, "") || "/";
     width: 180px;
     height: auto;
   }
-  .logo:hover {
-    color: inherit;
-    opacity: 0.7;
+  @media (hover: hover) and (pointer: fine) {
+    .logo:hover {
+      color: inherit;
+      opacity: 0.7;
+    }
   }
 
   .hamburger {
@@ -185,9 +187,13 @@ const here = Astro.url.pathname.replace(/\/$/, "") || "/";
     transition: color var(--duration-fast) var(--ease-standard);
   }
 
-  .menu-link:hover,
   .menu-link[aria-current="page"] {
     color: var(--color-text-muted);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .menu-link:hover {
+      color: var(--color-text-muted);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
