@@ -146,6 +146,8 @@ From Ryan, and the November 2026 review with Marcy:
 - Product facts, audience and voice live in `PRODUCT.md`.
 - The home page opens dark and flips to light as the visitor scrolls into
   "Curiosity flips the frame", as one continuous change, and back to dark
-  behind the host panel.
+  behind the host panel. The hero's content holds (sticky) for the whole
+  flip, then scrolls on once the page is fully light; the nav and the
+  road photo behind are not held (Ryan, December 2026).
 - Listener-facing pages leave out the conversation rhythm (the five beats),
   which stays internal, and the old mission line.

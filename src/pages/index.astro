@@ -9,7 +9,8 @@
      width, rises left to right and one line tips over; beneath it the
      headline and a short line sit bottom left and the logo, without its
      sticks, sits large on the right. As the page scrolls, "flips" turns
-     over like a card and the page turns light at the same pace. Nothing pins.
+     over like a card and the page turns light at the same pace,
+     while the hero holds; once it is light, the hero scrolls on.
   2. "A podcast built around what rarely makes the final edit." lights
      from a faint grey to full ink word by word, a rule draws across beneath it, and the note settles
      under its right end.
@@ -341,13 +342,23 @@ const story = [
     --fp: 0;
     position: relative;
     isolation: isolate;
+    /* The hero holds while the page turns light: its content is sticky
+       inside a section one flip taller than the screen (the flip takes
+       60% of a screen of scroll), so it stays put through the turn and
+       scrolls on once the page is fully light. The nav and the photo
+       behind are not held. */
+    height: calc(160svh - var(--nav-height));
+  }
+  :root:not(.js) .home .hero {
+    height: auto;
   }
   /* The road at dusk, far behind the opening, like the beach behind the
      close: muted, fading out at the foot, and gone as the page turns
      light. */
   .home .hero-bg {
     position: absolute;
-    inset: calc(-1 * var(--nav-height)) 0 0;
+    inset: calc(-1 * var(--nav-height)) 0 auto;
+    height: 100svh;
     z-index: -1;
     opacity: calc((1 - var(--flip)) * 0.28);
     pointer-events: none;
@@ -364,6 +375,8 @@ const story = [
     opacity: 0.28;
   }
   .home .hero-in {
+    position: sticky;
+    top: var(--nav-height);
     min-height: calc(100svh - var(--nav-height));
     display: flex;
     align-items: flex-end;
