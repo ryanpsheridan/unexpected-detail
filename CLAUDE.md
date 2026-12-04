@@ -104,29 +104,31 @@ From Ryan, and the November 2026 review with Marcy:
   and warmer. The home page opens dark, flips light at "Curiosity flips the
   frame", and turns dark again behind the host panel for the rest of the page.
 - The home page, condensed and reordered in December 2026, then refined
-  in three design passes the same month. In order: the hero, dark, after
-  the concept page's opening (the line row; then the bare logo large on
-  the right as the focal point, and beside it the headline at H2,
-  "Curiosity flips" on one line and "the frame." under it, with the line
-  about the show; the road at dusk far behind); "A podcast built
-  around..." and "Smart. Warm. A little offbeat." with the four traits,
-  on paper, as two spreads in the same form that play once as they come
-  into view (words, rule, then what sits under it), with nothing pinned;
-  then Marcy on a floating dark panel that opens to full width, as on the
-  first home page: her car portrait on the left, and beside it one
-  statement ("What stayed with Marcy wasn't the credits...") and one
-  quieter line about the show; behind it the page turns dark and stays
-  dark through the footer (Ryan: no flip back to paper before the
-  footer). Then the site footer, as everywhere else. Removed by Ryan in
-  December 2026, not to come back: the signup form and the beach close,
-  the handoff section, "The best stories never make the bio." heading
-  and the small photo frames. While the page flips, the ground moves with
-  the scroll but the ink switches at one point (0.45), so text is never
-  grey on grey; "flips" shows one face at a time. Photos are in
-  `public/photos/`, from the client's December 2026 set. Use the photos
-  as grounds and moments, not as galleries. The episode list stays off
-  the home page until there are episodes. No pinned stages on the home
-  page.
+  in several design passes the same month. In order: the hero, dark,
+  after the concept page's opening (the line row; then the bare logo
+  large on the right as the focal point, and beside it the headline at
+  H2, "Curiosity flips" on one line and "the frame." under it, with the
+  line about the show; the road at dusk far behind); on paper, "A
+  podcast built around..." and "Smart. Warm. A little offbeat." as two
+  beats that play once as they come into view, then the four traits as
+  ruled rows after empathy.com's "Build lasting relationships" section
+  (trait large on the left; on the right its line and a wide photo from
+  the client's behind-the-scenes set under it), with a full breath of
+  ground (20vw) between the hero, each beat and Marcy; then Marcy on a
+  dark card floating on the paper, inset to the content edges with round
+  corners, that stays a card (it no longer opens to full width): her car
+  portrait and one statement ("What stayed with Marcy wasn't the
+  credits...") with one quieter line; then the page turns dark again as
+  the close comes up: "Everyone has an unexpected detail. What's yours?"
+  over the beach shoot, with the list (a preview form) and "Share
+  yours"; then the site footer. Removed in December 2026, not to come
+  back: the handoff section, "The best stories never make the bio."
+  heading and the small photo frames. While the page flips, the ground
+  moves with the scroll but the ink switches at one point (0.45), so text
+  is never grey on grey; "flips" shows one face at a time. Photos are in
+  `public/photos/`, from the client's December 2026 set. The episode list
+  stays off the home page until there are episodes. No pinned stages on
+  the home page.
 - The footer: the bare logo, then "Designed by Ryan Sheridan Studio"
   (linking to https://ryansheridan.studio/start-a-project) where the
   tagline used to be, where to listen, and the handle.

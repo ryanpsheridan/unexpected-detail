@@ -14,17 +14,21 @@
      "flips" turns over like a card and the page turns light at the same
      pace; the nav's wash comes in just before the headline reaches it.
      Nothing pins.
-  2. Two beats in the same form, read in order: "A podcast built around
-     what rarely makes the final edit." and its note, then "Smart. Warm.
-     A little offbeat." and the four traits. Each plays once as it comes
-     into view: the words, the rule, then what sits under it. Nothing pins.
-  3. A floating dark panel (after berryreader.com) that opens to full
-     width: Marcy's portrait, and beside it what brought her to the show,
-     in one statement and one quieter line. The page turns dark behind it
-     and stays dark through the footer.
+  2. Two beats, read in order: "A podcast built around what rarely makes
+     the final edit." and its note, then "Smart. Warm. A little offbeat."
+     and its note; each plays once as it comes into view. Then the four
+     traits as ruled rows (after empathy.com): the trait large on the
+     left, and on the right what it means with a moment from the sets
+     under it. Nothing pins.
+  3. A dark card floating on the page (it stays a card): Marcy's
+     portrait, and beside it what brought her to the show, in one
+     statement and one quieter line.
+  4. Dark again: Everyone has an unexpected detail. What's yours? over
+     the beach shoot, with the list (a preview form) and the share link;
+     then the footer.
 
   The episode list lives at /episodes, out of the nav until there are
-  some. The signup form and the handoff are gone from home (December 2026).
+  some. The handoff is gone from home (December 2026).
 
   No gold text. Butter is the dot on dark; Mustard (#B8890F, 3:1 on
   paper) is the dot and the graphic accent on light.
@@ -49,10 +53,30 @@ const frameWords = "A podcast built around what rarely makes the final edit.".sp
 const feelWords = "Smart. Warm. A little offbeat.".split(" ");
 
 const traits = [
-  { t: "Smart and substantial", b: "Real ideas and opinions, worth thinking about afterward." },
-  { t: "Genuinely curious", b: "Interested in people, not their titles." },
-  { t: "Playful and a little eccentric", b: "Witty, expressive, and happy to follow a tangent." },
-  { t: "Warm and easy", b: "Comfortable and spontaneous. Never intimidating." },
+  {
+    t: "Smart and substantial",
+    b: "Real ideas and opinions, worth thinking about afterward.",
+    src: "/photos/bts-stylist.webp",
+    alt: "Marcy at work on a soundstage with a stylist and a colleague",
+  },
+  {
+    t: "Genuinely curious",
+    b: "Interested in people, not their titles.",
+    src: "/photos/bts-night.webp",
+    alt: "A crew on a beach at night, between setups",
+  },
+  {
+    t: "Playful and a little eccentric",
+    b: "Witty, expressive, and happy to follow a tangent.",
+    src: "/photos/bts-friends.webp",
+    alt: "Marcy and a friend, cheek to cheek, in front of a sunset backdrop",
+  },
+  {
+    t: "Warm and easy",
+    b: "Comfortable and spontaneous. Never intimidating.",
+    src: "/photos/bts-couch.webp",
+    alt: "Marcy and a friend relaxing on a leather couch backstage",
+  },
 ];
 
 // The host: Marcy's portrait, the one she shared for the first home page,
@@ -135,28 +159,30 @@ const hostMore =
             ))
           }
         </h2>
-        <span class="frame-rule" aria-hidden="true"></span>
-        <div class="feel-low">
-          <p class="t-m feel-note" style="--i:0">Thoughtfully produced without feeling produced. Fun without feeling forced.</p>
-          <ul class="traits">
-            {
-              traits.map((t, i) => (
-                <li class="trait" style={`--i:${i + 1}`}>
-                  <h3 class="t-h5">{t.t}</h3>
-                  <p class="t-m">{t.b}</p>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
+        <p class="t-l feel-note">Thoughtfully produced without feeling produced. Fun without feeling forced.</p>
       </div>
+      <!-- The four traits as ruled rows: the trait large on the left, and
+           on the right what it means and a moment from the sets. -->
+      <ul class="wrap traits">
+        {
+          traits.map((t) => (
+            <li class="trait reveal">
+              <h3 class="t-h3 trait-t">{t.t}</h3>
+              <div class="trait-r">
+                <p class="t-l">{t.b}</p>
+                <img src={t.src} width="1280" height="720" alt={t.alt} loading="lazy" />
+              </div>
+            </li>
+          ))
+        }
+      </ul>
     </section>
 
-    <!-- 3. The host, on a floating dark panel that opens to full width:
-         Marcy's portrait, and what brought her to the show, in one
-         statement and one line. Nothing pins. -->
+    <!-- 3. The host, on a dark card floating on the page: Marcy's
+         portrait, and what brought her to the show, in one statement and
+         one line. Nothing pins. -->
     <section class="host float" id="float" aria-labelledby="host-h">
-      <div class="float-panel on-dark" data-tone="dark">
+      <div class="float-panel on-dark">
         <div class="wrap host-grid">
           <figure class="host-photo reveal">
             <img src={portrait.src} width="944" height="1108" alt={portrait.alt} loading="lazy" />
@@ -165,6 +191,34 @@ const hostMore =
             <h2 id="host-h" class="t-h3 host-h">{hostLine}</h2>
             <p class="t-l host-more">{hostMore}</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Dark to the end, over the beach and the light stand -->
+    <section class="yours" id="join" aria-labelledby="yours-h">
+      <picture class="yours-bg" aria-hidden="true">
+        <source media="(max-width: 820px)" srcset="/photos/close-beach-tall.webp" />
+        <img src="/photos/close-beach-wide.webp" width="1920" height="1080" alt="" loading="lazy" />
+      </picture>
+      <div class="wrap">
+        <h2 id="yours-h" class="t-display yours-h"><span>Everyone has an unexpected detail.</span><span>What’s yours?</span></h2>
+        <div class="yours-row">
+          <form class="sub" data-proto>
+            <label class="field">
+              <span>Hear the first episode the day it’s out</span>
+              <div class="sub-row">
+                <input type="email" name="email" placeholder="you@email.com" autocomplete="email" required />
+                <button class="btn-ink" type="submit">Count me in</button>
+              </div>
+            </label>
+            <p class="done" role="status" hidden>You’re on the list. See you in December.</p>
+            <p class="proto">Preview: this form doesn’t send anything yet.</p>
+          </form>
+          <p class="note">
+            Or send us your unexpected detail, or a question you’d love to hear a guest answer.
+            <a class="go" href="/contact">Share yours <span aria-hidden="true">→</span></a>
+          </p>
         </div>
       </div>
     </section>
@@ -182,26 +236,24 @@ const hostMore =
   const $ = (id: string) => document.getElementById(id)!;
 
   const hero = $("hero");
-  const float = $("float");
+  const join = $("join");
 
-  // Two things follow the scroll: the flip and the panel opening. Each has a target (from the scroll) and a current value
-  // that eases toward it each frame, so nothing steps or stutters.
+  // The flip follows the scroll. It has a target (from the scroll) and a
+  // current value that eases toward it each frame, so nothing steps.
   const cur: Record<string, number> = {};
   const targets = () => {
     const vh = innerHeight;
-    const fr = float.getBoundingClientRect();
+    const jt = join.getBoundingClientRect().top;
     return {
       // "flips" turns over with the scroll, slowly enough to watch: the
       // whole turn takes 60% of a screen of scrolling, eased in and out so
       // it starts and lands gently, and the page turns light at the same
       // pace (the ground reads the same value).
       flip: ease(clamp(scrollY / (vh * 0.6))),
-      // The page turns dark behind the host panel as it rises into the
-      // top of the screen, done by the time it nearly fills it, so the
-      // footer sits on the same dark ground with no flash of paper.
-      f2: ease(clamp((vh * 0.5 - fr.top) / (vh * 0.4))),
-      // The panel opens from inset with round corners to full width.
-      fi: ease(clamp((vh - fr.top) / (vh * 0.75))),
+      // The page turns dark again as the close comes up the screen, so
+      // the close and the footer sit on one dark ground; Marcy's card is
+      // already dark and sinks into it.
+      f2: ease(clamp((vh * 0.95 - jt) / (vh * 0.5))),
     };
   };
 
@@ -218,7 +270,6 @@ const hostMore =
     }
     root.style.setProperty("--flip", (cur.flip * (1 - cur.f2)).toFixed(4));
     hero.style.setProperty("--fp", cur.flip.toFixed(4));
-    float.style.setProperty("--fi", cur.fi.toFixed(4));
 
     if (moving) requestAnimationFrame(frameStep);
     else running = false;
@@ -233,7 +284,7 @@ const hostMore =
   addEventListener("resize", kick);
   kick();
 
-  // The two beats of section 2, and the host's portrait and words, play once
+  // The two beats of section 2, the traits, and the host's portrait and words, play once
   // as they come into view.
   const io = new IntersectionObserver(
     (entries) =>
@@ -246,6 +297,15 @@ const hostMore =
     { rootMargin: "0px 0px -22% 0px" },
   );
   document.querySelectorAll(".home :is([data-beat], .reveal)").forEach((el) => io.observe(el));
+
+  // Prototype form: confirm on screen, send nothing.
+  document.querySelectorAll<HTMLFormElement>("form[data-proto]").forEach((form) =>
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      form.querySelector<HTMLElement>(".done")!.hidden = false;
+      form.reset();
+    }),
+  );
 </script>
 
 <style is:global>
@@ -269,7 +329,7 @@ const hostMore =
   :root:has(.site.home):not(.js) {
     --flip: 1;
   }
-  :root:not(.js) .home :is(.hero, .site-foot) {
+  :root:not(.js) .home :is(.hero, .yours, .site-foot) {
     --bg: var(--ud-charcoal);
     --fg: var(--ud-paper);
     --muted: color-mix(in srgb, var(--ud-paper) 68%, transparent);
@@ -447,11 +507,13 @@ const hostMore =
      and what it holds, settling in under the rule. They play once, on a
      clock, as they come into view: the words left to right, then the
      rule, then the rest. */
-  .home .beat {
-    padding-block: clamp(120px, 15vw, 216px) 0;
+  /* Each section gets a full breath of ground before it: the hero to the
+     first line, the first beat to the second, the traits to Marcy. */
+  .home .frame {
+    --space: clamp(160px, 20vw, 288px);
   }
-  .home .beat:last-child {
-    padding-bottom: clamp(120px, 15vw, 216px);
+  .home .beat {
+    padding-top: var(--space);
   }
   .home .frame-h {
     max-width: 16ch;
@@ -473,30 +535,42 @@ const hostMore =
     margin-top: 28px;
     color: var(--muted);
   }
-  .home .feel-low {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: 24px clamp(40px, 7vw, 128px);
-    align-items: start;
-    margin-top: 28px;
-  }
+  /* Under "Smart. Warm. A little offbeat.", the line on how the show
+     feels, then the traits as ruled rows (after empathy.com): the trait
+     large on the left; on the right, what it means and a moment from the
+     sets under it. */
   .home .feel-note {
-    max-width: 30ch;
+    max-width: 40ch;
+    margin-top: clamp(24px, 3vw, 40px);
     color: var(--muted);
+  }
+  .home .traits {
+    margin-top: clamp(72px, 9vw, 128px);
+    padding-bottom: var(--space);
   }
   .home .trait {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 8px clamp(24px, 3vw, 48px);
-    align-items: baseline;
-    padding-block: 18px;
-    border-bottom: 1px solid var(--rule);
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 24px clamp(40px, 6vw, 112px);
+    align-items: start;
+    padding-block: clamp(48px, 6vw, 88px);
+    border-top: 1px solid var(--rule);
   }
-  .home .trait:first-child {
-    padding-top: 0;
+  .home .trait-t {
+    max-width: 14ch;
   }
-  .home .trait p {
+  .home .trait-r p {
+    max-width: 34ch;
     color: var(--muted);
+  }
+  .home .trait-r img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    margin-top: clamp(24px, 3vw, 36px);
+    border-radius: 4px;
   }
   .js .home .beat .w {
     opacity: 0;
@@ -510,7 +584,7 @@ const hostMore =
     transform: scaleX(0);
     transition: transform 0.9s var(--ease-emphasized) 0.55s;
   }
-  .js .home .beat :is(.frame-note, .feel-note, .trait) {
+  .js .home .beat :is(.frame-note, .feel-note) {
     opacity: 0;
     translate: 0 12px;
     transition:
@@ -518,7 +592,7 @@ const hostMore =
       translate 0.6s var(--ease-emphasized);
     transition-delay: calc(0.9s + var(--i, 0) * 110ms);
   }
-  .js .home .beat.is-in :is(.w, .frame-note, .feel-note, .trait) {
+  .js .home .beat.is-in :is(.w, .frame-note, .feel-note) {
     opacity: 1;
     translate: none;
   }
@@ -527,17 +601,16 @@ const hostMore =
   }
 
   /* ---------- 3. the host, on the floating panel ---------- */
-  /* The panel is always full width, so its content never changes width;
-     only its visible edge grows, by a clip that starts one gutter in on
-     each side with round corners and opens to the full screen. */
-  .home .float {
-    --fi: 0;
-  }
+  /* Marcy's card: a dark panel floating on the page, inset to the
+     content's edges with round corners. It stays a card (December 2026:
+     it no longer opens to full width). */
   .home .float-panel {
-    clip-path: inset(0 calc((1 - var(--fi)) * var(--gutter)) round calc((1 - var(--fi)) * 24px));
+    width: min(100% - 2 * var(--gutter), 1440px - 2 * var(--gutter));
+    margin-inline: auto;
+    border-radius: 24px;
   }
-  :root:not(.js) .home .float {
-    --fi: 1;
+  .home .float {
+    padding-bottom: clamp(120px, 15vw, 216px);
   }
   /* Marcy, as on the first home page: her portrait on the left, and
      beside it, centered on the photo, one statement about what brought
@@ -566,10 +639,66 @@ const hostMore =
     margin-top: clamp(24px, 3vw, 40px);
     color: var(--muted);
   }
-  /* The footer closes the panel's dark: a breath of the same ground
-     between them, then its hairline. */
-  .home .float + .site-foot {
-    margin-top: clamp(48px, 6vw, 96px);
+
+  /* ---------- 4. back to dark ---------- */
+  /* The beach shoot sits far back, only while the page is dark. */
+  .home .yours {
+    position: relative;
+    isolation: isolate;
+    padding-block: clamp(120px, 18vw, 260px) clamp(80px, 10vw, 144px);
+  }
+  .home .yours-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: calc((1 - var(--flip)) * 0.2);
+    pointer-events: none;
+  }
+  .home .yours-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(0.6);
+    mask-image: linear-gradient(to bottom, transparent, #000 35%, #000 70%, transparent);
+  }
+  :root:not(.js) .home .yours-bg {
+    opacity: 0.2;
+  }
+  /* Legible over the photo: the photo sits at 20%, and the small text
+     here (label, placeholder, the preview note, the link) is brighter
+     than the site's usual muted ink, 6:1 or better over the brightest
+     part of the beach. */
+  .home .yours {
+    --muted: color-mix(in srgb, var(--fg) 82%, transparent);
+    --rule: color-mix(in srgb, var(--fg) 40%, transparent);
+  }
+  .home .yours-h {
+    max-width: 14ch;
+  }
+  .home .yours-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px clamp(40px, 6vw, 112px);
+    align-items: end;
+    margin-top: clamp(56px, 7vw, 104px);
+  }
+  .home .sub {
+    display: grid;
+    gap: 14px;
+    max-width: 520px;
+  }
+  .home .sub-row {
+    display: flex;
+    gap: 12px;
+    align-items: end;
+  }
+  .home .sub-row .btn-ink {
+    flex: none;
+    white-space: nowrap;
+  }
+  .home .yours .note .go {
+    display: flex;
+    width: fit-content;
   }
 
   /* Less motion: everything is in place from the start. Colors still
@@ -592,15 +721,12 @@ const hostMore =
     .home .ff-back {
       display: none;
     }
-    .js .home .beat :is(.w, .frame-note, .feel-note, .trait) {
+    .js .home .beat :is(.w, .frame-note, .feel-note) {
       opacity: 1;
       translate: none;
     }
     .js .home .beat .frame-rule {
       transform: none;
-    }
-    .home .float-panel {
-      clip-path: none;
     }
   }
 
@@ -617,20 +743,15 @@ const hostMore =
       order: -1;
       width: 100%;
     }
-    .home .feel-low {
-      grid-template-columns: 1fr;
-      margin-top: 8px;
-    }
-    .home .feel-note {
-      display: none;
-    }
     .home .trait {
       grid-template-columns: 1fr;
-      gap: 2px;
-      padding-block: 14px;
     }
-    .home .trait:first-child {
-      padding-top: 14px;
+    .home .yours-row {
+      grid-template-columns: 1fr;
+    }
+    .home .sub-row {
+      flex-direction: column;
+      align-items: stretch;
     }
     /* The host stacks: the portrait, then the words. */
     .home .host-grid {
