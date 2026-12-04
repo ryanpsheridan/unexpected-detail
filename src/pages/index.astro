@@ -106,8 +106,6 @@ const story = [
                   <span aria-hidden="true">Curiosity <span class="flipword"><span class="ff ff-front">flips</span><span class="ff ff-back">flips</span></span> the frame.</span>
                 </h1>
                 <p class="t-m hero-desc">A podcast hosted by Marcy, about everything that never makes the bio.</p>
-                <!-- A placeholder: it goes nowhere until the first episode is out. -->
-                <button class="go hero-go" type="button">Hear the first episode <span aria-hidden="true">→</span></button>
               </div>
               <Logo bare class="hero-logo" />
             </div>
@@ -410,23 +408,10 @@ const story = [
     margin-top: 16px;
     color: var(--muted);
   }
-  .home .hero-go {
-    margin-top: clamp(24px, 3.4vh, 36px);
-    padding: 0 0 4px;
-    background: none;
-    border: 0;
-    border-bottom: 1px solid currentColor;
-    color: inherit;
-    font: inherit;
-    font-size: 15px;
-    font-weight: 400;
-    cursor: default;
-  }
   /* One sequence, under two seconds: the row rises left to right, the
-     line falls, and the headline arrives as it lands, the link just
-     behind. The fall is the one signature move on the page; everything
+     line falls, and the headline arrives as it lands. The fall is the one signature move on the page; everything
      else is a plain fade and a short rise. */
-  .js .home :is(.hero-logo, .hero-h, .hero-desc, .hero-go) {
+  .js .home :is(.hero-logo, .hero-h, .hero-desc) {
     opacity: 0;
     animation: ud-in 0.6s var(--ease-emphasized) 1.15s forwards;
   }
@@ -435,9 +420,6 @@ const story = [
   }
   .js .home .hero-desc {
     animation-delay: 1.2s;
-  }
-  .js .home .hero-go {
-    animation-delay: 1.25s;
   }
 
   /* "flips": a card with the word on both faces. The scroll turns it over
@@ -853,7 +835,7 @@ const story = [
      panel is open. */
   @media (prefers-reduced-motion: reduce) {
     .js .home .hero-lines span,
-    .js .home :is(.hero-logo, .hero-h, .hero-desc, .hero-go) {
+    .js .home :is(.hero-logo, .hero-h, .hero-desc) {
       animation: none;
       opacity: 1;
     }
