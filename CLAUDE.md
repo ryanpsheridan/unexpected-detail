@@ -99,22 +99,21 @@ From Ryan, and the November 2026 review with Marcy:
 - The site's dark surface is `#241F1C`: the brand charcoal, a touch darker
   and warmer. The home page opens dark, flips light at "Curiosity flips the
   frame", and turns dark again behind the host panel for the rest of the page.
-- The home page, condensed and reordered in December 2026: the two
-  similar light sections are split by the dark host panel, and from the
-  panel on the page stays dark to the end (Ryan: no flip back to paper
-  between the panel and the footer). In order: the hero, dark, after the concept page's opening (the line
-  row, then the headline bottom left and the bare logo large on the
-  right); "A podcast built around..." on paper; "The best stories never
-  make the bio." on a floating dark panel that opens to full width, with
-  a held stage (a vertical stepper in the margin, the words, and four
-  photos of Marcy on the right, changing together), behind which the
-  page turns dark; "Smart. Warm. A little offbeat." on dark with all four traits in one view (its hairline draws
-  with the scroll and each trait rises as the line reaches it); and the
-  dark close, with the beach shoot far behind it. Photos are in
-  `public/photos/`, from the client's December 2026 set. Use the photos as
-  grounds and moments, not as galleries. The handoff and episode list
-  were removed. Scroll-linked effects never pin the page in a way that
-  feels like the scroll stopped.
+- The home page, condensed and reordered in December 2026. In order: the
+  hero, dark, after the concept page's opening (the line row, then the
+  headline bottom left and the bare logo large on the right); "A podcast
+  built around..." on paper, whose second half, on the same paper, is how
+  the show feels ("Smart. Warm. A little offbeat." smaller on the left,
+  the four traits as a ruled list on the right, one opacity fade, no
+  line drawing); "The best stories never make the bio." on a floating dark
+  panel that opens to full width, with a held stage (a vertical stepper in
+  the margin, the words, and four photos of Marcy on the right, changing
+  together), behind which the page turns dark and stays dark (Ryan: no
+  flip back to paper before the footer); and the dark close, with the
+  beach shoot far behind it. Photos are in `public/photos/`, from the
+  client's December 2026 set. Use the photos as grounds and moments, not
+  as galleries. The handoff and episode list were removed. Scroll-linked
+  effects never pin the page in a way that feels like the scroll stopped.
 - The footer: the bare logo, then "Designed by Ryan Sheridan Studio"
   (linking to https://ryansheridan.studio/start-a-project) where the
   tagline used to be, where to listen, and the handle.
