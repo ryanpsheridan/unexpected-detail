@@ -17,9 +17,10 @@
      the four traits as a ruled list on the right, fading in once.
   3. A floating dark panel (after berryreader.com) that opens to full width
      and stays open: "The best stories never make the bio.", then a held
-     stage: a vertical stepper in the margin, the words, and four photos of
-     Marcy on the right, changing together with the scroll. The page turns
-     dark behind it and stays dark to the end.
+     stage (after empathy.com): a list of four lines on the left, where the
+     current one is lit and opens to its second sentence while the rest
+     wait dimmed, and four photos of Marcy on the right, changing together
+     with the scroll. The page turns dark behind it and stays dark to the end.
   4. Everyone has an unexpected detail. What's yours?
 
   The handoff and the episode list are gone from here; the episodes live
@@ -53,28 +54,34 @@ const traits = [
   { t: "Warm and easy", b: "Comfortable and spontaneous. Never intimidating." },
 ];
 
-// "The best stories never make the bio.": the photo on the left and the
-// words on the right change together as the page scrolls.
+// "The best stories never make the bio.": the list on the left and the
+// photo on the right change together as the page scrolls. Each line is
+// the original copy, split into a lead (always shown) and the rest (shown
+// while it is the current line).
 const story = [
   {
     src: "/photos/marcy-car.webp",
     alt: "Marcy in the driver’s seat of her car",
-    text: "What stayed with Marcy wasn’t the credits. It was the side conversations, the stories people tell once the formal part is over.",
+    h: "What stayed with Marcy wasn’t the credits.",
+    b: "It was the side conversations, the stories people tell once the formal part is over.",
   },
   {
     src: "/photos/story-set.webp",
     alt: "Marcy in a director’s chair on a soundstage",
-    text: "On every set, the best talk happens in the chairs: between takes, while everyone waits for the light.",
+    h: "On every set, the best talk happens in the chairs.",
+    b: "Between takes, while everyone waits for the light.",
   },
   {
     src: "/photos/story-script.webp",
     alt: "Marcy and a colleague going over pages by the water",
-    text: "Good questions. Great detours. The plan is where a conversation starts, never where it ends.",
+    h: "Good questions. Great detours.",
+    b: "The plan is where a conversation starts, never where it ends.",
   },
   {
     src: "/photos/story-rooftop.webp",
     alt: "Marcy and a friend on a rooftop terrace",
-    text: "This show brings those conversations into the open, one guest at a time.",
+    h: "This show brings those conversations into the open.",
+    b: "One guest at a time.",
   },
 ];
 
@@ -159,8 +166,8 @@ const story = [
     </section>
 
     <!-- 3. The host, on a floating dark panel that opens to full width. The
-         stage holds while a stepper marks the slide, the words change, and
-         four photos of Marcy change beside them. -->
+         stage holds while the list lights one line at a time and four
+         photos of Marcy change beside it. -->
     <section class="host float" id="float" aria-labelledby="host-h">
       <div class="float-panel on-dark" data-tone="dark">
       <div class="wrap">
@@ -169,12 +176,18 @@ const story = [
       <div class="story" id="story" data-step="0" style={`--n:${story.length}`}>
         <div class="story-stage">
           <div class="wrap host-grid">
-            <ol class="stepper" aria-hidden="true">
-              {story.map(() => <li />)}
+            <ol class="story-list">
+              {
+                story.map((p, k) => (
+                  <li class="story-item" data-at={k}>
+                    <h3 class="t-h4 story-h">{p.h}</h3>
+                    <div class="story-b">
+                      <p class="t-l">{p.b}</p>
+                    </div>
+                  </li>
+                ))
+              }
             </ol>
-            <div class="story-texts">
-              {story.map((p, k) => <p class="t-h3 story-text" data-at={k}>{p.text}</p>)}
-            </div>
             <div class="host-photo">
               <div class="story-imgs">
                 {story.map((p, k) => <img src={p.src} width="944" height="1108" alt={p.alt} loading="lazy" data-at={k} />)}
@@ -669,19 +682,61 @@ const story = [
     height: auto;
     padding-block: clamp(56px, 8vw, 112px);
   }
-  /* Stepper in the margin, the words, then the photo on the right. */
+  /* The list on the left, the photo on the right. */
   .home .host-grid {
     display: grid;
-    grid-template-columns: auto minmax(0, 6fr) minmax(0, 5fr);
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
     gap: 32px clamp(32px, 5vw, 96px);
     align-items: center;
   }
-  .home .story-texts {
+  .home .story-list {
     display: grid;
+    gap: clamp(20px, 2.4vw, 32px);
+    max-width: 32rem;
   }
-  .home .story-text {
-    grid-area: 1 / 1;
-    max-width: 20ch;
+  .home .story-b > p {
+    max-width: 40ch;
+  }
+  .home .story-h {
+    color: color-mix(in srgb, var(--fg) 42%, transparent);
+    transition: color var(--duration-moderate) var(--ease-standard);
+  }
+  /* The rest of the line opens under its lead: a grid row that grows
+     from nothing to its height, with the words fading in as it does. */
+  .home .story-b {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.6s var(--ease-emphasized);
+  }
+  .home .story-b > p {
+    min-height: 0;
+    overflow: hidden;
+    color: color-mix(in srgb, var(--fg) 78%, transparent);
+    opacity: 0;
+    transition: opacity 0.5s var(--ease-standard);
+  }
+  .home .story-b > p::before {
+    content: "";
+    display: block;
+    height: 14px;
+  }
+  /* The current line: its lead in full ink, the rest open. Without
+     script, every line is open. */
+  .home .story[data-step="0"] [data-at="0"],
+  .home .story[data-step="1"] [data-at="1"],
+  .home .story[data-step="2"] [data-at="2"],
+  .home .story[data-step="3"] [data-at="3"],
+  :root:not(.js) .home .story-item {
+    & .story-h {
+      color: var(--fg);
+    }
+    & .story-b {
+      grid-template-rows: 1fr;
+    }
+    & .story-b > p {
+      opacity: 1;
+      transition-delay: 0.12s;
+    }
   }
   .home .host-photo {
     justify-self: end;
@@ -700,91 +755,25 @@ const story = [
     object-fit: cover;
   }
 
-  /* The stepper: a hairline rail with a stop per slide. An ink line fills
-     down to the current stop; stops passed are ink, the current one is
-     the brand's dot (Butter on the dark panel, a small graphic), the rest
-     are open. */
-  .home .stepper {
-    --sp: 0;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    height: min(280px, 36svh);
-  }
-  .home .story[data-step="1"] .stepper { --sp: 0.3333; }
-  .home .story[data-step="2"] .stepper { --sp: 0.6667; }
-  .home .story[data-step="3"] .stepper { --sp: 1; }
-  .home .stepper::before,
-  .home .stepper::after {
-    content: "";
-    position: absolute;
-    top: 5px;
-    bottom: 5px;
-    left: 5px;
-    width: 1px;
-  }
-  .home .stepper::before {
-    background: var(--rule);
-  }
-  .home .stepper::after {
-    background: var(--fg);
-    transform: scaleY(var(--sp));
-    transform-origin: 50% 0;
-    transition: transform 0.6s var(--ease-emphasized);
-  }
-  .home .stepper li {
-    position: relative;
-    z-index: 1;
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
-    border: 1px solid color-mix(in srgb, var(--fg) 35%, transparent);
-    background: var(--bg);
-    transition:
-      background-color var(--duration-moderate) var(--ease-standard),
-      border-color var(--duration-moderate) var(--ease-standard);
-  }
-  .home .story[data-step="1"] .stepper li:nth-child(-n + 1),
-  .home .story[data-step="2"] .stepper li:nth-child(-n + 2),
-  .home .story[data-step="3"] .stepper li:nth-child(-n + 3) {
-    background: var(--fg);
-    border-color: var(--fg);
-  }
-  .home .story[data-step="0"] .stepper li:nth-child(1),
-  .home .story[data-step="1"] .stepper li:nth-child(2),
-  .home .story[data-step="2"] .stepper li:nth-child(3),
-  .home .story[data-step="3"] .stepper li:nth-child(4) {
-    background: var(--dot);
-    border-color: var(--dot);
-  }
-
-  /* One slide at a time: the current photo fades over the last and
-     settles from a slight zoom; its words rise in. */
-  .js .home .story [data-at] {
+  /* One photo at a time: the current one fades over the last and settles
+     from a slight zoom. */
+  .js .home .story-imgs img[data-at] {
     opacity: 0;
+    scale: 1.04;
     transition:
       opacity 0.7s var(--ease-standard),
-      translate 0.7s var(--ease-emphasized),
       scale 1.2s var(--ease-emphasized);
   }
-  .js .home .story-text[data-at] {
-    translate: 0 16px;
-  }
-  .js .home .story-imgs img[data-at] {
-    scale: 1.04;
-  }
-  .js .home .story[data-step="0"] [data-at="0"],
-  .js .home .story[data-step="1"] [data-at="1"],
-  .js .home .story[data-step="2"] [data-at="2"],
-  .js .home .story[data-step="3"] [data-at="3"] {
+  .js .home .story[data-step="0"] img[data-at="0"],
+  .js .home .story[data-step="1"] img[data-at="1"],
+  .js .home .story[data-step="2"] img[data-at="2"],
+  .js .home .story[data-step="3"] img[data-at="3"] {
     opacity: 1;
-    translate: none;
     scale: none;
     transition-delay: 0.08s;
   }
-  /* Without script, the first slide of each. */
-  :root:not(.js) .home .story [data-at]:not([data-at="0"]) {
+  /* Without script, the first photo and every line open. */
+  :root:not(.js) .home .story-imgs img:not([data-at="0"]) {
     display: none;
   }
 
@@ -879,8 +868,9 @@ const story = [
     .js .home .story-imgs img[data-at] {
       scale: none;
     }
-    .js .home .story [data-at] {
-      translate: none !important;
+    .home .story-b,
+    .home .story-b > p {
+      transition: none;
     }
   }
 
@@ -892,7 +882,7 @@ const story = [
     .home .yours-row {
       grid-template-columns: 1fr;
     }
-    /* Phones: the photo on top, the words, then the stepper laid flat. */
+    /* Phones: the photo on top, then the list. */
     .home .host-grid {
       grid-template-columns: 1fr;
       gap: 24px;
@@ -900,26 +890,13 @@ const story = [
     .home .host-photo {
       order: -1;
       justify-self: start;
-      width: min(100%, calc((100svh - var(--nav-height) - 280px) * 944 / 1108));
+      width: min(100%, calc((100svh - var(--nav-height) - 400px) * 944 / 1108));
     }
-    .home .stepper {
-      order: 1;
-      flex-direction: row;
-      width: 120px;
-      height: 11px;
+    .home .story-list {
+      gap: 14px;
     }
-    .home .stepper::before,
-    .home .stepper::after {
-      top: 5px;
-      bottom: auto;
-      left: 5px;
-      right: 5px;
-      width: auto;
-      height: 1px;
-    }
-    .home .stepper::after {
-      transform: scaleX(var(--sp));
-      transform-origin: 0 50%;
+    .home .story-b > p::before {
+      height: 8px;
     }
     .home .trait {
       grid-template-columns: 1fr;
