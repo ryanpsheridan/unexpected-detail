@@ -228,7 +228,9 @@ const story = [
             ))
           }
         </h2>
-        <a class="btn-ink yours-cta" href="https://www.instagram.com/unexpecteddetail/">Follow us on Instagram</a>
+        <a class="btn-ink yours-cta" href="https://www.instagram.com/unexpecteddetail/" target="_blank" rel="noopener">
+          Follow us on Instagram <span class="yours-arrow" aria-hidden="true">→</span><span class="visually-hidden"> (opens in a new tab)</span>
+        </a>
       </div>
     </section>
 
@@ -283,9 +285,9 @@ const story = [
       f2: ease(clamp((vh * 1.6 - jt) / (vh * 0.45))),
       // The panel opens from inset with round corners to full width.
       fi: ease(clamp((vh - fr.top) / (vh * 0.75))),
-      // The closing line lights up as it rises from the bottom of the
-      // screen to a little above the middle.
-      yp: clamp((vh * 0.92 - closeH.getBoundingClientRect().top) / (vh * 0.5)),
+      // The closing line starts to light up once it is well onto the
+      // screen and is fully lit a little above the middle.
+      yp: clamp((vh * 0.78 - closeH.getBoundingClientRect().top) / (vh * 0.42)),
     };
   };
 
@@ -329,17 +331,20 @@ const story = [
   kick();
 
   // How it feels: one quiet fade as it arrives, nothing else.
-  const feel = feelEl;
-  const feelIo = new IntersectionObserver(
-    ([e]) => {
-      if (e.isIntersecting) {
-        feel.classList.add("is-in");
-        feelIo.disconnect();
-      }
-    },
-    { rootMargin: "0px 0px -20% 0px" },
-  );
-  feelIo.observe(feel);
+  // The host heading and how it feels each play once, when their top
+  // is about a third of the way up the screen.
+  for (const el of [$("host-h"), feelEl]) {
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          el.classList.add("is-in");
+          io.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -32% 0px" },
+    );
+    io.observe(el);
+  }
 
 </script>
 
@@ -587,6 +592,9 @@ const story = [
     opacity: var(--np);
     translate: 0 calc((1 - var(--np)) * 14px);
   }
+  .home .frame {
+    margin-bottom: clamp(48px, 7vw, 112px);
+  }
   :root:not(.js) .home .frame {
     --wp: 1;
     --rp: 1;
@@ -598,7 +606,7 @@ const story = [
   /* After the host panel, on the dark ground, in light ink: the heading
      and its note on the left, the traits as a ruled list on the right. */
   .home .feel {
-    padding-top: clamp(120px, 16vw, 220px);
+    padding-block: clamp(120px, 16vw, 220px) clamp(48px, 7vw, 112px);
   }
   .home .feel-grid {
     display: grid;
@@ -703,6 +711,21 @@ const story = [
   }
   .home .host-h {
     max-width: 16ch;
+  }
+  /* As it arrives, the two lines rise in, one just behind the other. */
+  .js .home .host-h > span {
+    opacity: 0;
+    translate: 0 18px;
+    transition:
+      opacity 0.6s var(--ease-standard),
+      translate 0.8s var(--ease-emphasized);
+  }
+  .js .home .host-h > span:nth-child(2) {
+    transition-delay: 0.1s;
+  }
+  .js .home .host-h.is-in > span {
+    opacity: 1;
+    translate: none;
   }
   /* The story holds on screen while four slides pass; each gets most of a
      screen of scroll, then the page moves on. */
@@ -892,7 +915,17 @@ const story = [
     --yp: 1;
   }
   .home .yours-cta {
+    gap: 10px;
     margin-top: clamp(40px, 5vw, 64px);
+  }
+  /* The arrow leans a little further out on hover. */
+  .home .yours-arrow {
+    transition: translate var(--duration-fast) var(--ease-emphasized);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .home .yours-cta:hover .yours-arrow {
+      translate: 3px 0;
+    }
   }
 
   /* Less motion: everything is in place from the start. Colors still
@@ -929,7 +962,8 @@ const story = [
     .home .story-b > p {
       transition: none;
     }
-    .js .home .feel :is(#feel-h > span, .feel-note, .trait > *) {
+    .js .home .feel :is(#feel-h > span, .feel-note, .trait > *),
+    .js .home .host-h > span {
       translate: none;
     }
     .js .home .feel .trait::before,
