@@ -98,16 +98,17 @@ From Ryan, and the November 2026 review with Marcy:
   16px) and S. Use the `.t-*` classes; don't invent one-off sizes.
 - The site's dark surface is `#241F1C`: the brand charcoal, a touch darker
   and warmer. The home page opens dark, flips light at "Curiosity flips the
-  frame", and flips back to dark for the last section.
-- The home page, condensed and reordered in December 2026, alternating
-  dark and light so no two dark (or two similar light) sections sit
-  together: the hero, dark, after the concept page's opening (the line
+  frame", and turns dark again behind the host panel for the rest of the page.
+- The home page, condensed and reordered in December 2026: the two
+  similar light sections are split by the dark host panel, and from the
+  panel on the page stays dark to the end (Ryan: no flip back to paper
+  between the panel and the footer). In order: the hero, dark, after the concept page's opening (the line
   row, then the headline bottom left and the bare logo large on the
   right); "A podcast built around..." on paper; "The best stories never
   make the bio." on a floating dark panel that opens to full width, with
   a held stage (a vertical stepper in the margin, the words, and four
-  photos of Marcy on the right, changing together); "Smart. Warm. A
-  little offbeat." with all four traits in one view (its hairline draws
+  photos of Marcy on the right, changing together), behind which the
+  page turns dark; "Smart. Warm. A little offbeat." on dark with all four traits in one view (its hairline draws
   with the scroll and each trait rises as the line reaches it); and the
   dark close, with the beach shoot far behind it. Photos are in
   `public/photos/`, from the client's December 2026 set. Use the photos as
@@ -119,6 +120,7 @@ From Ryan, and the November 2026 review with Marcy:
   tagline used to be, where to listen, and the handle.
 - Product facts, audience and voice live in `PRODUCT.md`.
 - The home page opens dark and flips to light as the visitor scrolls into
-  "Curiosity flips the frame", as one continuous change. The rest stays light.
+  "Curiosity flips the frame", as one continuous change, and back to dark
+  behind the host panel.
 - Listener-facing pages leave out the conversation rhythm (the five beats),
   which stays internal, and the old mission line.
