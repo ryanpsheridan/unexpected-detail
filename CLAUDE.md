@@ -99,8 +99,9 @@ From Ryan, and the November 2026 review with Marcy:
 - The home page, condensed in December 2026: a hero after the concept
   page's opening (the line row, then the headline bottom left and the bare
   logo large on the right), "A podcast built around...", the energy
-  section with all four traits in one view, Marcy's panel (a new car photo
-  of her is coming to replace `marcy.webp`), and the dark close. The
+  section with all four traits in one view, Marcy's panel (her car photo,
+  then a row of four behind-the-scenes shots from `public/photos/`, all
+  from the client's December 2026 set), and the dark close. The
   handoff and episode list were removed. Scroll-linked effects
   never pin the page in a way that feels like the scroll stopped.
 - Product facts, audience and voice live in `PRODUCT.md`.

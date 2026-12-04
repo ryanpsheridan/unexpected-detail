@@ -51,6 +51,13 @@ const traits = [
   { t: "Warm and easy", b: "Comfortable and spontaneous. Never intimidating." },
 ];
 
+// Marcy's own photos from years of production, under her panel.
+const bts = [
+  { src: "/photos/set.webp", alt: "Marcy in a director’s chair on a soundstage" },
+  { src: "/photos/night-shoot.webp", alt: "A film crew at work on a beach at night" },
+  { src: "/photos/friends.webp", alt: "Marcy and a friend, cheek to cheek on set" },
+  { src: "/photos/after-hours.webp", alt: "Marcy with two friends, out after a shoot" },
+];
 ---
 
 <Layout
@@ -129,14 +136,15 @@ const traits = [
       </div>
     </section>
 
-    <!-- 4. The host, on a floating panel (a new photo of Marcy, also in a car, is on its way) -->
+    <!-- 4. The host, on a floating panel: Marcy in her car, then a row from
+         years of shoots, the side of the work that never makes the bio -->
     <section class="float" id="float" aria-labelledby="host-h">
       <div class="float-panel on-dark">
         <div class="wrap">
           <h2 id="host-h" class="t-h2 host-h"><span>The best stories</span><span>never make the bio.</span></h2>
           <div class="host-grid">
             <figure class="host-photo">
-              <img src="/marcy.webp" width="944" height="1108" alt="Marcy, smiling, in the driver’s seat of her car" loading="lazy" />
+              <img src="/photos/marcy-car.webp" width="944" height="1108" alt="Marcy in the driver’s seat of her car" loading="lazy" />
               <figcaption class="t-s">Hosted by Marcy</figcaption>
             </figure>
             <div class="host-copy">
@@ -147,6 +155,16 @@ const traits = [
               <p class="t-l host-small">This show brings them into the open.</p>
             </div>
           </div>
+          <ul class="bts" aria-label="Behind the scenes">
+            {
+              bts.map((p) => (
+                <li>
+                  <img src={p.src} width="720" height="900" alt={p.alt} loading="lazy" />
+                </li>
+              ))
+            }
+          </ul>
+          <p class="t-s bts-cap">Years of sets, shoots and the conversations in between.</p>
         </div>
       </div>
     </section>
@@ -595,6 +613,25 @@ const traits = [
     margin-top: 12px;
     color: var(--muted);
   }
+  /* Behind the scenes: one row of four, quiet, under the host. */
+  .home .bts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(12px, 1.6vw, 24px);
+    margin-top: clamp(72px, 9vw, 128px);
+  }
+  .home .bts img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+  .home .bts-cap {
+    margin-top: 12px;
+    color: var(--muted);
+  }
   .home .host-copy .t-h3 {
     max-width: 22ch;
   }
@@ -681,6 +718,9 @@ const traits = [
     }
     .home .energy-head .note {
       justify-self: start;
+    }
+    .home .bts {
+      grid-template-columns: 1fr 1fr;
     }
     .home .traits {
       grid-template-columns: 1fr 1fr;
