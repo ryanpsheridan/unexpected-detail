@@ -60,10 +60,13 @@ Only when Ryan says the site goes public:
   touch of zoom on load; it scrolls like any page, only "flips" turning
   over. Then two lines at H2 on one held stage, each lighting part by
   part (a part appears once the one before is lit, then lights word by
-  word with the scroll). The first, on the dark, scrolls up and locks in
-  the middle: "We know what people do,", "what they've won,", "and what
-  they're supposed to sell next."; then it fades out and the page turns
-  light in the empty beat. The second fades in already in place, on
+  word with the scroll), with a stretch of scroll after each part where
+  nothing changes, so every stop reads as a stop, and a light haptic
+  tick as each part finishes (Android only; iOS has no web vibration).
+  The first, on the dark, fades in as it scrolls up and locks in the
+  middle: "We know what people do,", "what they've won,", "and what
+  they're supposed to sell next."; then it fades out while the page
+  turns light. The second fades in already in place, on
   paper: "This show is about everything else:", "the detours,", "the
   half-formed ideas,", "the quiet obsessions." ("the detours,", "the
   half-formed ideas," and "the quiet obsessions." in Mustard, the one place gold is text: Ryan,
@@ -75,13 +78,15 @@ Only when Ryan says the site goes public:
   then holds with the stepped list and photos, all centered on the
   screen, on paper; the list keeps the height of its tallest state, so
   nothing moves as its lines open. On phones it doesn't hold: each photo
-  sits on top of its item and the list simply scrolls. The page turns dark into "It's smart,
+  sits on top of its item and the list simply scrolls. It fades out as
+  the next section comes up, before the page turns dark into "It's smart,
   warm and a little offbeat." (H2), held centered: its three parts ("It's
   smart,", "warm", "and a little offbeat.") appear and light in turn,
   then its note, then the traits arrive one by one. On phones the
   heading holds in the middle while it and its note arrive, then lets
   go; the traits arrive as they come up the screen. The close: the beach
-  comes up behind the dark ground on a long linear fade, then "Everyone
+  comes up behind the dark ground on a long linear fade, masked by a
+  radial fade so it melts into the dark at every edge, then "Everyone
   has an unexpected detail. What's yours?" (H1) lights word by word as
   it scrolls up; once it locks in the middle the button fades in, then
   the footer fades in where it stands at the foot of the screen (it
