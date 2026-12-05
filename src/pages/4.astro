@@ -42,8 +42,8 @@ const closeStarts = closeLines.map((_, l) => closeLines.slice(0, l).join(" ").sp
 const lines = [
   ["We know what people do, what they’ve won, and what they’re supposed to sell next."],
   ["This show is about everything else:", "the detours,", "the half-formed ideas,", "the quiet obsessions."],
-  ["A podcast built around what rarely makes the final edit."],
 ];
+const feelParts = ["It’s smart,", "warm", "and a little offbeat."];
 
 const traits = [
   { t: "Smart and substantial", b: "Real ideas and opinions, worth thinking about afterward." },
@@ -133,7 +133,7 @@ const story = [
         <div class="wrap v4-seq-lines">
           {
             lines.map((parts, k) => {
-              const Tag = k === 2 ? "h2" : "p";
+              const Tag = k === 1 ? "h2" : "p";
               return (
                 <Tag class="t-h2 v4-line" id={`v4-line-${k}`} data-parts={parts.length} aria-label={parts.join(" ")}>
                   {parts.map((part, j) => {
@@ -160,9 +160,9 @@ const story = [
         <div class="story-stage">
           <div class="wrap host-grid">
             <div class="v4-story-text">
-              <h2 id="host-h" class="t-h2 host-h" aria-label="The best stories never make the bio." style="--n:7">
-                <span aria-hidden="true">{["The", "best", "stories"].map((w, i) => <span class="w" style={`--i:${i}`}>{w}</span>)}</span>
-                <span aria-hidden="true">{["never", "make", "the", "bio."].map((w, i) => <span class="w" style={`--i:${i + 3}`}>{w}</span>)}</span>
+              <h2 id="host-h" class="t-h2 host-h" aria-label="A podcast built around what rarely makes the final edit." style="--n:10">
+                <span aria-hidden="true">{["A", "podcast", "built", "around"].map((w, i) => <span class="w" style={`--i:${i}`}>{w}</span>)}</span>
+                <span aria-hidden="true">{["what", "rarely", "makes", "the", "final", "edit."].map((w, i) => <span class="w" style={`--i:${i + 4}`}>{w}</span>)}</span>
               </h2>
               <StepList items={story} />
             </div>
@@ -181,7 +181,21 @@ const story = [
       <div class="v4-feel-stage">
         <div class="wrap v4-feel-grid">
           <div class="v4-feel-head" id="v4-feel-head">
-            <h2 id="v4-feel-h" class="t-h2"><span>It’s smart, warm</span> <span>and a little offbeat.</span></h2>
+            <h2 id="v4-feel-h" class="t-h2" aria-label={feelParts.join(" ")}>
+              {feelParts.map((part, j) => {
+                const words = part.split(" ");
+                return (
+                  <>
+                    <span class="v4-fpart" style={`--n:${words.length}`} aria-hidden="true">
+                      {words.map((w, i) => (
+                        <span class="w" style={`--i:${i}`}>{w}</span>
+                      ))}
+                    </span>
+                    {j === 1 && <br />}
+                  </>
+                );
+              })}
+            </h2>
             <p class="t-m v4-feel-note">Thoughtfully produced without feeling produced. Fun without feeling forced.</p>
           </div>
           <ul class="v4-traits">
@@ -211,7 +225,7 @@ const story = [
       <div class="v4-close-hold" id="v4-close-hold">
         <div class="v4-close-stage">
           <div class="wrap v4-close-in">
-            <h2 id="v4-close-h" class="t-h2 v4-close-h" aria-label={closeLines.join(" ")} style={`--n:${closeWords.length}`}>
+            <h2 id="v4-close-h" class="t-h1 v4-close-h" aria-label={closeLines.join(" ")} style={`--n:${closeWords.length}`}>
               {
                 closeLines.map((line, l) => (
                   <span class="v4-close-line" aria-hidden="true">
@@ -243,13 +257,14 @@ const story = [
 
   const hero = $("hero");
   const seq = $("seq");
-  const seqLines = [0, 1, 2].map((k) => $(`v4-line-${k}`));
+  const seqLines = [0, 1].map((k) => $(`v4-line-${k}`));
   const seqParts = seqLines.map((l) => [...l.querySelectorAll<HTMLElement>(".v4-part")]);
   const lineWords = [...seq.querySelectorAll<HTMLElement>(".w")];
   const close = $("v4-close");
   const closeHold = $("v4-close-hold");
   const storyEl = $("story");
   const feel = $("v4-feel");
+  const feelParts = [...feel.querySelectorAll<HTMLElement>(".v4-fpart")];
 
   // A held section's progress: 0 as it starts to hold, 1 as it lets go.
   const pinned = (el: HTMLElement) => {
@@ -267,23 +282,23 @@ const story = [
     return {
       // "flips" turns over in the first 40% of a screen of scroll.
       fp: ease(clamp(scrollY / (vh * 0.4))),
-      // The three lines, on the held stage's progress (sp). Each fades in
-      // (o) and lights part by part (each part appears, s, then lights, q),
-      // then fades out, with an empty beat between. The first is already
-      // showing as it scrolls up. The third holds lit on the dark ground a
-      // little, then fades away as the page turns light (ci).
+      // The two lines, on the held stage's progress (sp). Each fades in
+      // (o) and lights part by part (each part appears, s, then lights, q).
+      // The first is already showing as it scrolls up, then fades out; an
+      // empty beat; the second fades in in place and lights in four parts,
+      // holds lit on the dark a little, then fades away as the page turns
+      // light (ci). Their ink stays light throughout.
       ...(() => {
         const sp = pinned(seq);
         const span = (a: number, b: number) => clamp((sp - a) / (b - a));
         const plan: { o: number; parts: [number, number, number][] }[] = [
-          { o: 1 - ease(span(0.14, 0.18)), parts: [[-1, 0, 0.12]] },
+          { o: 1 - ease(span(0.17, 0.22)), parts: [[-1, 0, 0.15]] },
           {
-            o: ease(span(0.22, 0.25)) * (1 - ease(span(0.57, 0.61))),
-            parts: [[-1, 0.25, 0.33], [0.34, 0.36, 0.4], [0.41, 0.43, 0.47], [0.48, 0.5, 0.54]],
+            o: ease(span(0.27, 0.31)) * (1 - ease(span(0.8, 0.93))),
+            parts: [[-1, 0.31, 0.41], [0.42, 0.45, 0.5], [0.51, 0.54, 0.59], [0.6, 0.63, 0.69]],
           },
-          { o: ease(span(0.65, 0.69)) * (1 - ease(span(0.86, 0.95))), parts: [[-1, 0.69, 0.79]] },
         ];
-        const out: Record<string, number> = { ci: ease(span(0.86, 0.95)) };
+        const out: Record<string, number> = { ci: ease(span(0.8, 0.93)) };
         plan.forEach((l, k) => {
           out[`o${k}`] = l.o;
           l.parts.forEach(([a, b, c], j) => {
@@ -298,16 +313,31 @@ const story = [
       cb: clamp((vh - close.getBoundingClientRect().top) / (vh * 1.6)),
       // The close's line lights while it holds in the middle, then the
       // button appears.
-      cq: clamp(pinned(closeHold) / 0.6),
-      cc: ease(clamp((pinned(closeHold) - 0.64) / 0.12)),
+      cq: clamp((vh * 0.92 - closeHold.getBoundingClientRect().top) / (vh * 0.88)),
+      cc: ease(clamp((pinned(closeHold) - 0.04) / 0.16)),
       // Then the footer fades in where it stands, at the foot of the screen.
-      cf: ease(clamp((pinned(closeHold) - 0.78) / 0.12)),
+      cf: ease(clamp((pinned(closeHold) - 0.26) / 0.18)),
       // The story's heading lights as it comes up, done as the stage locks.
-      hp: clamp((innerHeight - storyEl.getBoundingClientRect().top) / (innerHeight * 0.85)),
+      hp: clamp((innerHeight - storyEl.getBoundingClientRect().top) / (innerHeight * 0.7)),
       // Light to dark again as how it feels comes up the screen.
       f2: ease(clamp((vh * 0.85 - ft) / (vh * 0.6))),
       // The traits arrive one by one while how it feels holds.
-      tp: pinned(feel),
+      // First the heading, part by part (each appears, then lights), then
+      // its note, then the traits.
+      ...(() => {
+        const tp = pinned(feel);
+        const span = (a: number, b: number) => clamp((tp - a) / (b - a));
+        return {
+          fs0: 1,
+          fq0: span(0, 0.07),
+          fs1: ease(span(0.08, 0.1)),
+          fq1: span(0.1, 0.13),
+          fs2: ease(span(0.14, 0.16)),
+          fq2: span(0.16, 0.22),
+          fn: ease(span(0.24, 0.29)),
+          tp: span(0.32, 1),
+        };
+      })(),
     };
   };
 
@@ -365,6 +395,11 @@ const story = [
       w.style.setProperty("--e", edge(r.top + r.height / 2).toFixed(3));
     }
     feel.style.setProperty("--tp", cur.tp.toFixed(4));
+    feel.style.setProperty("--fn", cur.fn.toFixed(4));
+    feelParts.forEach((part, j) => {
+      part.style.setProperty("--s", cur[`fs${j}`].toFixed(4));
+      part.style.setProperty("--q", cur[`fq${j}`].toFixed(4));
+    });
 
     // The story steps from slide to slide with the scroll.
     const n = Number(getComputedStyle(storyEl).getPropertyValue("--n")) || 1;
@@ -389,7 +424,6 @@ const story = [
   // its heading is watched and the class goes on the head.)
   for (const [el, watch] of [
     [$("host-h"), $("host-h")],
-    [$("v4-feel-head"), $("v4-feel-h")],
   ]) {
     const io = new IntersectionObserver(
       ([e]) => {
@@ -478,6 +512,21 @@ const story = [
   }
   :root:not(.js) .home .hero-bg {
     opacity: 0.28;
+  }
+  /* On load the photo settles from a touch of zoom, slowly enough that it
+     reads as the scene breathing rather than a move. */
+  .home.v4 .hero-bg img {
+    animation: v4-settle 2.4s var(--ease-emphasized) both;
+  }
+  @keyframes v4-settle {
+    from {
+      scale: 1.035;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .home.v4 .hero-bg img {
+      animation: none;
+    }
   }
   .home .hero-in {
     min-height: calc(100svh - var(--nav-height));
@@ -997,14 +1046,15 @@ const story = [
     width: min(42%, 600px);
   }
 
-  /* The three lines share one held stage: the section is several screens
+  /* The two lines share one held stage: the section is several screens
      tall and its stage sticks, so the first line scrolls up and locks in
      the middle, and the rest fade in and out in the same place. Per line,
      --o is its opacity; per part, --s brings it in (it holds its place
      until then, so nothing shifts) and --q lights it word by word; --e
      fades words near the screen's edges. */
   .home .v4-seq {
-    height: 800svh;
+    --fg: var(--ud-paper);
+    height: 560svh;
   }
   .home .v4-seq-stage {
     position: sticky;
@@ -1059,7 +1109,7 @@ const story = [
 
   /* Marcy and the stories, on the light ground: no panel. */
   .home .v4-host {
-    padding-top: clamp(48px, 6vw, 96px);
+    padding-top: 0;
   }
   /* The list keeps the height of its tallest state (set from the script),
      so nothing around it moves as the lines open and close. */
@@ -1098,7 +1148,7 @@ const story = [
      --tp runs 0 to 1 over the hold. */
   .home .v4-feel {
     --tp: 0;
-    height: calc(var(--n) * 50svh + 100svh);
+    height: calc(var(--n) * 50svh + 220svh);
   }
   .home .v4-feel-stage {
     position: sticky;
@@ -1121,38 +1171,32 @@ const story = [
     align-items: center;
   }
   .home .v4-feel-head h2 {
-    max-width: 12ch;
+    white-space: nowrap;
   }
-  .home .v4-feel-head h2 span {
-    display: block;
+  /* The heading's parts each appear (--s), then light word by word (--q),
+     holding their places until then; the note follows (--fn). */
+  .site .v4-feel-head h2 > .v4-fpart {
+    display: inline;
+  }
+  .home .v4-fpart {
+    --s: 1;
+    --q: 1;
+    opacity: var(--s);
+  }
+  .home .v4-fpart .w {
+    --l: clamp(0, (var(--q) * (var(--n) + 2) - var(--i)) / 2, 1);
+    display: inline-block;
+    margin-right: 0.22em;
+    color: color-mix(in srgb, var(--fg) calc(18% + var(--l) * 82%), transparent);
   }
   .home .v4-feel-note {
     max-width: 30ch;
     margin-top: 12px;
     color: var(--muted);
   }
-  .js .home .v4-feel-head > *,
-  .js .home .v4-feel-head h2 > span {
-    opacity: 0;
-    translate: 0 14px;
-    transition:
-      opacity 0.6s var(--ease-standard),
-      translate 0.8s var(--ease-emphasized);
-  }
-  .js .home .v4-feel-head h2 {
-    opacity: 1;
-    translate: none;
-  }
-  .js .home .v4-feel-head h2 > span:nth-child(2) {
-    transition-delay: 0.08s;
-  }
-  .js .home .v4-feel-head .v4-feel-note {
-    transition-delay: 0.18s;
-  }
-  .js .home .v4-feel-head.is-in > *,
-  .js .home .v4-feel-head.is-in h2 > span {
-    opacity: 1;
-    translate: none;
+  .js .home .v4-feel-note {
+    opacity: var(--fn, 1);
+    translate: 0 calc((1 - var(--fn, 1)) * 10px);
   }
   .home .v4-traits {
     position: relative;
@@ -1204,8 +1248,7 @@ const story = [
 
   @media (prefers-reduced-motion: reduce) {
       .home .v4-trait > *,
-    .js .home .v4-feel-head > *,
-    .js .home .v4-feel-head h2 > span {
+    .js .home .v4-feel-note {
       translate: none;
     }
   }
@@ -1264,7 +1307,7 @@ const story = [
   /* A screen of the beach alone, then the line's hold. */
   .home .v4-close-hold {
     margin-top: 60svh;
-    height: 230svh;
+    height: 150svh;
   }
   .home .v4-close-stage {
     position: sticky;
@@ -1282,7 +1325,7 @@ const story = [
     text-align: center;
   }
   .home .v4-close-h {
-    max-width: 18ch;
+    max-width: 16ch;
   }
   .home .v4-close-line {
     display: block;

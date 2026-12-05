@@ -55,27 +55,29 @@ Only when Ryan says the site goes public:
   change only at section edges; motion only shows what the words say.
 - `/4`: the home page told in its own copy, for review (noindex, December
   2026, `src/pages/4.astro`). The hero: "Curiosity flips the frame." on
-  one line bottom left, the logo bottom right; it scrolls like any page,
-  only "flips" turning over. Then, still dark, three lines at H2 on one
-  held stage: the first scrolls up, locks in the middle and lights word
-  by word with the scroll, then fades out; the stage is empty for a
-  beat, and the second fades in already in place and lights in four
-  parts ("This show is about everything else:", then "the detours,",
-  "the half-formed ideas,", "the quiet obsessions.", each appearing once
-  the one before is lit), then fades out the same way. The third ("A
-  podcast built around what rarely makes the final edit.") fades in and
-  lights, holds lit on the dark a little longer, then fades away as the
-  page turns light, and the next section scrolls up. "The best stories never make the bio." lights
-  word by word as it comes up, then holds with the stepped list and
-  photos, all centered on the screen, on paper; the list keeps the
-  height of its tallest state, so nothing moves as its lines open. The page turns dark into
-  "It's smart, warm and a little offbeat." (H2), its heading and the
-  whole trait list centered on the screen while the traits arrive one by
-  one. The close: the beach comes up behind the dark ground on a long
-  linear fade, then "Everyone has an unexpected detail. What's yours?"
-  scrolls up, locks in the middle and lights word by word; the button
-  fades in once it is lit, then the footer fades in where it stands at
-  the foot of the screen (it doesn't slide up).
+  one line bottom left, the logo bottom right, the photo settling from a
+  touch of zoom on load; it scrolls like any page, only "flips" turning
+  over. Then, still dark, two lines at H2 on one held stage: the first
+  scrolls up, locks in the middle and lights word by word with the
+  scroll, then fades out; the stage is empty for a beat, and the second
+  fades in already in place and lights in four parts ("This show is
+  about everything else:", then "the detours,", "the half-formed
+  ideas,", "the quiet obsessions.", each appearing once the one before
+  is lit). It holds lit on the dark a little longer, then fades away as
+  the page turns light, its ink staying light. "A podcast built around
+  what rarely makes the final edit." (the heading that replaced "The
+  best stories never make the bio.") lights word by word as it comes up,
+  then holds with the stepped list and photos, all centered on the
+  screen, on paper; the list keeps the height of its tallest state, so
+  nothing moves as its lines open. The page turns dark into "It's smart,
+  warm and a little offbeat." (H2), held centered: its three parts ("It's
+  smart,", "warm", "and a little offbeat.") appear and light in turn,
+  then its note, then the traits arrive one by one. The close: the beach
+  comes up behind the dark ground on a long linear fade, then "Everyone
+  has an unexpected detail. What's yours?" (H1) lights word by word as
+  it scrolls up; once it locks in the middle the button fades in, then
+  the footer fades in where it stands at the foot of the screen (it
+  doesn't slide up).
 - `/contact`: the contact form (a prototype until a form service is chosen).
 - `/episodes`: the episode list (placeholders), hidden from the nav until
   there are episodes, and `noindex`.
