@@ -93,16 +93,16 @@ Only when Ryan says the site goes public:
 - `/episodes`: the episode list (placeholders), hidden from the nav until
   there are episodes, and `noindex`.
 - `/evolution`: Brand evolution, a front-facing brand story told on the
-  scroll (type, shapes, the detail, color, then the logo). It opens dark
+  scroll (type, alignment, shapes, then the logo). It opens dark
   with the title, a drawn rule and the idea lighting up word by word; the
-  type, alignment, shapes and color chapters all use the home page's
+  type, alignment and shapes chapters all use the home page's
   stepped list (`StepList.astro`),
   and its row of lines arrives upright and falls on one more step of
   scroll. Order: type (each face on one line, centered), alignment (one
   line, centered stack, stagger reversed, stagger right, where the bare
-  artwork lands with its dot still in ink), shapes, color, then "The
-  final" (the hero's line row rising with one line falling, over the
+  artwork lands with its dot still in ink), shapes, then "The final" (the hero's line row rising with one line falling, over the
   artwork as its dot warms), then the home page's close (`Close.astro`).
+  The color chapter was removed (Ryan, December 2026).
   The chapter lists are names only, set close together at L. It never links
   to the working rounds.
 - `/concept`: the final brand identity.
