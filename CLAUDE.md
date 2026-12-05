@@ -55,7 +55,8 @@ Only when Ryan says the site goes public:
   change only at section edges; motion only shows what the words say.
 - `/4`: the home page told in its own copy, for review (noindex, December
   2026, `src/pages/4.astro`). The hero: "Curiosity flips the frame." on
-  one line bottom left (centered on phones, under the logo), the logo
+  one line bottom left (centered on phones, under the logo), with
+  "Episode 1 coming soon" and the brand dot under it, the logo
   bottom right, the photo settling from a
   touch of zoom on load; it scrolls like any page, only "flips" turning
   over. Then two lines at H2 on one held stage, each lighting part by
@@ -178,7 +179,7 @@ From Ryan, and the November 2026 review with Marcy:
   rule); and the dark close, with the
   beach shoot far behind it: "Everyone has an unexpected detail. What's
   yours?" centered at H1, its words lighting up with the scroll (after
-  empathy.com's closing line; color only), then one button, "Follow us on
+  empathy.com's closing line; color only), then one button, "Tell us yours on
   Instagram". The sign-up form and the "Share yours" note were removed
   from the home page (Ryan, December 2026). On phones the story's photo runs full
   width at 4:3 with the list full width under it, on the same gutter as

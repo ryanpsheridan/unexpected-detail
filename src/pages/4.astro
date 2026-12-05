@@ -46,10 +46,10 @@ const lines = [
 const feelParts = ["It’s smart,", "warm", "and a little offbeat."];
 
 const traits = [
-  { t: "Smart and substantial", b: "Real ideas and opinions, worth thinking about afterward." },
+  { t: "Ideas with substance", b: "Real ideas and opinions, worth thinking about afterward." },
   { t: "Genuinely curious", b: "Interested in people, not their titles." },
-  { t: "Playful and a little eccentric", b: "Witty, expressive, and happy to follow a tangent." },
-  { t: "Warm and easy", b: "Comfortable and spontaneous, the way friends talk." },
+  { t: "Playful and expressive", b: "Witty, and happy to follow a tangent." },
+  { t: "Easy company", b: "Comfortable and spontaneous, the way friends talk." },
 ];
 
 // "The best stories never make the bio.": the list on the left and the
@@ -114,6 +114,8 @@ const story = [
                 <h1 id="hero-h" class="t-h3 hero-h v4-hero-h" aria-label={heroLine}>
                   <span aria-hidden="true">Curiosity <span class="flipword"><span class="ff ff-front">flips</span><span class="ff ff-back">flips</span></span> the frame.</span>
                 </h1>
+                <!-- A status, not a link: there is nothing to play yet. -->
+                <p class="hero-soon"><span class="hero-soon-dot" aria-hidden="true"></span>Episode 1 coming soon</p>
               </div>
               <Logo bare class="hero-logo" />
             </div>
@@ -248,7 +250,7 @@ const story = [
               }
             </h2>
             <a class="btn-ink v4-close-cta" href="https://www.instagram.com/unexpecteddetail/" target="_blank" rel="noopener">
-              Follow us on Instagram <span class="v4-arrow" aria-hidden="true">→</span><span class="visually-hidden"> (opens in a new tab)</span>
+              Tell us yours on Instagram <span class="v4-arrow" aria-hidden="true">→</span><span class="visually-hidden"> (opens in a new tab)</span>
             </a>
           </div>
           <SiteFooter dark />
