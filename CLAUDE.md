@@ -101,7 +101,10 @@ Only when Ryan says the site goes public:
   "The best stories never make the bio." sits in the held stage above
   the list, so it stays on screen until the last story has passed (on
   phones: the heading, then the photo, then the list). The old `/2` (no
-  color turn) and `/3` (copy-first rewrite) were deleted (December 2026).
+  color turn) and `/3` (copy-first rewrite) were deleted (December 2026). Its how it feels is the
+  home page's (`Feel.astro`, shared by both pages, Ryan, December 2026).
+  Every stepped list keeps the height of its tallest state
+  (`StepList.astro` sets it), so nothing around it moves as lines open.
 - `/contact`: the contact form (a prototype until a form service is chosen).
 - `/episodes`: the episode list (placeholders), hidden from the nav until
   there are episodes, and `noindex`.
