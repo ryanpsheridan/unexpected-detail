@@ -56,19 +56,22 @@ Only when Ryan says the site goes public:
 - `/4`: the home page told in its own copy, for review (noindex, December
   2026, `src/pages/4.astro`). The hero: "Curiosity flips the frame." on
   one line bottom left, the logo bottom right; it scrolls like any page,
-  only "flips" turning over. Then, still dark, three lines at H2, each in
-  two parts: a line scrolls up and locks in the middle, its first part
-  lights word by word with the scroll, its second part appears and lights
-  in turn, then it scrolls away and the next comes up (words fade near
-  the screen's edges); the page turns light as the third ("A podcast
-  built around / what rarely makes the final edit.") arrives. "The best
-  stories never make the bio." sits in the held stage above the stepped
-  list, on paper. The page turns dark into "It's smart, warm and a little
-  offbeat." (H2), its heading and the whole trait list centered on the
-  screen while the traits arrive one by one. The close is its own: the
-  beach comes up behind the dark ground and holds, then "Everyone has an
-  unexpected detail. What's yours?" rises through the middle, lighting
-  word by word, with the button and the footer following it up.
+  only "flips" turning over. Then, still dark, three lines at H2: each
+  scrolls up, locks in the middle and lights word by word with the
+  scroll, then scrolls away (words fade near the screen's edges). The
+  second line is in two parts, its second part appearing and lighting
+  once the first is lit; the first and third are whole. The page turns
+  light as the third ("A podcast built around what rarely makes the
+  final edit.") arrives. "The best stories never make the bio." lights
+  word by word as it comes up, then holds with the stepped list and
+  photos, all centered on the screen, on paper. The page turns dark into
+  "It's smart, warm and a little offbeat." (H2), its heading and the
+  whole trait list centered on the screen while the traits arrive one by
+  one. The close: the beach comes up behind the dark ground under a
+  heavier wash that clears as it settles, then "Everyone has an
+  unexpected detail. What's yours?" scrolls up, locks in the middle and
+  lights word by word, the button appears once it is lit, and the
+  footer follows.
 - `/contact`: the contact form (a prototype until a form service is chosen).
 - `/episodes`: the episode list (placeholders), hidden from the nav until
   there are episodes, and `noindex`.

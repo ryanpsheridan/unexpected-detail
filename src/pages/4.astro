@@ -33,13 +33,16 @@ const heroFall = 32;
 const heroLine = "Curiosity flips the frame.";
 
 // The held stage's three lines, each lit word by word or faded whole.
-// The three lines, each in two parts: the first part is lit while the
-// second waits unseen, then the second appears and lights in turn.
+// The three lines. The second comes in two parts: the first part is lit
+// while the second waits unseen, then the second appears and lights in
+// turn. The others light whole.
 const closeLines = ["Everyone has an unexpected detail.", "What’s yours?"];
+const closeWords = closeLines.join(" ").split(" ");
+const closeStarts = closeLines.map((_, l) => closeLines.slice(0, l).join(" ").split(" ").filter(Boolean).length);
 const lines = [
-  ["We know what people do,", "what they’ve won, and what they’re supposed to sell next."],
+  ["We know what people do, what they’ve won, and what they’re supposed to sell next."],
   ["This show is about everything else:", "the detours, the half-formed ideas, the quiet obsessions."],
-  ["A podcast built around", "what rarely makes the final edit."],
+  ["A podcast built around what rarely makes the final edit."],
 ];
 
 const traits = [
@@ -128,7 +131,7 @@ const story = [
         lines.map((parts, k) => {
           const Tag = k === 2 ? "h2" : "p";
           return (
-            <div class="v4-hold" id={`v4-hold-${k}`}>
+            <div class="v4-hold" id={`v4-hold-${k}`} data-parts={parts.length}>
               <div class="v4-hold-stage">
                 <div class="wrap">
                   <Tag class="t-h2 v4-line" aria-label={parts.join(" ")}>
@@ -157,7 +160,10 @@ const story = [
         <div class="story-stage">
           <div class="wrap host-grid">
             <div class="v4-story-text">
-              <h2 id="host-h" class="t-h2 host-h"><span>The best stories</span><span>never make the bio.</span></h2>
+              <h2 id="host-h" class="t-h2 host-h" aria-label="The best stories never make the bio." style="--n:7">
+                <span aria-hidden="true">{["The", "best", "stories"].map((w, i) => <span class="w" style={`--i:${i}`}>{w}</span>)}</span>
+                <span aria-hidden="true">{["never", "make", "the", "bio."].map((w, i) => <span class="w" style={`--i:${i + 3}`}>{w}</span>)}</span>
+              </h2>
               <StepList items={story} />
             </div>
             <div class="host-photo">
@@ -202,21 +208,25 @@ const story = [
           <img src="/photos/close-beach-wide.webp" width="1920" height="1080" alt="" loading="lazy" />
         </picture>
       </div>
-      <div class="wrap v4-close-in">
-        <h2 id="v4-close-h" class="t-h1 v4-close-h" aria-label={closeLines.join(" ")}>
-          {
-            closeLines.map((line) => (
-              <span class="v4-close-line" aria-hidden="true">
-                {line.split(" ").map((w) => (
-                  <span class="w">{w}</span>
-                ))}
-              </span>
-            ))
-          }
-        </h2>
-        <a class="btn-ink v4-close-cta" href="https://www.instagram.com/unexpecteddetail/" target="_blank" rel="noopener">
-          Follow us on Instagram <span class="v4-arrow" aria-hidden="true">→</span><span class="visually-hidden"> (opens in a new tab)</span>
-        </a>
+      <div class="v4-close-hold" id="v4-close-hold">
+        <div class="v4-close-stage">
+          <div class="wrap v4-close-in">
+            <h2 id="v4-close-h" class="t-h2 v4-close-h" aria-label={closeLines.join(" ")} style={`--n:${closeWords.length}`}>
+              {
+                closeLines.map((line, l) => (
+                  <span class="v4-close-line" aria-hidden="true">
+                    {line.split(" ").map((w, k) => (
+                      <span class="w" style={`--i:${closeStarts[l] + k}`}>{w}</span>
+                    ))}
+                  </span>
+                ))
+              }
+            </h2>
+            <a class="btn-ink v4-close-cta" href="https://www.instagram.com/unexpecteddetail/" target="_blank" rel="noopener">
+              Follow us on Instagram <span class="v4-arrow" aria-hidden="true">→</span><span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </div>
+        </div>
       </div>
       <SiteFooter dark />
     </section>
@@ -236,7 +246,7 @@ const story = [
   const holds = [0, 1, 2].map((k) => $(`v4-hold-${k}`));
   const lineWords = [...seq.querySelectorAll<HTMLElement>(".w")];
   const close = $("v4-close");
-  const closeWords = [...close.querySelectorAll<HTMLElement>(".v4-close-h .w")];
+  const closeHold = $("v4-close-hold");
   const storyEl = $("story");
   const feel = $("v4-feel");
 
@@ -263,6 +273,7 @@ const story = [
       ...Object.fromEntries(
         holds.flatMap((h, k) => {
           const p = pinned(h);
+          if (h.dataset.parts === "1") return [[`q1${k}`, clamp(p / 0.8)], [`s2${k}`, 1], [`q2${k}`, 1]];
           return [
             [`q1${k}`, clamp(p / 0.36)],
             [`s2${k}`, ease(clamp((p - 0.38) / 0.1))],
@@ -271,7 +282,15 @@ const story = [
         }),
       ),
       // The beach comes up behind the close as it scrolls onto the screen.
-      cb: ease(clamp((vh - close.getBoundingClientRect().top) / vh)),
+      // It starts under a heavy wash of the dark ground and clears to its
+      // resting strength as the close fills the screen and holds.
+      cb: ease(clamp((vh * 0.7 - close.getBoundingClientRect().top) / (vh * 1.2))),
+      // The close's line lights while it holds in the middle, then the
+      // button appears.
+      cq: clamp(pinned(closeHold) / 0.6),
+      cc: ease(clamp((pinned(closeHold) - 0.64) / 0.12)),
+      // The story's heading lights as it comes up, done as the stage locks.
+      hp: clamp((innerHeight - storyEl.getBoundingClientRect().top) / (innerHeight * 0.85)),
       // Light to dark again as how it feels comes up the screen.
       f2: ease(clamp((vh * 0.85 - ft) / (vh * 0.6))),
       // The traits arrive one by one while how it feels holds.
@@ -297,20 +316,18 @@ const story = [
       for (const v of ["q1", "s2", "q2"]) h.style.setProperty(`--${v}`, cur[`${v}${k}`].toFixed(4));
     });
     close.style.setProperty("--cb", cur.cb.toFixed(4));
+    close.style.setProperty("--cq", cur.cq.toFixed(4));
+    close.style.setProperty("--cc", cur.cc.toFixed(4));
+    close.toggleAttribute("data-cta", cur.cc > 0.02);
+    storyEl.style.setProperty("--hp", cur.hp.toFixed(4));
 
     // Words fade out toward the top and bottom edges of the screen as they
     // come and go (read straight from the scroll: they move with the page).
-    // The close's words also light as they pass the middle of the screen.
     const vh = innerHeight;
     const edge = (y: number) => Math.min(clamp((y - vh * 0.06) / (vh * 0.2)), clamp((vh * 0.98 - y) / (vh * 0.2)));
     for (const w of lineWords) {
       const r = w.getBoundingClientRect();
       w.style.setProperty("--e", edge(r.top + r.height / 2).toFixed(3));
-    }
-    for (const w of closeWords) {
-      const r = w.getBoundingClientRect();
-      const y = r.top + r.height / 2;
-      w.style.setProperty("--l", clamp((vh * 0.84 - y) / (vh * 0.16)).toFixed(3));
     }
     feel.style.setProperty("--tp", cur.tp.toFixed(4));
 
@@ -1003,8 +1020,29 @@ const story = [
   }
   .home .v4-story-text {
     display: grid;
-    gap: clamp(28px, 4vh, 48px);
+    gap: clamp(48px, 7vh, 88px);
     align-content: center;
+  }
+  /* Held on the whole screen, so the heading, the list and the photo sit
+     on its middle (the nav slides away while the page scrolls down). */
+  .home .v4-host .story-stage {
+    top: 0;
+    height: 100svh;
+  }
+  /* The heading lights word by word as it comes up (--hp, 0 to 1), done
+     as the stage locks, like the lines above it. */
+  .home .v4-host .host-h > span {
+    display: block;
+  }
+  .js .home .v4-host .host-h > span {
+    opacity: 1;
+    translate: none;
+  }
+  .home .v4-host .host-h .w {
+    --l: clamp(0, (var(--hp, 1) * (var(--n) + 2) - var(--i)) / 2, 1);
+    display: inline-block;
+    margin-right: 0.22em;
+    color: color-mix(in srgb, var(--fg) calc(18% + var(--l) * 82%), transparent);
   }
 
   /* How it feels: held while the traits arrive, one row after another,
@@ -1139,12 +1177,16 @@ const story = [
     }
   }
 
-  /* The close. Its first screen is the beach coming up behind the dark
-     ground (--cb), held behind everything after it; then the line rises
-     through the middle, each word lighting as it passes, and the button
-     and the footer follow it up. */
+  /* The close. The beach comes up behind the dark ground under a heavy
+     wash of it and clears to its resting strength (--cb) as the close
+     fills the screen, held behind everything after it. Then the line
+     scrolls up and locks in the middle, lights word by word (--cq), the
+     button appears (--cc), and the line, the button and the footer
+     scroll up together. */
   .home .v4-close {
     --cb: 0;
+    --cq: 0;
+    --cc: 0;
     position: relative;
     isolation: isolate;
   }
@@ -1154,7 +1196,7 @@ const story = [
     height: 100svh;
     margin-bottom: -100svh;
     z-index: -1;
-    opacity: calc(var(--cb) * 0.24);
+    opacity: calc(var(--cb) * 0.26);
     pointer-events: none;
   }
   .home .v4-close-bg img {
@@ -1165,18 +1207,35 @@ const story = [
     mask-image: linear-gradient(
       to bottom,
       rgb(0 0 0 / 0) 0%,
-      rgb(0 0 0 / 0.5) 10%,
-      rgb(0 0 0 / 1) 22%,
-      rgb(0 0 0 / 1) 70%,
-      rgb(0 0 0 / 0.5) 86%,
+      rgb(0 0 0 / 0.16) 8%,
+      rgb(0 0 0 / 0.5) 16%,
+      rgb(0 0 0 / 0.84) 24%,
+      rgb(0 0 0 / 1) 32%,
+      rgb(0 0 0 / 1) 68%,
+      rgb(0 0 0 / 0.84) 78%,
+      rgb(0 0 0 / 0.5) 88%,
       rgb(0 0 0 / 0) 100%
     );
+  }
+  /* A screen of the beach alone, then the line's hold. */
+  .home .v4-close-hold {
+    margin-top: 60svh;
+    height: 230svh;
+  }
+  .home .v4-close-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    display: flex;
+    align-items: center;
+  }
+  .home .v4-close-stage > .wrap {
+    width: 100%;
   }
   .home .v4-close-in {
     display: grid;
     justify-items: center;
     text-align: center;
-    padding-block: 100svh clamp(96px, 14vh, 160px);
   }
   .home .v4-close-h {
     max-width: 18ch;
@@ -1185,15 +1244,20 @@ const story = [
     display: block;
   }
   .home .v4-close-h .w {
-    --l: 0;
+    --l: clamp(0, (var(--cq) * (var(--n) + 2) - var(--i)) / 2, 1);
+    display: inline-block;
+    margin-right: 0.22em;
     color: color-mix(in srgb, var(--fg) calc(18% + var(--l) * 82%), transparent);
-  }
-  .home .v4-close-h .w + .w::before {
-    content: " ";
   }
   .home .v4-close-cta {
     gap: 10px;
     margin-top: clamp(40px, 5vw, 64px);
+    opacity: var(--cc);
+    translate: 0 calc((1 - var(--cc)) * 10px);
+  }
+  /* Out of reach (and out of the tab order) until it has appeared. */
+  .js .home .v4-close:not([data-cta]) .v4-close-cta {
+    visibility: hidden;
   }
   .home .v4-arrow {
     transition: translate var(--duration-fast) var(--ease-emphasized);
@@ -1208,12 +1272,22 @@ const story = [
   }
   :root:not(.js) .home .v4-close {
     --cb: 1;
+    --cq: 1;
+    --cc: 1;
   }
-  :root:not(.js) .home .v4-close-in {
-    padding-top: clamp(120px, 18vw, 260px);
+  :root:not(.js) .home .v4-close-hold {
+    margin-top: 0;
+    height: auto;
   }
-  :root:not(.js) .home .v4-close-h .w {
-    --l: 1;
+  :root:not(.js) .home .v4-close-stage {
+    position: static;
+    height: auto;
+    padding-block: clamp(120px, 18vw, 260px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .home .v4-close-cta {
+      translate: none;
+    }
   }
 
   @media (max-width: 820px) {
