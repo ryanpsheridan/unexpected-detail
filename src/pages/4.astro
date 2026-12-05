@@ -122,36 +122,36 @@ const story = [
       </div>
     </section>
 
-    <!-- 2. Three lines, still dark. Each scrolls up until it locks in the
-         middle; its first part lights as the page scrolls, then its
-         second part appears and lights; then it scrolls away and the next
-         comes up. The third turns the page light as it arrives. -->
+    <!-- 2. Three lines, still dark, sharing one held stage. The first
+         scrolls up, locks in the middle and lights; then it fades out, the
+         stage is empty for a moment, and the next fades in already in
+         place and lights in turn (the second in two parts). Once the
+         third is lit the page turns light and it fades away, and the
+         stage lets go. -->
     <section class="v4-seq" id="seq" aria-label="What the show is about">
-      {
-        lines.map((parts, k) => {
-          const Tag = k === 2 ? "h2" : "p";
-          return (
-            <div class="v4-hold" id={`v4-hold-${k}`} data-parts={parts.length}>
-              <div class="v4-hold-stage">
-                <div class="wrap">
-                  <Tag class="t-h2 v4-line" aria-label={parts.join(" ")}>
-                    {parts.map((part, j) => {
-                      const words = part.split(" ");
-                      return (
-                        <span class={`v4-part v4-p${j + 1}`} style={`--n:${words.length}`} aria-hidden="true">
-                          {words.map((w, i) => (
-                            <span class="w" style={`--i:${i}`}>{w}</span>
-                          ))}
-                        </span>
-                      );
-                    })}
-                  </Tag>
-                </div>
-              </div>
-            </div>
-          );
-        })
-      }
+      <div class="v4-seq-stage">
+        <div class="wrap v4-seq-lines">
+          {
+            lines.map((parts, k) => {
+              const Tag = k === 2 ? "h2" : "p";
+              return (
+                <Tag class="t-h2 v4-line" id={`v4-line-${k}`} data-parts={parts.length} aria-label={parts.join(" ")}>
+                  {parts.map((part, j) => {
+                    const words = part.split(" ");
+                    return (
+                      <span class={`v4-part v4-p${j + 1}`} style={`--n:${words.length}`} aria-hidden="true">
+                        {words.map((w, i) => (
+                          <span class="w" style={`--i:${i}`}>{w}</span>
+                        ))}
+                      </span>
+                    );
+                  })}
+                </Tag>
+              );
+            })
+          }
+        </div>
+      </div>
     </section>
 
     <!-- 3. Marcy and the stories, on paper -->
@@ -243,7 +243,7 @@ const story = [
 
   const hero = $("hero");
   const seq = $("seq");
-  const holds = [0, 1, 2].map((k) => $(`v4-hold-${k}`));
+  const seqLines = [0, 1, 2].map((k) => $(`v4-line-${k}`));
   const lineWords = [...seq.querySelectorAll<HTMLElement>(".w")];
   const close = $("v4-close");
   const closeHold = $("v4-close-hold");
@@ -266,21 +266,30 @@ const story = [
     return {
       // "flips" turns over in the first 40% of a screen of scroll.
       fp: ease(clamp(scrollY / (vh * 0.4))),
-      // The page turns light as the third line comes up and locks.
-      ci: ease(clamp((vh - holds[2].getBoundingClientRect().top) / vh)),
-      // Each line, while it is locked: the first part lights (q1), the
-      // second appears (s2) and lights (q2).
-      ...Object.fromEntries(
-        holds.flatMap((h, k) => {
-          const p = pinned(h);
-          if (h.dataset.parts === "1") return [[`q1${k}`, clamp(p / 0.8)], [`s2${k}`, 1], [`q2${k}`, 1]];
-          return [
-            [`q1${k}`, clamp(p / 0.36)],
-            [`s2${k}`, ease(clamp((p - 0.38) / 0.1))],
-            [`q2${k}`, clamp((p - 0.46) / 0.38)],
-          ];
-        }),
-      ),
+      // The three lines, on the held stage's progress (sp). Each fades in
+      // (o), lights (q1; the second also brings in and lights its second
+      // part, s2 and q2), then fades out, with an empty beat between. The
+      // first is already showing as it scrolls up; the page turns light
+      // (ci) once the third is lit, as it fades away.
+      ...(() => {
+        const sp = pinned(seq);
+        const span = (a: number, b: number) => clamp((sp - a) / (b - a));
+        return {
+          o0: 1 - ease(span(0.17, 0.22)),
+          q10: span(0, 0.15),
+          s20: 1,
+          q20: 1,
+          o1: ease(span(0.27, 0.31)) * (1 - ease(span(0.6, 0.65))),
+          q11: span(0.31, 0.42),
+          s21: ease(span(0.43, 0.46)),
+          q21: span(0.46, 0.57),
+          o2: ease(span(0.7, 0.74)) * (1 - ease(span(0.91, 0.97))),
+          q12: span(0.74, 0.86),
+          s22: 1,
+          q22: 1,
+          ci: ease(span(0.86, 0.95)),
+        };
+      })(),
       // The beach comes up behind the close as it scrolls onto the screen.
       // It starts under a heavy wash of the dark ground and clears to its
       // resting strength as the close fills the screen and holds.
@@ -312,8 +321,8 @@ const story = [
     root.style.setProperty("--flip", (cur.ci * (1 - cur.f2)).toFixed(4));
     hero.style.setProperty("--fp", cur.fp.toFixed(4));
 
-    holds.forEach((h, k) => {
-      for (const v of ["q1", "s2", "q2"]) h.style.setProperty(`--${v}`, cur[`${v}${k}`].toFixed(4));
+    seqLines.forEach((l, k) => {
+      for (const v of ["o", "q1", "s2", "q2"]) l.style.setProperty(`--${v}`, cur[`${v}${k}`].toFixed(4));
     });
     close.style.setProperty("--cb", cur.cb.toFixed(4));
     close.style.setProperty("--cq", cur.cq.toFixed(4));
@@ -962,29 +971,35 @@ const story = [
     width: min(42%, 600px);
   }
 
-  /* The three lines. Each hold is a screen and a half taller than the
-     screen; its stage sticks, so the line scrolls up, locks in the middle
-     while its parts light, then scrolls away. --q1 and --q2 light the two
-     parts word by word, --s2 brings the second part in (it holds its place
-     until then, so nothing shifts); --e fades words near the edges. */
-  .home .v4-hold {
-    --q1: 0;
-    --s2: 0;
-    --q2: 0;
-    height: 250svh;
+  /* The three lines share one held stage: the section is several screens
+     tall and its stage sticks, so the first line scrolls up and locks in
+     the middle, and the rest fade in and out in the same place. Per line,
+     --o is its opacity, --q1 and --q2 light its two parts word by word,
+     and --s2 brings the second part in (it holds its place until then, so
+     nothing shifts); --e fades words near the screen's edges. */
+  .home .v4-seq {
+    height: 700svh;
   }
-  .home .v4-hold-stage {
+  .home .v4-seq-stage {
     position: sticky;
     top: 0;
     height: 100svh;
     display: flex;
     align-items: center;
   }
-  .home .v4-hold-stage > .wrap {
+  .home .v4-seq-lines {
     width: 100%;
+    display: grid;
+    align-items: center;
   }
   .home .v4-line {
+    --o: 1;
+    --q1: 0;
+    --s2: 0;
+    --q2: 0;
+    grid-area: 1 / 1;
     max-width: 20ch;
+    opacity: var(--o);
   }
   .home .v4-line .w {
     --e: 1;
@@ -1002,16 +1017,23 @@ const story = [
   .home .v4-p2 {
     opacity: var(--s2);
   }
-  :root:not(.js) .home .v4-hold {
-    --q1: 1;
-    --s2: 1;
-    --q2: 1;
+  :root:not(.js) .home .v4-seq {
     height: auto;
   }
-  :root:not(.js) .home .v4-hold-stage {
+  :root:not(.js) .home .v4-seq-stage {
     position: static;
     height: auto;
     padding-block: clamp(64px, 10vw, 140px);
+  }
+  :root:not(.js) .home .v4-seq-lines {
+    gap: clamp(64px, 10vw, 140px);
+  }
+  :root:not(.js) .home .v4-line {
+    --o: 1;
+    --q1: 1;
+    --s2: 1;
+    --q2: 1;
+    grid-area: auto;
   }
 
   /* Marcy and the stories, on the light ground: no panel. */

@@ -56,13 +56,14 @@ Only when Ryan says the site goes public:
 - `/4`: the home page told in its own copy, for review (noindex, December
   2026, `src/pages/4.astro`). The hero: "Curiosity flips the frame." on
   one line bottom left, the logo bottom right; it scrolls like any page,
-  only "flips" turning over. Then, still dark, three lines at H2: each
-  scrolls up, locks in the middle and lights word by word with the
-  scroll, then scrolls away (words fade near the screen's edges). The
-  second line is in two parts, its second part appearing and lighting
-  once the first is lit; the first and third are whole. The page turns
-  light as the third ("A podcast built around what rarely makes the
-  final edit.") arrives. "The best stories never make the bio." lights
+  only "flips" turning over. Then, still dark, three lines at H2 on one
+  held stage: the first scrolls up, locks in the middle and lights word
+  by word with the scroll, then fades out; the stage is empty for a
+  beat, and the second fades in already in place and lights (in two
+  parts, its second part appearing once the first is lit), then fades
+  out the same way. The third ("A podcast built around what rarely
+  makes the final edit.") fades in and lights; once it is lit the page
+  turns light and it fades away, and the next section scrolls up. "The best stories never make the bio." lights
   word by word as it comes up, then holds with the stepped list and
   photos, all centered on the screen, on paper. The page turns dark into
   "It's smart, warm and a little offbeat." (H2), its heading and the
