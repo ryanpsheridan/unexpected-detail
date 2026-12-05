@@ -43,20 +43,11 @@ Only when Ryan says the site goes public:
 
 ## Pages
 
-- `/`: the podcast's home page (round one of the site design), drawn by
-  `HomePage.astro`; `/2` is the same page with no color turn, for review.
-- `/3`: the home page rewritten copy first, for review (noindex, December
-  2026). One question per section, in order: what is this (a new podcast,
-  Marcy, December), what's it about (a bio's lines struck out one by one,
-  the show's subjects taking their place), who's hosting (the stepped list
-  and photos), what's different (it follows the detour, the Handoff with
-  the dot passed along a row of lines, listeners take part), when
-  (Episode 1 this December, where to listen), then the close. Grounds
-  change only at section edges; motion only shows what the words say.
-- `/4`: the home page told in its own copy, for review (noindex, December
-  2026, `src/pages/4.astro`). The hero: "Curiosity flips the frame." on
-  one line bottom left (centered on phones, under the logo), the logo
-  bottom right, the photo settling from a
+- `/`: the home page, told in its own copy (`src/pages/index.astro`;
+  it was `/4` while under review, December 2026). The hero: "Curiosity
+  flips the frame." on one line bottom left (centered on phones, under
+  the logo), with "First episode coming soon" and the brand dot under
+  it at M, muted, the logo bottom right, the photo settling from a
   touch of zoom on load; it scrolls like any page, only "flips" turning
   over. Then two lines at H2 on one held stage, each lighting part by
   part (a part appears once the one before is lit, then lights word by
@@ -77,7 +68,8 @@ Only when Ryan says the site goes public:
   out. "This is a podcast built around
   what rarely makes the final edit." (the heading that replaced "The
   best stories never make the bio.") fades in at the top left, in the
-  left column at its old width (16ch), and lights word by word first;
+  left column, flowing as one sentence on three lines (21ch), and
+  lights word by word first;
   then the stepped list under it and the photo beside it fade in, and
   the steps follow, on paper; the list keeps the height of its tallest state, so
   nothing moves as its lines open. On phones it doesn't hold: each photo
@@ -100,6 +92,12 @@ Only when Ryan says the site goes public:
   The footer, on phones: the logo with the Instagram icon at its right,
   level with its foot, then the credit and where to listen close under
   them (every page).
+- `/2`: the earlier home page (round one of the site design), drawn by
+  `HomePage.astro` with `flip="frame"`, kept for review (noindex). Its
+  "The best stories never make the bio." sits in the held stage above
+  the list, so it stays on screen until the last story has passed (on
+  phones: the heading, then the photo, then the list). The old `/2` (no
+  color turn) and `/3` (copy-first rewrite) were deleted (December 2026).
 - `/contact`: the contact form (a prototype until a form service is chosen).
 - `/episodes`: the episode list (placeholders), hidden from the nav until
   there are episodes, and `noindex`.

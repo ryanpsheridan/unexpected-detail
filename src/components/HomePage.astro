@@ -42,7 +42,7 @@ import "../styles/site.css";
 
 // Where the page turns light (two versions under review, December 2026):
 // "frame" (/): the second section opens on the dark ground too, and the
-// page turns light as its rule draws across; "after" (/2): no turn at all,
+// page turns light as its rule draws across; "after": no turn at all,
 // the paper simply starts below the dark hero.
 interface Props {
   flip?: "frame" | "after";
@@ -169,13 +169,15 @@ const story = [
          photos of Marcy change beside it. -->
     <section class="host float" id="float" aria-labelledby="host-h">
       <div class="float-panel on-dark" data-tone="dark">
-      <div class="wrap">
-        <h2 id="host-h" class="t-h2 host-h"><span>The best stories</span><span>never make the bio.</span></h2>
-      </div>
       <div class="story" id="story" data-step="0" style={`--n:${story.length}`}>
         <div class="story-stage">
           <div class="wrap host-grid">
-            <StepList items={story} />
+            <!-- The heading sits in the held stage, above the list, so it
+                 stays on screen until the last story has passed. -->
+            <div class="host-text">
+              <h2 id="host-h" class="t-h2 host-h"><span>The best stories</span><span>never make the bio.</span></h2>
+              <StepList items={story} />
+            </div>
             <div class="host-photo">
               <div class="story-imgs">
                 {story.map((p, k) => <img src={p.src} width="944" height="1108" alt={p.alt} loading="lazy" data-at={k} style={p.pos ? `object-position:${p.pos}` : undefined} />)}
@@ -772,6 +774,11 @@ const story = [
     gap: 32px clamp(32px, 5vw, 96px);
     align-items: center;
   }
+  .home .host-text {
+    display: grid;
+    gap: clamp(32px, 5vh, 56px);
+    align-content: center;
+  }
   .home .host-photo {
     justify-self: end;
     width: min(100%, 440px, calc((100svh - var(--nav-height) - 96px) * 944 / 1108));
@@ -869,6 +876,13 @@ const story = [
     .home .host-grid {
       grid-template-columns: 1fr;
       gap: 24px;
+    }
+    /* Phones: the heading, then the photo, then the list. */
+    .home .host-text {
+      display: contents;
+    }
+    .home .host-h {
+      order: -2;
     }
     .home .host-photo {
       order: -1;
