@@ -183,6 +183,7 @@ const story = [
             </div>
           </div>
         </div>
+        <div class="v4-story-run" aria-hidden="true"></div>
       </div>
     </section>
 
@@ -345,10 +346,8 @@ const story = [
       cc: ease(clamp((pinned(closeHold) - 0.04) / 0.16)),
       // Then the footer fades in where it stands, at the foot of the screen.
       cf: ease(clamp((pinned(closeHold) - 0.26) / 0.18)),
-      // The story scrolls like any section (no hold): it fades up a touch
-      // as it comes up the screen, heading and all, and the heading lights
-      // word by word on the way.
-      hp: clamp((vh - storyEl.getBoundingClientRect().top) / (vh * 0.7)),
+      // The story scrolls up like any section, fading up a touch as it
+      // comes, heading and all, then holds in the middle while it steps.
       sc: phone.matches ? 1 : ease(clamp((vh * 0.95 - storyEl.getBoundingClientRect().top) / (vh * 0.4))),
       so: 1,
       // Light to dark again as how it feels comes up the screen.
@@ -415,9 +414,23 @@ const story = [
       Math.max(0, ...lines.map((p) => p.scrollHeight));
     list.style.minHeight = `${Math.ceil(h)}px`;
   };
-  fitList();
-  addEventListener("resize", fitList);
-  document.fonts?.ready.then(fitList);
+  // The story holds with its middle on the screen's; how it feels holds
+  // its heading there on phones.
+  const centre = () => {
+    const stage = storyEl.firstElementChild as HTMLElement;
+    storyEl.style.setProperty("--stick", `${Math.max(16, (innerHeight - stage.offsetHeight) / 2)}px`);
+    feel.style.setProperty("--feel-mid", `${Math.max(16, (innerHeight - feelHead.offsetHeight) / 2)}px`);
+  };
+  const fit = () => {
+    fitList();
+    centre();
+  };
+  fit();
+  addEventListener("resize", fit);
+  document.fonts?.ready.then(fit);
+  // Their heights settle as fonts and photos load: centre again on any change.
+  new ResizeObserver(centre).observe(storyEl.firstElementChild as HTMLElement);
+  new ResizeObserver(centre).observe(feelHead);
 
   let running = false;
   // A light tick as each part of the two lines finishes lighting, on
@@ -462,7 +475,6 @@ const story = [
     close.toggleAttribute("data-cta", cur.cc > 0.02);
     close.style.setProperty("--cf", cur.cf.toFixed(4));
     close.toggleAttribute("data-foot", cur.cf > 0.02);
-    storyEl.style.setProperty("--hp", cur.hp.toFixed(4));
     storyEl.style.setProperty("--sf", cur.sf.toFixed(4));
     storyEl.style.setProperty("--sc", cur.sc.toFixed(4));
     storyEl.style.setProperty("--so", (cur.so * cur.sf).toFixed(4));
@@ -480,12 +492,14 @@ const story = [
       part.style.setProperty("--q", cur[`fq${j}`].toFixed(4));
     });
 
-    // The story steps from slide to slide as it passes up the screen: from
-    // its top near the middle of the screen to just before it starts to fade out.
+    // The story steps from slide to slide while it holds in the middle.
     const n = Number(getComputedStyle(storyEl).getPropertyValue("--n")) || 1;
+    const stage = storyEl.firstElementChild as HTMLElement;
+    const stick = parseFloat(getComputedStyle(stage).top) || 0;
     const sr = storyEl.getBoundingClientRect();
-    const gap = feel.getBoundingClientRect().top - sr.top;
-    const stepP = phone.matches ? 0 : clamp((vh * 0.45 - sr.top) / Math.max(1, gap - vh * 0.4));
+    const padTop = parseFloat(getComputedStyle(storyEl).paddingTop) || 0;
+    const held = clamp((stick - sr.top - padTop) / Math.max(1, sr.height - padTop - stage.offsetHeight));
+    const stepP = phone.matches ? 0 : clamp((held - 0.04) / 0.8);
     storyEl.dataset.step = String(Math.min(n - 1, Math.floor(stepP * n)));
 
     if (moving) requestAnimationFrame(frameStep);
@@ -1213,8 +1227,10 @@ const story = [
     align-content: start;
     gap: clamp(36px, 6svh, 64px);
   }
-  /* No hold: the heading, the list and the photo scroll in together,
-     fading up a touch as they arrive (--sc). */
+  /* The heading, the list and the photo scroll in together, fading up a
+     touch as they arrive (--sc), then the whole section holds in the
+     middle of the screen (--stick, set from the script) while the steps
+     run, over the run of scroll after it. */
   .home .v4-host .host-h {
     max-width: 21ch;
   }
@@ -1233,14 +1249,17 @@ const story = [
   }
   .home .v4-host .story {
     height: auto;
+    padding-top: clamp(96px, 14svh, 160px);
   }
   .home .v4-host .story-stage {
-    position: static;
+    top: var(--stick, 10svh);
     height: auto;
-    padding-block: clamp(96px, 14svh, 160px) clamp(160px, 32svh, 300px);
+    display: block;
   }
-  /* The heading lights word by word as it comes up the screen (--hp,
-     0 to 1). */
+  .home .v4-story-run {
+    height: calc(var(--n) * 55svh + 30svh);
+  }
+  /* The heading sits in full ink from the start. */
   /* One sentence that flows, so the wider measure takes three lines. */
   .home .v4-host .host-h > span {
     display: inline;
@@ -1250,10 +1269,8 @@ const story = [
     translate: none;
   }
   .home .v4-host .host-h .w {
-    --l: clamp(0, (var(--hp, 1) * (var(--n) + 2) - var(--i)) / 2, 1);
     display: inline-block;
     margin-right: 0.22em;
-    color: color-mix(in srgb, var(--fg) calc(18% + var(--l) * 82%), transparent);
   }
 
   /* How it feels: held while the traits arrive, one row after another,
@@ -1268,8 +1285,7 @@ const story = [
     top: 0;
     height: 100svh;
     display: flex;
-    align-items: flex-start;
-    padding-top: var(--pin-top);
+    align-items: center;
   }
   .home .v4-feel-stage > .wrap {
     width: 100%;
@@ -1282,7 +1298,7 @@ const story = [
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     gap: 40px clamp(40px, 7vw, 128px);
-    align-items: start;
+    align-items: center;
   }
   .js .home .v4-feel-head {
     opacity: var(--fo, 1);
@@ -1382,10 +1398,16 @@ const story = [
     .home .v4-host .story {
       height: auto;
     }
+    .home .v4-host .story {
+      padding-top: 0;
+    }
     .home .v4-host .story-stage {
       position: static;
       height: auto;
       padding-block: 24px 96px;
+    }
+    .home .v4-story-run {
+      display: none;
     }
     .home .v4-story-body {
       display: block;
@@ -1425,14 +1447,15 @@ const story = [
     .home .v4-feel-grid {
       gap: 24px;
     }
-    /* The heading's hold: it sticks at the pin line until the hold's
-       end, where the traits pick up below it. */
+    /* The heading's hold: it sticks in the middle of the screen
+       (--feel-mid, from the script) until the hold's end, where the
+       traits pick up below it. */
     .js .home .v4-feel-hold {
       height: 150svh;
     }
     .js .home .v4-feel-head {
       position: sticky;
-      top: var(--pin-top);
+      top: var(--feel-mid, 35svh);
     }
     .home .v4-trait {
       --t: var(--tm, 0);

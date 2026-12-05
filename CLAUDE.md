@@ -54,7 +54,7 @@ Only when Ryan says the site goes public:
   word with the scroll), with a stretch of scroll after each part where
   nothing changes, so every stop reads as a stop, and a light haptic
   tick as each part finishes (Android only; iOS has no web vibration).
-  The held headings (these two lines and how it feels) pin
+  The two lines' held headings pin
   near the top left (`--pin-top`), not the middle, and never scroll up
   (Ryan, December 2026): nothing shows while a stage scrolls into
   place; each heading fades in where it rests once its stage has
@@ -67,21 +67,23 @@ Only when Ryan says the site goes public:
   tried on its last three parts was removed); it holds, then fades
   out. "This is a podcast built around
   what rarely makes the final edit." (the heading that replaced "The
-  best stories never make the bio.") doesn't hold (Ryan, December 2026):
-  the heading, the stepped list and the photo scroll in together like
-  any section, fading up a touch as they arrive, the heading lighting
-  word by word on the way (one sentence on three lines, 21ch), and the
-  steps advance as the section passes up the screen, on paper; the list
+  best stories never make the bio.") (Ryan, December 2026): the heading,
+  in full ink with no word reveal (one sentence on three lines, 21ch),
+  the stepped list and the photo scroll up together like any section,
+  fading up a touch as they arrive, then the whole section pins with its
+  middle on the screen's (`--stick`, from the script) and the steps run
+  while it holds, on paper; the list
   keeps the height of its tallest state, so nothing moves as its lines
   open. On phones each photo sits on top of its item and the list
   simply scrolls. It fades out as
   the next section comes up, before the page turns dark into "It's smart,
-  warm and a little offbeat." (H2), fading in at the top left: its three
+  warm and a little offbeat." (H2), fading in where it holds, centered
+  on the screen's height (Ryan, December 2026): its three
   parts ("It's
   smart,", "warm", "and a little offbeat.") appear and light in turn,
   then its note, then the traits arrive one by one, and the whole
   section fades out before it scrolls away. On phones the
-  heading holds at the pin line while it and its note arrive, then lets
+  heading holds in the middle of the screen (`--feel-mid`) while it and its note arrive, then lets
   go; the traits arrive as they come up the screen. The close: the beach
   comes up behind the dark ground on a long linear fade, masked by a
   radial fade with a linear fade over its top, so it melts into the dark
