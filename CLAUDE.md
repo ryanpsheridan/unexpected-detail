@@ -55,7 +55,8 @@ Only when Ryan says the site goes public:
   change only at section edges; motion only shows what the words say.
 - `/4`: the home page told in its own copy, for review (noindex, December
   2026, `src/pages/4.astro`). The hero: "Curiosity flips the frame." on
-  one line bottom left, the logo bottom right, the photo settling from a
+  one line bottom left (centered on phones, under the logo), the logo
+  bottom right, the photo settling from a
   touch of zoom on load; it scrolls like any page, only "flips" turning
   over. Then two lines at H2 on one held stage, each lighting part by
   part (a part appears once the one before is lit, then lights word by
