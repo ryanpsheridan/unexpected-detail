@@ -272,7 +272,7 @@ const story = [
   const seq = $("seq");
   // How many screens of scroll the two lines' stage holds for (the
   // section is this plus one screen tall; see .v4-seq).
-  const SEQ_HOLD = 8.8;
+  const SEQ_HOLD = 9.25;
   const seqLines = [0, 1].map((k) => $(`v4-line-${k}`));
   const seqParts = seqLines.map((l) => [...l.querySelectorAll<HTMLElement>(".v4-part")]);
   const close = $("v4-close");
@@ -314,19 +314,20 @@ const story = [
         const at = pinned(seq) * SEQ_HOLD;
         const span = (a: number, b: number) => clamp((at - a) / (b - a));
         // The first line fades in as it scrolls up to the middle.
-        const rise = ease(clamp((vh * 0.5 - seq.getBoundingClientRect().top) / (vh * 0.45)));
         const plan: { o: number; parts: [number, number, number][] }[] = [
           {
-            o: rise * (1 - ease(span(3.2, 3.7))),
-            parts: [[-1, 0, 0.5], [0.9, 1.05, 1.45], [1.85, 2.0, 2.6]],
+            // Nothing shows while the stage scrolls up; the first line
+            // fades in where it stands once the stage has locked.
+            o: ease(span(0, 0.35)) * (1 - ease(span(3.65, 4.15))),
+            parts: [[-1, 0.45, 0.95], [1.35, 1.5, 1.9], [2.3, 2.45, 3.05]],
           },
           {
-            o: ease(span(4.0, 4.25)) * (1 - ease(span(8.0, 8.5))),
-            parts: [[-1, 4.25, 4.85], [5.25, 5.4, 5.65], [6.05, 6.2, 6.55], [6.95, 7.1, 7.5]],
+            o: ease(span(4.45, 4.7)) * (1 - ease(span(8.45, 8.95))),
+            parts: [[-1, 4.7, 5.3], [5.7, 5.85, 6.1], [6.5, 6.65, 7.0], [7.4, 7.55, 7.95]],
           },
         ];
         // The page turns light while the first line fades out.
-        const out: Record<string, number> = { ci: ease(span(3.2, 3.7)) };
+        const out: Record<string, number> = { ci: ease(span(3.65, 4.15)) };
         plan.forEach((l, k) => {
           out[`o${k}`] = l.o;
           l.parts.forEach(([a, b, c], j) => {
@@ -350,17 +351,17 @@ const story = [
       // top left and lights first; then the list and photo fade in under
       // it (sc), and the steps follow.
       ...(phone.matches
-        ? { hp: clamp((vh - storyEl.getBoundingClientRect().top) / (vh * 0.7)), sc: 1 }
+        ? { ho: 1, hp: clamp((vh - storyEl.getBoundingClientRect().top) / (vh * 0.7)), sc: 1, so: 1 }
         : {
-            hp: clamp(pinned(storyEl) / 0.14),
-            sc: ease(clamp((pinned(storyEl) - 0.16) / 0.08)),
+            ho: ease(clamp(pinned(storyEl) / 0.05)),
+            hp: clamp((pinned(storyEl) - 0.04) / 0.12),
+            sc: ease(clamp((pinned(storyEl) - 0.18) / 0.08)),
+            so: 1 - ease(clamp((pinned(storyEl) - 0.94) / 0.06)),
           }),
       // Light to dark again as how it feels comes up the screen.
       f2: ease(clamp((vh * 0.85 - ft) / (vh * 0.6))),
       // The story fades out just before, so it never shows in reverse.
       sf: 1 - ease(clamp((vh * 1.15 - ft) / (vh * 0.3))),
-      // How it feels' heading stays hidden until its section is well up.
-      fo: ease(clamp((vh * 0.55 - ft) / (vh * 0.5))),
       // The traits arrive one by one while how it feels holds.
       // First the heading, part by part (each appears, then lights), then
       // its note, then the traits.
@@ -373,12 +374,14 @@ const story = [
           const hp = clamp((pin - r.top) / Math.max(1, r.height - feelHead.offsetHeight));
           const span = (a: number, b: number) => clamp((hp - a) / (b - a));
           return {
+            fo: ease(span(0, 0.1)),
+            fx: 1,
             fs0: 1,
-            fq0: span(0, 0.22),
-            fs1: ease(span(0.25, 0.3)),
-            fq1: span(0.3, 0.4),
-            fs2: ease(span(0.43, 0.48)),
-            fq2: span(0.48, 0.66),
+            fq0: span(0.1, 0.3),
+            fs1: ease(span(0.32, 0.36)),
+            fq1: span(0.36, 0.45),
+            fs2: ease(span(0.47, 0.51)),
+            fq2: span(0.51, 0.66),
             fn: ease(span(0.7, 0.82)),
             tp: 0,
             ...Object.fromEntries(
@@ -390,14 +393,18 @@ const story = [
         const span = (a: number, b: number) => clamp((tp - a) / (b - a));
         return {
           ...Object.fromEntries(traitEls.map((_, i) => [`tm${i}`, 0])),
+          // Hidden while the stage scrolls up; fades in where it stands
+          // once locked, and the whole section fades out before it lets go.
+          fo: ease(span(0, 0.05)),
+          fx: 1 - ease(span(0.93, 1)),
           fs0: 1,
-          fq0: span(0, 0.07),
-          fs1: ease(span(0.08, 0.1)),
-          fq1: span(0.1, 0.13),
-          fs2: ease(span(0.14, 0.16)),
-          fq2: span(0.16, 0.22),
-          fn: ease(span(0.24, 0.29)),
-          tp: span(0.32, 1),
+          fq0: span(0.05, 0.12),
+          fs1: ease(span(0.13, 0.15)),
+          fq1: span(0.15, 0.18),
+          fs2: ease(span(0.19, 0.21)),
+          fq2: span(0.21, 0.27),
+          fn: ease(span(0.29, 0.34)),
+          tp: span(0.37, 0.9),
         };
       })(),
     };
@@ -465,6 +472,8 @@ const story = [
     storyEl.style.setProperty("--hp", cur.hp.toFixed(4));
     storyEl.style.setProperty("--sf", cur.sf.toFixed(4));
     storyEl.style.setProperty("--sc", cur.sc.toFixed(4));
+    storyEl.style.setProperty("--ho", cur.ho.toFixed(4));
+    storyEl.style.setProperty("--so", (cur.so * cur.sf).toFixed(4));
 
     // Words fade out toward the top and bottom edges of the screen as they
     // come and go (read straight from the scroll: they move with the page).
@@ -472,6 +481,7 @@ const story = [
     feel.style.setProperty("--tp", cur.tp.toFixed(4));
     feel.style.setProperty("--fn", cur.fn.toFixed(4));
     feel.style.setProperty("--fo", cur.fo.toFixed(4));
+    feel.style.setProperty("--fx", cur.fx.toFixed(4));
     traitEls.forEach((t, i) => t.style.setProperty("--tm", cur[`tm${i}`].toFixed(4)));
     feelParts.forEach((part, j) => {
       part.style.setProperty("--s", cur[`fs${j}`].toFixed(4));
@@ -480,7 +490,7 @@ const story = [
 
     // The story steps from slide to slide with the scroll.
     const n = Number(getComputedStyle(storyEl).getPropertyValue("--n")) || 1;
-    const stepP = phone.matches ? 0 : clamp((pinned(storyEl) - 0.26) / 0.74);
+    const stepP = phone.matches ? 0 : clamp((pinned(storyEl) - 0.28) / 0.64);
     storyEl.dataset.step = String(Math.min(n - 1, Math.floor(stepP * n)));
 
     if (moving) requestAnimationFrame(frameStep);
@@ -1130,7 +1140,7 @@ const story = [
      --o is its opacity; per part, --s brings it in (it holds its place
      until then, so nothing shifts) and --q lights it word by word. */
   .home .v4-seq {
-    height: 980svh;
+    height: 1025svh;
   }
   /* The held headings pin near the top left, on one line down the
      screen (--pin-top), from the two lines to how it feels. */
@@ -1220,7 +1230,10 @@ const story = [
   /* Held on the whole screen, so the heading, the list and the photo sit
      on its middle (the nav slides away while the page scrolls down). */
   .home .v4-host .story-stage > .wrap {
-    opacity: var(--sf, 1);
+    opacity: var(--so, 1);
+  }
+  .js .home .v4-host .host-h {
+    opacity: var(--ho, 1);
   }
   .home .v4-host .story {
     height: calc(var(--n) * 65svh + 200svh);
@@ -1252,7 +1265,7 @@ const story = [
      --tp runs 0 to 1 over the hold. */
   .home .v4-feel {
     --tp: 0;
-    height: calc(var(--n) * 50svh + 220svh);
+    height: calc(var(--n) * 50svh + 260svh);
   }
   .home .v4-feel-stage {
     position: sticky;
@@ -1277,6 +1290,9 @@ const story = [
   }
   .js .home .v4-feel-head {
     opacity: var(--fo, 1);
+  }
+  .js .home .v4-feel-stage > .wrap {
+    opacity: var(--fx, 1);
   }
   .home .v4-feel-head h2 {
     white-space: nowrap;
