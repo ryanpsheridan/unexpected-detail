@@ -17,6 +17,7 @@
   5. The footer.
 */
 import StepList from "../components/StepList.astro";
+import Feel from "../components/Feel.astro";
 import Layout from "../layouts/Layout.astro";
 import Logo from "../components/Logo.astro";
 import SiteFooter from "../components/SiteFooter.astro";
@@ -43,15 +44,6 @@ const lines = [
   ["We know what people do,", "what they’ve won,", "and what they’re supposed to sell next."],
   ["This show is about everything else:", "the detours,", "the half-formed ideas,", "the quiet obsessions."],
 ];
-const feelParts = ["It’s smart,", "warm", "and a little offbeat."];
-
-const traits = [
-  { t: "Smart and substantial", b: "Real ideas and opinions, worth thinking about afterward." },
-  { t: "Genuinely curious", b: "Interested in people, not their titles." },
-  { t: "Playful and a little eccentric", b: "Witty, expressive, and happy to follow a tangent." },
-  { t: "Warm and easy", b: "Comfortable and spontaneous. Never intimidating." },
-];
-
 // "The best stories never make the bio.": the list on the left and the
 // photo on the right change together as the page scrolls. Each item is a
 // short heading (always shown) over the original line (shown while it is
@@ -188,42 +180,7 @@ const story = [
     </section>
 
     <!-- 4. How it feels, held on the dark ground while the traits arrive -->
-    <section class="v4-feel" id="v4-feel" aria-labelledby="v4-feel-h" style={`--n:${traits.length}`}>
-      <div class="v4-feel-stage">
-        <div class="wrap v4-feel-grid">
-          <div class="v4-feel-hold" id="v4-feel-hold">
-          <div class="v4-feel-head" id="v4-feel-head">
-            <h2 id="v4-feel-h" class="t-h2" aria-label={feelParts.join(" ")}>
-              {feelParts.map((part, j) => {
-                const words = part.split(" ");
-                return (
-                  <>
-                    <span class="v4-fpart" style={`--n:${words.length}`} aria-hidden="true">
-                      {words.map((w, i) => (
-                        <span class="w" style={`--i:${i}`}>{w}</span>
-                      ))}
-                    </span>
-                    {j === 1 && <br />}
-                  </>
-                );
-              })}
-            </h2>
-            <p class="t-m v4-feel-note">Thoughtfully produced without feeling produced. Fun without feeling forced.</p>
-          </div>
-          </div>
-          <ul class="v4-traits">
-            {
-              traits.map((t, i) => (
-                <li class="v4-trait" style={`--i:${i}`}>
-                  <h3 class="t-h5">{t.t}</h3>
-                  <p class="t-m">{t.b}</p>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
-      </div>
-    </section>
+    <Feel />
 
     <!-- 5. The close: the beach comes up behind the dark ground and holds;
          then the line rises through the middle, lighting word by word,
@@ -279,10 +236,6 @@ const story = [
   const closeHold = $("v4-close-hold");
   const storyEl = $("story");
   const feel = $("v4-feel");
-  const feelParts = [...feel.querySelectorAll<HTMLElement>(".v4-fpart")];
-  const feelHold = $("v4-feel-hold");
-  const feelHead = $("v4-feel-head");
-  const traitEls = [...feel.querySelectorAll<HTMLElement>(".v4-trait")];
   const phone = matchMedia("(max-width: 820px)");
 
   // A held section's progress: 0 as it starts to hold, 1 as it lets go.
@@ -353,51 +306,6 @@ const story = [
       f2: ease(clamp((vh * 0.75 - ft) / (vh * 0.5))),
       // The story fades out just before, so it never shows in reverse.
       sf: 1 - ease(clamp((vh * 0.82 - ft) / (vh * 0.25))),
-      // The traits arrive one by one while how it feels holds.
-      // First the heading, part by part (each appears, then lights), then
-      // its note, then the traits.
-      ...(() => {
-        // Phones: the heading's own hold drives it, and each trait arrives
-        // by where it is on the screen.
-        if (phone.matches) {
-          const r = feelHold.getBoundingClientRect();
-          const pin = parseFloat(getComputedStyle(feelHead).top) || 0;
-          const hp = clamp((pin - r.top) / Math.max(1, r.height - feelHead.offsetHeight));
-          const span = (a: number, b: number) => clamp((hp - a) / (b - a));
-          return {
-            fo: ease(span(0, 0.1)),
-            fx: 1,
-            fs0: 1,
-            fq0: span(0.1, 0.3),
-            fs1: ease(span(0.32, 0.36)),
-            fq1: span(0.36, 0.45),
-            fs2: ease(span(0.47, 0.51)),
-            fq2: span(0.51, 0.66),
-            fn: ease(span(0.7, 0.82)),
-            tp: 0,
-            ...Object.fromEntries(
-              traitEls.map((t, i) => [`tm${i}`, clamp((vh * 0.9 - t.getBoundingClientRect().top) / (vh * 0.3))]),
-            ),
-          };
-        }
-        const tp = pinned(feel);
-        const span = (a: number, b: number) => clamp((tp - a) / (b - a));
-        return {
-          ...Object.fromEntries(traitEls.map((_, i) => [`tm${i}`, 0])),
-          // Hidden while the stage scrolls up; fades in where it stands
-          // once locked, and the whole section fades out before it lets go.
-          fo: ease(span(0, 0.05)),
-          fx: 1 - ease(span(0.93, 1)),
-          fs0: 1,
-          fq0: span(0.05, 0.12),
-          fs1: ease(span(0.13, 0.15)),
-          fq1: span(0.15, 0.18),
-          fs2: ease(span(0.19, 0.21)),
-          fq2: span(0.21, 0.27),
-          fn: ease(span(0.29, 0.34)),
-          tp: span(0.37, 0.9),
-        };
-      })(),
     };
   };
 
@@ -413,12 +321,10 @@ const story = [
       Math.max(0, ...lines.map((p) => p.scrollHeight));
     list.style.minHeight = `${Math.ceil(h)}px`;
   };
-  // The story holds with its middle on the screen's; how it feels holds
-  // its heading there on phones.
+  // The story holds with its middle on the screen's.
   const centre = () => {
     const stage = storyEl.firstElementChild as HTMLElement;
     storyEl.style.setProperty("--stick", `${Math.max(16, (innerHeight - stage.offsetHeight) / 2)}px`);
-    feel.style.setProperty("--feel-mid", `${Math.max(16, (innerHeight - feelHead.offsetHeight) / 2)}px`);
   };
   const fit = () => {
     fitList();
@@ -429,7 +335,6 @@ const story = [
   document.fonts?.ready.then(fit);
   // Their heights settle as fonts and photos load: centre again on any change.
   new ResizeObserver(centre).observe(storyEl.firstElementChild as HTMLElement);
-  new ResizeObserver(centre).observe(feelHead);
 
   let running = false;
   // A light tick as each part of the two lines finishes lighting, on
@@ -478,19 +383,6 @@ const story = [
     // The story fades in as a whole once its top is well up the screen.
     storyEl.toggleAttribute("data-in", (storyEl.firstElementChild as HTMLElement).getBoundingClientRect().top < innerHeight * 0.75);
     storyEl.style.setProperty("--so", (cur.so * cur.sf).toFixed(4));
-
-    // Words fade out toward the top and bottom edges of the screen as they
-    // come and go (read straight from the scroll: they move with the page).
-    const vh = innerHeight;
-    feel.style.setProperty("--tp", cur.tp.toFixed(4));
-    feel.style.setProperty("--fn", cur.fn.toFixed(4));
-    feel.style.setProperty("--fo", cur.fo.toFixed(4));
-    feel.style.setProperty("--fx", cur.fx.toFixed(4));
-    traitEls.forEach((t, i) => t.style.setProperty("--tm", cur[`tm${i}`].toFixed(4)));
-    feelParts.forEach((part, j) => {
-      part.style.setProperty("--s", cur[`fs${j}`].toFixed(4));
-      part.style.setProperty("--q", cur[`fq${j}`].toFixed(4));
-    });
 
     // The story steps from slide to slide while it holds in the middle.
     const n = Number(getComputedStyle(storyEl).getPropertyValue("--n")) || 1;
@@ -1286,121 +1178,6 @@ const story = [
     margin-right: 0.22em;
   }
 
-  /* How it feels: held while the traits arrive, one row after another,
-     each rule drawing left to right and its words settling in behind it.
-     --tp runs 0 to 1 over the hold. */
-  .home .v4-feel {
-    --tp: 0;
-    height: calc(var(--n) * 50svh + 260svh);
-  }
-  .home .v4-feel-stage {
-    position: sticky;
-    top: 0;
-    height: 100svh;
-    display: flex;
-    align-items: center;
-  }
-  .home .v4-feel-stage > .wrap {
-    width: 100%;
-  }
-  /* Both columns centered on the screen: the heading and its note, and
-     the whole list of traits (each holds its place before it arrives,
-     so the first lands a little above the middle, the next on it, and
-     so on). */
-  .home .v4-feel-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: 40px clamp(40px, 7vw, 128px);
-    align-items: center;
-  }
-  .js .home .v4-feel-head {
-    opacity: var(--fo, 1);
-  }
-  .js .home .v4-feel-stage > .wrap {
-    opacity: var(--fx, 1);
-  }
-  .home .v4-feel-head h2 {
-    white-space: nowrap;
-  }
-  /* The heading's parts each appear (--s), then light word by word (--q),
-     holding their places until then; the note follows (--fn). */
-  .site .v4-feel-head h2 > .v4-fpart {
-    display: inline;
-  }
-  .home .v4-fpart {
-    --s: 1;
-    --q: 1;
-    opacity: var(--s);
-  }
-  .home .v4-fpart .w {
-    --l: clamp(0, (var(--q) * (var(--n) + 2) - var(--i)) / 2, 1);
-    display: inline-block;
-    margin-right: 0.22em;
-    color: color-mix(in srgb, var(--fg) calc(18% + var(--l) * 82%), transparent);
-  }
-  .home .v4-feel-note {
-    max-width: 30ch;
-    margin-top: 12px;
-    color: var(--muted);
-  }
-  .js .home .v4-feel-note {
-    opacity: var(--fn, 1);
-    translate: 0 calc((1 - var(--fn, 1)) * 10px);
-  }
-  .home .v4-traits {
-    position: relative;
-  }
-  .home .v4-trait {
-    --t: clamp(0, var(--tp) * (var(--n) + 0.6) - var(--i) - 0.2, 1);
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 8px clamp(24px, 3vw, 48px);
-    align-items: baseline;
-    padding-block: 20px;
-  }
-  .home .v4-trait::before,
-  .home .v4-traits::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: var(--rule);
-    transform-origin: 0 50%;
-  }
-  .home .v4-trait::before {
-    top: 0;
-    scale: clamp(0, var(--t) * 1.8, 1) 1;
-  }
-  .home .v4-traits::after {
-    bottom: 0;
-    scale: clamp(0, (var(--tp) * (var(--n) + 0.6) - var(--n) + 0.6) * 1.8, 1) 1;
-  }
-  .home .v4-trait > * {
-    --o: clamp(0, var(--t) * 2 - 0.6, 1);
-    opacity: var(--o);
-    translate: 0 calc((1 - var(--o)) * 14px);
-  }
-  .home .v4-trait p {
-    color: var(--muted);
-  }
-  :root:not(.js) .home .v4-feel {
-    --tp: 1;
-    height: auto;
-  }
-  :root:not(.js) .home .v4-feel-stage {
-    position: static;
-    height: auto;
-    padding-block: clamp(96px, 14vw, 200px);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-      .home .v4-trait > *,
-    .js .home .v4-feel-note {
-      translate: none;
-    }
-  }
   .home .v4-story-m {
     display: none;
   }
@@ -1445,37 +1222,6 @@ const story = [
       margin-top: 8px;
       color: color-mix(in srgb, var(--fg) 78%, transparent);
     }
-    /* How it feels on phones: the heading holds in the middle while it
-       and its note arrive, then lets go; the traits arrive as they come
-       up the screen (--tm, each its own), and it all scrolls on. */
-    .home .v4-feel {
-      height: auto;
-      padding-bottom: 96px;
-    }
-    .home .v4-feel-stage {
-      position: static;
-      height: auto;
-      display: block;
-    }
-    .home .v4-feel-grid {
-      gap: 24px;
-    }
-    /* The heading's hold: it sticks in the middle of the screen
-       (--feel-mid, from the script) until the hold's end, where the
-       traits pick up below it. */
-    .js .home .v4-feel-hold {
-      height: 150svh;
-    }
-    .js .home .v4-feel-head {
-      position: sticky;
-      top: var(--feel-mid, 35svh);
-    }
-    .home .v4-trait {
-      --t: var(--tm, 0);
-    }
-    .home .v4-traits::after {
-      scale: 1 1;
-    }
     .site .v4-hero-h {
       white-space: normal;
       text-align: center;
@@ -1488,13 +1234,6 @@ const story = [
     }
     .home.v4 .hero-logo {
       width: 100%;
-    }
-    .home .v4-feel-grid,
-    .home .v4-trait {
-      grid-template-columns: 1fr;
-    }
-    .home .v4-trait {
-      padding-block: 14px;
     }
   }
 

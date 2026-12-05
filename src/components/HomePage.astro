@@ -33,6 +33,7 @@
   paper) is the dot and the graphic accent on light.
 */
 import StepList from "./StepList.astro";
+import Feel from "./Feel.astro";
 import Close from "./Close.astro";
 import Layout from "../layouts/Layout.astro";
 import Logo from "./Logo.astro";
@@ -61,13 +62,6 @@ const heroLine = "Curiosity flips the frame.";
 
 // The second section's line arrives word by word with the scroll.
 const frameWords = "A podcast built around what rarely makes the final edit.".split(" ");
-
-const traits = [
-  { t: "Smart and substantial", b: "Real ideas and opinions, worth thinking about afterward." },
-  { t: "Genuinely curious", b: "Interested in people, not their titles." },
-  { t: "Playful and a little eccentric", b: "Witty, expressive, and happy to follow a tangent." },
-  { t: "Warm and easy", b: "Comfortable and spontaneous. Never intimidating." },
-];
 
 // "The best stories never make the bio.": the list on the left and the
 // photo on the right change together as the page scrolls. Each item is a
@@ -189,26 +183,9 @@ const story = [
       </div>
     </section>
 
-    <!-- 3b. How it feels: after the host panel, on the dark ground that
-         carries on to the footer -->
-    <section class="feel" id="feel" aria-labelledby="feel-h">
-      <div class="wrap feel-grid">
-        <div class="feel-head">
-          <h2 id="feel-h" class="t-h3"><span>Smart. Warm.</span> <span>A little offbeat.</span></h2>
-          <p class="t-m feel-note">Thoughtfully produced without feeling produced. Fun without feeling forced.</p>
-        </div>
-        <ul class="traits">
-          {
-            traits.map((t, i) => (
-              <li class="trait" style={`--i:${i}`}>
-                <h3 class="t-h5">{t.t}</h3>
-                <p class="t-m">{t.b}</p>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-    </section>
+    <!-- 3b. How it feels: the home page's, held on the dark ground that
+         carries on to the footer while the traits arrive -->
+    <Feel />
 
     <!-- 4. Dark to the end, over the beach and the light stand -->
     <Close />
@@ -228,7 +205,7 @@ const story = [
   const hero = $("hero");
   const frame = $("frame");
   const flipMode = document.getElementById("main")?.dataset.flip;
-  const feelEl = $("feel");
+  const feelEl = $("v4-feel");
   const float = $("float");
 
   const storyEl = $("story");
@@ -306,10 +283,9 @@ const story = [
   addEventListener("resize", kick);
   kick();
 
-  // How it feels: one quiet fade as it arrives, nothing else.
-  // The host heading and how it feels each play once, when their top
-  // is about a third of the way up the screen.
-  for (const el of [$("host-h"), feelEl]) {
+  // The host heading plays once, when its top is about a third of the
+  // way up the screen.
+  for (const el of [$("host-h")]) {
     const io = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting) {
@@ -342,7 +318,7 @@ const story = [
     --flip: 1;
     --wp: 1;
   }
-  :root:not(.js) .home :is(.hero, .feel, .yours, .site-foot) {
+  :root:not(.js) .home :is(.hero, .v4-feel, .yours, .site-foot) {
     --bg: var(--ud-charcoal);
     --fg: var(--ud-paper);
     --muted: color-mix(in srgb, var(--ud-paper) 68%, transparent);

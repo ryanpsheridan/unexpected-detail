@@ -1,0 +1,317 @@
+---
+/*
+  How it feels: "It’s smart, warm and a little offbeat." held on the
+  dark ground while its parts appear and light in turn, then its note,
+  then the four traits arrive one by one, each rule drawing left to right
+  and its words settling in behind it. The heading sits centered on the
+  screen's height. On phones the heading holds in the middle while it and
+  its note arrive, then lets go, and the traits arrive as they come up the
+  screen. Used by the home page and /2; it runs its own scroll script.
+*/
+const feelParts = ["It’s smart,", "warm", "and a little offbeat."];
+const traits = [
+  { t: "Smart and substantial", b: "Real ideas and opinions, worth thinking about afterward." },
+  { t: "Genuinely curious", b: "Interested in people, not their titles." },
+  { t: "Playful and a little eccentric", b: "Witty, expressive, and happy to follow a tangent." },
+  { t: "Warm and easy", b: "Comfortable and spontaneous. Never intimidating." },
+];
+---
+
+    <section class="v4-feel" id="v4-feel" aria-labelledby="v4-feel-h" style={`--n:${traits.length}`}>
+      <div class="v4-feel-stage">
+        <div class="wrap v4-feel-grid">
+          <div class="v4-feel-hold" id="v4-feel-hold">
+          <div class="v4-feel-head" id="v4-feel-head">
+            <h2 id="v4-feel-h" class="t-h2" aria-label={feelParts.join(" ")}>
+              {feelParts.map((part, j) => {
+                const words = part.split(" ");
+                return (
+                  <>
+                    <span class="v4-fpart" style={`--n:${words.length}`} aria-hidden="true">
+                      {words.map((w, i) => (
+                        <span class="w" style={`--i:${i}`}>{w}</span>
+                      ))}
+                    </span>
+                    {j === 1 && <br />}
+                  </>
+                );
+              })}
+            </h2>
+            <p class="t-m v4-feel-note">Thoughtfully produced without feeling produced. Fun without feeling forced.</p>
+          </div>
+          </div>
+          <ul class="v4-traits">
+            {
+              traits.map((t, i) => (
+                <li class="v4-trait" style={`--i:${i}`}>
+                  <h3 class="t-h5">{t.t}</h3>
+                  <p class="t-m">{t.b}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </section>
+
+<script>
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const clamp = (v: number) => Math.min(1, Math.max(0, v));
+  const ease = (t: number) => t * t * (3 - 2 * t);
+  const feel = document.getElementById("v4-feel")!;
+  const feelParts = [...feel.querySelectorAll<HTMLElement>(".v4-fpart")];
+  const feelHold = document.getElementById("v4-feel-hold")!;
+  const feelHead = document.getElementById("v4-feel-head")!;
+  const traitEls = [...feel.querySelectorAll<HTMLElement>(".v4-trait")];
+  const phone = matchMedia("(max-width: 820px)");
+
+  // The held section's progress: 0 as it starts to hold, 1 as it lets go.
+  const pinned = () => {
+    const r = feel.getBoundingClientRect();
+    const stage = feel.firstElementChild as HTMLElement;
+    return clamp(-r.top / Math.max(1, r.height - stage.offsetHeight));
+  };
+
+  // First the heading, part by part (each appears, s, then lights, q),
+  // then its note (n), then the traits (tp, or tm each on phones).
+  const targets = (): Record<string, number> => {
+    const vh = innerHeight;
+    // Phones: the heading's own hold drives it, and each trait arrives by
+    // where it is on the screen.
+    if (phone.matches) {
+      const r = feelHold.getBoundingClientRect();
+      const pin = parseFloat(getComputedStyle(feelHead).top) || 0;
+      const hp = clamp((pin - r.top) / Math.max(1, r.height - feelHead.offsetHeight));
+      const span = (a: number, b: number) => clamp((hp - a) / (b - a));
+      return {
+        fo: ease(span(0, 0.1)),
+        fx: 1,
+        fs0: 1,
+        fq0: span(0.1, 0.3),
+        fs1: ease(span(0.32, 0.36)),
+        fq1: span(0.36, 0.45),
+        fs2: ease(span(0.47, 0.51)),
+        fq2: span(0.51, 0.66),
+        fn: ease(span(0.7, 0.82)),
+        tp: 0,
+        ...Object.fromEntries(traitEls.map((t, i) => [`tm${i}`, clamp((vh * 0.9 - t.getBoundingClientRect().top) / (vh * 0.3))])),
+      };
+    }
+    const tp = pinned();
+    const span = (a: number, b: number) => clamp((tp - a) / (b - a));
+    return {
+      ...Object.fromEntries(traitEls.map((_, i) => [`tm${i}`, 0])),
+      // Hidden while the stage scrolls up; fades in where it stands once
+      // locked, and the whole section fades out before it lets go.
+      fo: ease(span(0, 0.05)),
+      fx: 1 - ease(span(0.93, 1)),
+      fs0: 1,
+      fq0: span(0.05, 0.12),
+      fs1: ease(span(0.13, 0.15)),
+      fq1: span(0.15, 0.18),
+      fs2: ease(span(0.19, 0.21)),
+      fq2: span(0.21, 0.27),
+      fn: ease(span(0.29, 0.34)),
+      tp: span(0.37, 0.9),
+    };
+  };
+
+  // On phones the heading holds with its middle on the screen's.
+  const centre = () => feel.style.setProperty("--feel-mid", `${Math.max(16, (innerHeight - feelHead.offsetHeight) / 2)}px`);
+  centre();
+  addEventListener("resize", centre);
+  new ResizeObserver(centre).observe(feelHead);
+
+  // Each value eases toward its target every frame, so nothing steps.
+  const cur: Record<string, number> = {};
+  let running = false;
+  const frameStep = () => {
+    const t = targets();
+    let moving = false;
+    for (const k in t) {
+      const c = cur[k] ?? t[k];
+      const next = reduce ? t[k] : c + (t[k] - c) * 0.22;
+      cur[k] = Math.abs(t[k] - next) < 0.0005 ? t[k] : next;
+      if (cur[k] !== t[k]) moving = true;
+    }
+    feel.style.setProperty("--tp", cur.tp.toFixed(4));
+    feel.style.setProperty("--fn", cur.fn.toFixed(4));
+    feel.style.setProperty("--fo", cur.fo.toFixed(4));
+    feel.style.setProperty("--fx", cur.fx.toFixed(4));
+    traitEls.forEach((el, i) => el.style.setProperty("--tm", cur[`tm${i}`].toFixed(4)));
+    feelParts.forEach((part, j) => {
+      part.style.setProperty("--s", cur[`fs${j}`].toFixed(4));
+      part.style.setProperty("--q", cur[`fq${j}`].toFixed(4));
+    });
+    if (moving) requestAnimationFrame(frameStep);
+    else running = false;
+  };
+  const kick = () => {
+    if (!running) {
+      running = true;
+      requestAnimationFrame(frameStep);
+    }
+  };
+  addEventListener("scroll", kick, { passive: true });
+  addEventListener("resize", kick);
+  kick();
+</script>
+
+<style is:global>
+  /* How it feels: held while the traits arrive, one row after another,
+     each rule drawing left to right and its words settling in behind it.
+     --tp runs 0 to 1 over the hold. */
+  .site .v4-feel {
+    --tp: 0;
+    height: calc(var(--n) * 50svh + 260svh);
+  }
+  .site .v4-feel-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    display: flex;
+    align-items: center;
+  }
+  .site .v4-feel-stage > .wrap {
+    width: 100%;
+  }
+  /* Both columns centered on the screen: the heading and its note, and
+     the whole list of traits (each holds its place before it arrives,
+     so the first lands a little above the middle, the next on it, and
+     so on). */
+  .site .v4-feel-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 40px clamp(40px, 7vw, 128px);
+    align-items: center;
+  }
+  .js .site .v4-feel-head {
+    opacity: var(--fo, 1);
+  }
+  .js .site .v4-feel-stage > .wrap {
+    opacity: var(--fx, 1);
+  }
+  .site .v4-feel-head h2 {
+    white-space: nowrap;
+  }
+  /* The heading's parts each appear (--s), then light word by word (--q),
+     holding their places until then; the note follows (--fn). */
+  .site .v4-feel-head h2 > .v4-fpart {
+    display: inline;
+  }
+  .site .v4-fpart {
+    --s: 1;
+    --q: 1;
+    opacity: var(--s);
+  }
+  .site .v4-fpart .w {
+    --l: clamp(0, (var(--q) * (var(--n) + 2) - var(--i)) / 2, 1);
+    display: inline-block;
+    margin-right: 0.22em;
+    color: color-mix(in srgb, var(--fg) calc(18% + var(--l) * 82%), transparent);
+  }
+  .site .v4-feel-note {
+    max-width: 30ch;
+    margin-top: 12px;
+    color: var(--muted);
+  }
+  .js .site .v4-feel-note {
+    opacity: var(--fn, 1);
+    translate: 0 calc((1 - var(--fn, 1)) * 10px);
+  }
+  .site .v4-traits {
+    position: relative;
+  }
+  .site .v4-trait {
+    --t: clamp(0, var(--tp) * (var(--n) + 0.6) - var(--i) - 0.2, 1);
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px clamp(24px, 3vw, 48px);
+    align-items: baseline;
+    padding-block: 20px;
+  }
+  .site .v4-trait::before,
+  .site .v4-traits::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--rule);
+    transform-origin: 0 50%;
+  }
+  .site .v4-trait::before {
+    top: 0;
+    scale: clamp(0, var(--t) * 1.8, 1) 1;
+  }
+  .site .v4-traits::after {
+    bottom: 0;
+    scale: clamp(0, (var(--tp) * (var(--n) + 0.6) - var(--n) + 0.6) * 1.8, 1) 1;
+  }
+  .site .v4-trait > * {
+    --o: clamp(0, var(--t) * 2 - 0.6, 1);
+    opacity: var(--o);
+    translate: 0 calc((1 - var(--o)) * 14px);
+  }
+  .site .v4-trait p {
+    color: var(--muted);
+  }
+  :root:not(.js) .site .v4-feel {
+    --tp: 1;
+    height: auto;
+  }
+  :root:not(.js) .site .v4-feel-stage {
+    position: static;
+    height: auto;
+    padding-block: clamp(96px, 14vw, 200px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+      .site .v4-trait > *,
+    .js .site .v4-feel-note {
+      translate: none;
+    }
+  }
+
+  @media (max-width: 820px) {
+    /* How it feels on phones: the heading holds in the middle while it
+       and its note arrive, then lets go; the traits arrive as they come
+       up the screen (--tm, each its own), and it all scrolls on. */
+    .site .v4-feel {
+      height: auto;
+      padding-bottom: 96px;
+    }
+    .site .v4-feel-stage {
+      position: static;
+      height: auto;
+      display: block;
+    }
+    .site .v4-feel-grid {
+      gap: 24px;
+    }
+    /* The heading's hold: it sticks in the middle of the screen
+       (--feel-mid, from the script) until the hold's end, where the
+       traits pick up below it. */
+    .js .site .v4-feel-hold {
+      height: 150svh;
+    }
+    .js .site .v4-feel-head {
+      position: sticky;
+      top: var(--feel-mid, 35svh);
+    }
+    .site .v4-trait {
+      --t: var(--tm, 0);
+    }
+    .site .v4-traits::after {
+      scale: 1 1;
+    }
+    .site .v4-feel-grid,
+    .site .v4-trait {
+      grid-template-columns: 1fr;
+    }
+    .site .v4-trait {
+      padding-block: 14px;
+    }
+  }
+</style>
