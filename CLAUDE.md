@@ -64,8 +64,8 @@ Only when Ryan says the site goes public:
   they're supposed to sell next."; then it fades out and the page turns
   light in the empty beat. The second fades in already in place, on
   paper: "This show is about everything else:", "the detours,", "the
-  half-formed ideas,", "the quiet obsessions." ("the detours," and "the
-  quiet obsessions." in Mustard, the one place gold is text: Ryan,
+  half-formed ideas,", "the quiet obsessions." ("the detours,", "the
+  half-formed ideas," and "the quiet obsessions." in Mustard, the one place gold is text: Ryan,
   December 2026, at H2 on paper, where its 3:1 passes for large
   text); it holds, then fades
   out. "A podcast built around

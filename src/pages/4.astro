@@ -139,7 +139,7 @@ const story = [
                   {parts.map((part, j) => {
                     const words = part.split(" ");
                     return (
-                      <span class:list={["v4-part", `v4-p${j + 1}`, { "v4-accent": k === 1 && (j === 1 || j === 3) }]} style={`--n:${words.length}`} aria-hidden="true">
+                      <span class:list={["v4-part", `v4-p${j + 1}`, { "v4-accent": k === 1 && j > 0 }]} style={`--n:${words.length}`} aria-hidden="true">
                         {words.map((w, i) => (
                           <span class="w" style={`--i:${i}`}>{w}</span>
                         ))}
@@ -1125,7 +1125,8 @@ const story = [
     --q: 0;
     opacity: var(--s);
   }
-  /* "the detours," and "the quiet obsessions." in Mustard, on paper
+  /* "the detours,", "the half-formed ideas," and "the quiet obsessions."
+     in Mustard, on paper
      (3:1, enough at this size; Ryan, December 2026). */
   .home .v4-accent {
     --fg: var(--ud-mustard);
