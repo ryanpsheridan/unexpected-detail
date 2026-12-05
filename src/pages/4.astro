@@ -40,7 +40,7 @@ const closeLines = ["Everyone has an unexpected detail.", "What’s yours?"];
 const closeWords = closeLines.join(" ").split(" ");
 const closeStarts = closeLines.map((_, l) => closeLines.slice(0, l).join(" ").split(" ").filter(Boolean).length);
 const lines = [
-  ["We know what people do, what they’ve won, and what they’re supposed to sell next."],
+  ["We know what people do,", "what they’ve won,", "and what they’re supposed to sell next."],
   ["This show is about everything else:", "the detours,", "the half-formed ideas,", "the quiet obsessions."],
 ];
 const feelParts = ["It’s smart,", "warm", "and a little offbeat."];
@@ -165,6 +165,15 @@ const story = [
                 <span aria-hidden="true">{["what", "rarely", "makes", "the", "final", "edit."].map((w, i) => <span class="w" style={`--i:${i + 4}`}>{w}</span>)}</span>
               </h2>
               <StepList items={story} />
+              <ol class="v4-story-m">
+                {story.map((p) => (
+                  <li>
+                    <img src={p.src} width="944" height="1108" alt={p.alt} loading="lazy" style={p.pos ? `object-position:${p.pos}` : undefined} />
+                    <h3 class="t-h4">{p.h}</h3>
+                    <p class="t-m">{p.b}</p>
+                  </li>
+                ))}
+              </ol>
             </div>
             <div class="host-photo">
               <div class="story-imgs">
@@ -180,6 +189,7 @@ const story = [
     <section class="v4-feel" id="v4-feel" aria-labelledby="v4-feel-h" style={`--n:${traits.length}`}>
       <div class="v4-feel-stage">
         <div class="wrap v4-feel-grid">
+          <div class="v4-feel-hold" id="v4-feel-hold">
           <div class="v4-feel-head" id="v4-feel-head">
             <h2 id="v4-feel-h" class="t-h2" aria-label={feelParts.join(" ")}>
               {feelParts.map((part, j) => {
@@ -197,6 +207,7 @@ const story = [
               })}
             </h2>
             <p class="t-m v4-feel-note">Thoughtfully produced without feeling produced. Fun without feeling forced.</p>
+          </div>
           </div>
           <ul class="v4-traits">
             {
@@ -265,6 +276,10 @@ const story = [
   const storyEl = $("story");
   const feel = $("v4-feel");
   const feelParts = [...feel.querySelectorAll<HTMLElement>(".v4-fpart")];
+  const feelHold = $("v4-feel-hold");
+  const feelHead = $("v4-feel-head");
+  const traitEls = [...feel.querySelectorAll<HTMLElement>(".v4-trait")];
+  const phone = matchMedia("(max-width: 820px)");
 
   // A held section's progress: 0 as it starts to hold, 1 as it lets go.
   const pinned = (el: HTMLElement) => {
@@ -284,21 +299,24 @@ const story = [
       fp: ease(clamp(scrollY / (vh * 0.4))),
       // The two lines, on the held stage's progress (sp). Each fades in
       // (o) and lights part by part (each part appears, s, then lights, q).
-      // The first is already showing as it scrolls up, then fades out; an
-      // empty beat; the second fades in in place and lights in four parts,
-      // holds lit on the dark a little, then fades away as the page turns
-      // light (ci). Their ink stays light throughout.
+      // The first is already showing as it scrolls up; once it is lit it
+      // fades out and the page turns light (ci) in the empty beat; then
+      // the second fades in in place, on paper, lights in four parts,
+      // holds, and fades out before the next section comes up.
       ...(() => {
         const sp = pinned(seq);
         const span = (a: number, b: number) => clamp((sp - a) / (b - a));
         const plan: { o: number; parts: [number, number, number][] }[] = [
-          { o: 1 - ease(span(0.17, 0.22)), parts: [[-1, 0, 0.15]] },
           {
-            o: ease(span(0.27, 0.31)) * (1 - ease(span(0.8, 0.93))),
-            parts: [[-1, 0.31, 0.41], [0.42, 0.45, 0.5], [0.51, 0.54, 0.59], [0.6, 0.63, 0.69]],
+            o: 1 - ease(span(0.25, 0.29)),
+            parts: [[-1, 0, 0.07], [0.08, 0.1, 0.14], [0.15, 0.17, 0.23]],
+          },
+          {
+            o: ease(span(0.39, 0.43)) * (1 - ease(span(0.84, 0.92))),
+            parts: [[-1, 0.43, 0.51], [0.52, 0.54, 0.58], [0.59, 0.61, 0.65], [0.66, 0.68, 0.74]],
           },
         ];
-        const out: Record<string, number> = { ci: ease(span(0.8, 0.93)) };
+        const out: Record<string, number> = { ci: ease(span(0.29, 0.37)) };
         plan.forEach((l, k) => {
           out[`o${k}`] = l.o;
           l.parts.forEach(([a, b, c], j) => {
@@ -325,9 +343,30 @@ const story = [
       // First the heading, part by part (each appears, then lights), then
       // its note, then the traits.
       ...(() => {
+        // Phones: the heading's own hold drives it, and each trait arrives
+        // by where it is on the screen.
+        if (phone.matches) {
+          const r = feelHold.getBoundingClientRect();
+          const hp = clamp((vh * 0.5 - r.top) / Math.max(1, r.height - feelHead.offsetHeight));
+          const span = (a: number, b: number) => clamp((hp - a) / (b - a));
+          return {
+            fs0: 1,
+            fq0: span(0, 0.22),
+            fs1: ease(span(0.25, 0.3)),
+            fq1: span(0.3, 0.4),
+            fs2: ease(span(0.43, 0.48)),
+            fq2: span(0.48, 0.66),
+            fn: ease(span(0.7, 0.82)),
+            tp: 0,
+            ...Object.fromEntries(
+              traitEls.map((t, i) => [`tm${i}`, clamp((vh * 0.9 - t.getBoundingClientRect().top) / (vh * 0.3))]),
+            ),
+          };
+        }
         const tp = pinned(feel);
         const span = (a: number, b: number) => clamp((tp - a) / (b - a));
         return {
+          ...Object.fromEntries(traitEls.map((_, i) => [`tm${i}`, 0])),
           fs0: 1,
           fq0: span(0, 0.07),
           fs1: ease(span(0.08, 0.1)),
@@ -396,6 +435,7 @@ const story = [
     }
     feel.style.setProperty("--tp", cur.tp.toFixed(4));
     feel.style.setProperty("--fn", cur.fn.toFixed(4));
+    traitEls.forEach((t, i) => t.style.setProperty("--tm", cur[`tm${i}`].toFixed(4)));
     feelParts.forEach((part, j) => {
       part.style.setProperty("--s", cur[`fs${j}`].toFixed(4));
       part.style.setProperty("--q", cur[`fq${j}`].toFixed(4));
@@ -1053,8 +1093,7 @@ const story = [
      until then, so nothing shifts) and --q lights it word by word; --e
      fades words near the screen's edges. */
   .home .v4-seq {
-    --fg: var(--ud-paper);
-    height: 560svh;
+    height: 620svh;
   }
   .home .v4-seq-stage {
     position: sticky;
@@ -1252,7 +1291,71 @@ const story = [
       translate: none;
     }
   }
+  .home .v4-story-m {
+    display: none;
+  }
   @media (max-width: 820px) {
+    /* The story on phones: no hold; each photo sits on top of its item,
+       and it all simply scrolls. */
+    .home .story {
+      height: auto;
+    }
+    .home .v4-host .story-stage {
+      position: static;
+      height: auto;
+      padding-block: 24px 96px;
+    }
+    .home .v4-host .host-photo,
+    .home .v4-story-text .step-list {
+      display: none;
+    }
+    .home .v4-story-m {
+      display: grid;
+      gap: 48px;
+    }
+    .home .v4-story-m img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 4px;
+      margin-bottom: 16px;
+    }
+    .home .v4-story-m p {
+      margin-top: 8px;
+      color: color-mix(in srgb, var(--fg) 78%, transparent);
+    }
+    /* How it feels on phones: the heading holds in the middle while it
+       and its note arrive, then lets go; the traits arrive as they come
+       up the screen (--tm, each its own), and it all scrolls on. */
+    .home .v4-feel {
+      height: auto;
+      padding-bottom: 96px;
+    }
+    .home .v4-feel-stage {
+      position: static;
+      height: auto;
+      display: block;
+    }
+    .home .v4-feel-grid {
+      gap: 24px;
+    }
+    /* The heading's hold: it sticks with its middle on the screen's
+       middle until the hold's end, where the traits pick up below it. */
+    .js .home .v4-feel-hold {
+      height: 150svh;
+    }
+    .js .home .v4-feel-head {
+      position: sticky;
+      top: 50svh;
+      translate: 0 -50%;
+    }
+    .home .v4-trait {
+      --t: var(--tm, 0);
+    }
+    .home .v4-traits::after {
+      scale: 1 1;
+    }
     .site .v4-hero-h {
       white-space: normal;
     }
