@@ -45,6 +45,14 @@ Only when Ryan says the site goes public:
 
 - `/`: the podcast's home page (round one of the site design), drawn by
   `HomePage.astro`; `/2` is the same page with no color turn, for review.
+- `/3`: the home page rewritten copy first, for review (noindex, December
+  2026). One question per section, in order: what is this (a new podcast,
+  Marcy, December), what's it about (a bio's lines struck out one by one,
+  the show's subjects taking their place), who's hosting (the stepped list
+  and photos), what's different (it follows the detour, the Handoff with
+  the dot passed along a row of lines, listeners take part), when
+  (Episode 1 this December, where to listen), then the close. Grounds
+  change only at section edges; motion only shows what the words say.
 - `/contact`: the contact form (a prototype until a form service is chosen).
 - `/episodes`: the episode list (placeholders), hidden from the nav until
   there are episodes, and `noindex`.
