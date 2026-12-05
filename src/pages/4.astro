@@ -41,7 +41,7 @@ const closeWords = closeLines.join(" ").split(" ");
 const closeStarts = closeLines.map((_, l) => closeLines.slice(0, l).join(" ").split(" ").filter(Boolean).length);
 const lines = [
   ["We know what people do, what they’ve won, and what they’re supposed to sell next."],
-  ["This show is about everything else:", "the detours, the half-formed ideas, the quiet obsessions."],
+  ["This show is about everything else:", "the detours,", "the half-formed ideas,", "the quiet obsessions."],
   ["A podcast built around what rarely makes the final edit."],
 ];
 
@@ -226,9 +226,9 @@ const story = [
               Follow us on Instagram <span class="v4-arrow" aria-hidden="true">→</span><span class="visually-hidden"> (opens in a new tab)</span>
             </a>
           </div>
+          <SiteFooter dark />
         </div>
       </div>
-      <SiteFooter dark />
     </section>
   </main>
 </Layout>
@@ -244,6 +244,7 @@ const story = [
   const hero = $("hero");
   const seq = $("seq");
   const seqLines = [0, 1, 2].map((k) => $(`v4-line-${k}`));
+  const seqParts = seqLines.map((l) => [...l.querySelectorAll<HTMLElement>(".v4-part")]);
   const lineWords = [...seq.querySelectorAll<HTMLElement>(".w")];
   const close = $("v4-close");
   const closeHold = $("v4-close-hold");
@@ -267,37 +268,40 @@ const story = [
       // "flips" turns over in the first 40% of a screen of scroll.
       fp: ease(clamp(scrollY / (vh * 0.4))),
       // The three lines, on the held stage's progress (sp). Each fades in
-      // (o), lights (q1; the second also brings in and lights its second
-      // part, s2 and q2), then fades out, with an empty beat between. The
-      // first is already showing as it scrolls up; the page turns light
-      // (ci) once the third is lit, as it fades away.
+      // (o) and lights part by part (each part appears, s, then lights, q),
+      // then fades out, with an empty beat between. The first is already
+      // showing as it scrolls up. The third holds lit on the dark ground a
+      // little, then fades away as the page turns light (ci).
       ...(() => {
         const sp = pinned(seq);
         const span = (a: number, b: number) => clamp((sp - a) / (b - a));
-        return {
-          o0: 1 - ease(span(0.17, 0.22)),
-          q10: span(0, 0.15),
-          s20: 1,
-          q20: 1,
-          o1: ease(span(0.27, 0.31)) * (1 - ease(span(0.6, 0.65))),
-          q11: span(0.31, 0.42),
-          s21: ease(span(0.43, 0.46)),
-          q21: span(0.46, 0.57),
-          o2: ease(span(0.7, 0.74)) * (1 - ease(span(0.91, 0.97))),
-          q12: span(0.74, 0.86),
-          s22: 1,
-          q22: 1,
-          ci: ease(span(0.86, 0.95)),
-        };
+        const plan: { o: number; parts: [number, number, number][] }[] = [
+          { o: 1 - ease(span(0.14, 0.18)), parts: [[-1, 0, 0.12]] },
+          {
+            o: ease(span(0.22, 0.25)) * (1 - ease(span(0.57, 0.61))),
+            parts: [[-1, 0.25, 0.33], [0.34, 0.36, 0.4], [0.41, 0.43, 0.47], [0.48, 0.5, 0.54]],
+          },
+          { o: ease(span(0.65, 0.69)) * (1 - ease(span(0.86, 0.95))), parts: [[-1, 0.69, 0.79]] },
+        ];
+        const out: Record<string, number> = { ci: ease(span(0.86, 0.95)) };
+        plan.forEach((l, k) => {
+          out[`o${k}`] = l.o;
+          l.parts.forEach(([a, b, c], j) => {
+            out[`s${k}_${j}`] = a < 0 ? 1 : ease(span(a, b));
+            out[`q${k}_${j}`] = span(b, c);
+          });
+        });
+        return out;
       })(),
-      // The beach comes up behind the close as it scrolls onto the screen.
-      // It starts under a heavy wash of the dark ground and clears to its
-      // resting strength as the close fills the screen and holds.
-      cb: ease(clamp((vh * 0.7 - close.getBoundingClientRect().top) / (vh * 1.2))),
+      // The beach comes up behind the close, on a long linear fade from
+      // the moment the close starts up the screen.
+      cb: clamp((vh - close.getBoundingClientRect().top) / (vh * 1.6)),
       // The close's line lights while it holds in the middle, then the
       // button appears.
       cq: clamp(pinned(closeHold) / 0.6),
       cc: ease(clamp((pinned(closeHold) - 0.64) / 0.12)),
+      // Then the footer fades in where it stands, at the foot of the screen.
+      cf: ease(clamp((pinned(closeHold) - 0.78) / 0.12)),
       // The story's heading lights as it comes up, done as the stage locks.
       hp: clamp((innerHeight - storyEl.getBoundingClientRect().top) / (innerHeight * 0.85)),
       // Light to dark again as how it feels comes up the screen.
@@ -306,6 +310,22 @@ const story = [
       tp: pinned(feel),
     };
   };
+
+  // The story's list is as tall as it is with its longest line open.
+  const list = storyEl.querySelector<HTMLElement>(".step-list")!;
+  const fitList = () => {
+    const items = [...list.querySelectorAll<HTMLElement>(".step-h")];
+    const lines = [...list.querySelectorAll<HTMLElement>(".step-b > p")];
+    const gap = parseFloat(getComputedStyle(list).rowGap) || 0;
+    const h =
+      items.reduce((t, el) => t + el.offsetHeight, 0) +
+      gap * (items.length - 1) +
+      Math.max(0, ...lines.map((p) => p.scrollHeight));
+    list.style.minHeight = `${Math.ceil(h)}px`;
+  };
+  fitList();
+  addEventListener("resize", fitList);
+  document.fonts?.ready.then(fitList);
 
   let running = false;
   const frameStep = () => {
@@ -321,13 +341,19 @@ const story = [
     root.style.setProperty("--flip", (cur.ci * (1 - cur.f2)).toFixed(4));
     hero.style.setProperty("--fp", cur.fp.toFixed(4));
 
-    seqLines.forEach((l, k) => {
-      for (const v of ["o", "q1", "s2", "q2"]) l.style.setProperty(`--${v}`, cur[`${v}${k}`].toFixed(4));
+    seqParts.forEach((parts, k) => {
+      seqLines[k].style.setProperty("--o", cur[`o${k}`].toFixed(4));
+      parts.forEach((part, j) => {
+        part.style.setProperty("--s", cur[`s${k}_${j}`].toFixed(4));
+        part.style.setProperty("--q", cur[`q${k}_${j}`].toFixed(4));
+      });
     });
     close.style.setProperty("--cb", cur.cb.toFixed(4));
     close.style.setProperty("--cq", cur.cq.toFixed(4));
     close.style.setProperty("--cc", cur.cc.toFixed(4));
     close.toggleAttribute("data-cta", cur.cc > 0.02);
+    close.style.setProperty("--cf", cur.cf.toFixed(4));
+    close.toggleAttribute("data-foot", cur.cf > 0.02);
     storyEl.style.setProperty("--hp", cur.hp.toFixed(4));
 
     // Words fade out toward the top and bottom edges of the screen as they
@@ -974,11 +1000,11 @@ const story = [
   /* The three lines share one held stage: the section is several screens
      tall and its stage sticks, so the first line scrolls up and locks in
      the middle, and the rest fade in and out in the same place. Per line,
-     --o is its opacity, --q1 and --q2 light its two parts word by word,
-     and --s2 brings the second part in (it holds its place until then, so
-     nothing shifts); --e fades words near the screen's edges. */
+     --o is its opacity; per part, --s brings it in (it holds its place
+     until then, so nothing shifts) and --q lights it word by word; --e
+     fades words near the screen's edges. */
   .home .v4-seq {
-    height: 700svh;
+    height: 800svh;
   }
   .home .v4-seq-stage {
     position: sticky;
@@ -994,9 +1020,6 @@ const story = [
   }
   .home .v4-line {
     --o: 1;
-    --q1: 0;
-    --s2: 0;
-    --q2: 0;
     grid-area: 1 / 1;
     max-width: 20ch;
     opacity: var(--o);
@@ -1008,14 +1031,13 @@ const story = [
     color: color-mix(in srgb, var(--fg) calc(18% + var(--l) * 82%), transparent);
     opacity: var(--e);
   }
-  .home .v4-p1 .w {
-    --l: clamp(0, (var(--q1) * (var(--n) + 2) - var(--i)) / 2, 1);
+  .home .v4-part {
+    --s: 1;
+    --q: 0;
+    opacity: var(--s);
   }
-  .home .v4-p2 .w {
-    --l: clamp(0, (var(--q2) * (var(--n) + 2) - var(--i)) / 2, 1);
-  }
-  .home .v4-p2 {
-    opacity: var(--s2);
+  .home .v4-part .w {
+    --l: clamp(0, (var(--q) * (var(--n) + 2) - var(--i)) / 2, 1);
   }
   :root:not(.js) .home .v4-seq {
     height: auto;
@@ -1029,16 +1051,20 @@ const story = [
     gap: clamp(64px, 10vw, 140px);
   }
   :root:not(.js) .home .v4-line {
-    --o: 1;
-    --q1: 1;
-    --s2: 1;
-    --q2: 1;
     grid-area: auto;
+  }
+  :root:not(.js) .home .v4-part {
+    --q: 1;
   }
 
   /* Marcy and the stories, on the light ground: no panel. */
   .home .v4-host {
     padding-top: clamp(48px, 6vw, 96px);
+  }
+  /* The list keeps the height of its tallest state (set from the script),
+     so nothing around it moves as the lines open and close. */
+  .home .v4-story-text .step-list {
+    align-content: start;
   }
   .home .v4-story-text {
     display: grid;
@@ -1209,6 +1235,7 @@ const story = [
     --cb: 0;
     --cq: 0;
     --cc: 0;
+    --cf: 0;
     position: relative;
     isolation: isolate;
   }
@@ -1218,7 +1245,7 @@ const story = [
     height: 100svh;
     margin-bottom: -100svh;
     z-index: -1;
-    opacity: calc(var(--cb) * 0.26);
+    opacity: calc(var(--cb) * 0.24);
     pointer-events: none;
   }
   .home .v4-close-bg img {
@@ -1229,13 +1256,8 @@ const story = [
     mask-image: linear-gradient(
       to bottom,
       rgb(0 0 0 / 0) 0%,
-      rgb(0 0 0 / 0.16) 8%,
-      rgb(0 0 0 / 0.5) 16%,
-      rgb(0 0 0 / 0.84) 24%,
-      rgb(0 0 0 / 1) 32%,
-      rgb(0 0 0 / 1) 68%,
-      rgb(0 0 0 / 0.84) 78%,
-      rgb(0 0 0 / 0.5) 88%,
+      rgb(0 0 0 / 1) 36%,
+      rgb(0 0 0 / 1) 64%,
       rgb(0 0 0 / 0) 100%
     );
   }
@@ -1289,13 +1311,30 @@ const story = [
       translate: 3px 0;
     }
   }
+  /* The footer sits at the foot of the held stage and fades in there. */
+  .home .v4-close-stage {
+    position: sticky;
+  }
   .home .v4-close .site-foot {
+    position: absolute;
+    inset: auto 0 0;
     background: transparent;
+    opacity: var(--cf);
+  }
+  .js .home .v4-close:not([data-foot]) .site-foot {
+    visibility: hidden;
+  }
+  :root:not(.js) .home .v4-close .site-foot {
+    position: static;
+  }
+  :root:not(.js) .home .v4-close-stage {
+    display: block;
   }
   :root:not(.js) .home .v4-close {
     --cb: 1;
     --cq: 1;
     --cc: 1;
+    --cf: 1;
   }
   :root:not(.js) .home .v4-close-hold {
     margin-top: 0;

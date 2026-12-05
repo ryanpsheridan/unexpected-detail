@@ -59,20 +59,23 @@ Only when Ryan says the site goes public:
   only "flips" turning over. Then, still dark, three lines at H2 on one
   held stage: the first scrolls up, locks in the middle and lights word
   by word with the scroll, then fades out; the stage is empty for a
-  beat, and the second fades in already in place and lights (in two
-  parts, its second part appearing once the first is lit), then fades
-  out the same way. The third ("A podcast built around what rarely
-  makes the final edit.") fades in and lights; once it is lit the page
-  turns light and it fades away, and the next section scrolls up. "The best stories never make the bio." lights
+  beat, and the second fades in already in place and lights in four
+  parts ("This show is about everything else:", then "the detours,",
+  "the half-formed ideas,", "the quiet obsessions.", each appearing once
+  the one before is lit), then fades out the same way. The third ("A
+  podcast built around what rarely makes the final edit.") fades in and
+  lights, holds lit on the dark a little longer, then fades away as the
+  page turns light, and the next section scrolls up. "The best stories never make the bio." lights
   word by word as it comes up, then holds with the stepped list and
-  photos, all centered on the screen, on paper. The page turns dark into
+  photos, all centered on the screen, on paper; the list keeps the
+  height of its tallest state, so nothing moves as its lines open. The page turns dark into
   "It's smart, warm and a little offbeat." (H2), its heading and the
   whole trait list centered on the screen while the traits arrive one by
-  one. The close: the beach comes up behind the dark ground under a
-  heavier wash that clears as it settles, then "Everyone has an
-  unexpected detail. What's yours?" scrolls up, locks in the middle and
-  lights word by word, the button appears once it is lit, and the
-  footer follows.
+  one. The close: the beach comes up behind the dark ground on a long
+  linear fade, then "Everyone has an unexpected detail. What's yours?"
+  scrolls up, locks in the middle and lights word by word; the button
+  fades in once it is lit, then the footer fades in where it stands at
+  the foot of the screen (it doesn't slide up).
 - `/contact`: the contact form (a prototype until a form service is chosen).
 - `/episodes`: the episode list (placeholders), hidden from the nav until
   there are episodes, and `noindex`.
