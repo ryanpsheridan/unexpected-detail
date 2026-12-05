@@ -20,6 +20,7 @@ import StepList from "../components/StepList.astro";
 import Layout from "../layouts/Layout.astro";
 import Logo from "../components/Logo.astro";
 import SiteFooter from "../components/SiteFooter.astro";
+import Close from "../components/Close.astro";
 import "../styles/wordmark.css";
 import "../styles/site.css";
 
@@ -101,41 +102,43 @@ const story = [
                 ))
               }
             </div>
-            <Logo bare class="hero-logo v4-logo" />
             <div class="hero-foot">
               <div class="hero-text">
-                <h1 id="hero-h" class="t-h3 hero-h" aria-label={heroLine}>
+                <h1 id="hero-h" class="t-h3 hero-h v4-hero-h" aria-label={heroLine}>
                   <span aria-hidden="true">Curiosity <span class="flipword"><span class="ff ff-front">flips</span><span class="ff ff-back">flips</span></span> the frame.</span>
                 </h1>
-                <p class="t-m hero-desc">A podcast hosted by Marcy, about everything that never makes the bio.</p>
-                <!-- A status, not a link: there is nothing to play yet. -->
-                <p class="hero-soon"><span class="hero-soon-dot" aria-hidden="true"></span>Episode 1 coming soon</p>
               </div>
+              <Logo bare class="hero-logo" />
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. One held stage on the dark ground, three lines in turn -->
+    <!-- 2. Three lines in the flow, still dark. Each word lights as it
+         passes the middle of the screen, and the lines fade out toward
+         the top and bottom edges; the third turns the page light. -->
     <section class="v4-seq" id="seq" aria-label="What the show is about">
-      <div class="stage">
-        <div class="wrap v4-seq-grid">
-          <p class="t-h1 v4-line v4-a" style={`--n:${seqA.length}`} aria-label={seqA.join(" ")}>
-            {seqA.map((w, i) => <span class="w" style={`--i:${i}`} aria-hidden="true">{w}</span>)}
-          </p>
-          <p class="t-h1 v4-line v4-b" style={`--n:${seqB.length}`} aria-label={seqB.join(" ")}>
-            {seqB.map((w, i) => <span class="w" style={`--i:${i}`} aria-hidden="true">{w}</span>)}
-          </p>
-          <h2 class="t-h1 v4-line v4-c">{seqC}</h2>
-        </div>
+      <div class="wrap">
+        {
+          [seqA, seqB, seqC.split(" ")].map((words, k) => {
+            const Tag = k === 2 ? "h2" : "p";
+            return (
+              <Tag class="t-h2 v4-line" id={`v4-line-${k}`} aria-label={words.join(" ")}>
+                {words.map((w) => (
+                  <span class="w" aria-hidden="true">{w}</span>
+                ))}
+              </Tag>
+            );
+          })
+        }
       </div>
     </section>
 
     <!-- 3. Marcy and the stories, on paper -->
     <section class="host v4-host" aria-labelledby="host-h">
       <div class="wrap">
-        <h2 id="host-h" class="t-h2 host-h"><span>Hosted by Marcy, who knows</span><span>the best stories never make the bio.</span></h2>
+        <h2 id="host-h" class="t-h2 host-h"><span>The best stories</span><span>never make the bio.</span></h2>
       </div>
       <div class="story" id="story" data-step="0" style={`--n:${story.length}`}>
         <div class="story-stage">
@@ -156,7 +159,7 @@ const story = [
       <div class="v4-feel-stage">
         <div class="wrap v4-feel-grid">
           <div class="v4-feel-head" id="v4-feel-head">
-            <h2 id="v4-feel-h" class="t-h3"><span>It’s smart, warm</span> <span>and a little offbeat.</span></h2>
+            <h2 id="v4-feel-h" class="t-h2"><span>It’s smart, warm</span> <span>and a little offbeat.</span></h2>
             <p class="t-m v4-feel-note">Thoughtfully produced without feeling produced. Fun without feeling forced.</p>
           </div>
           <ul class="v4-traits">
@@ -173,7 +176,9 @@ const story = [
       </div>
     </section>
 
-    <!-- 5. The footer, on the dark ground -->
+    <!-- 5. The close and the footer, on the dark ground -->
+    <Close />
+
     <SiteFooter />
   </main>
 </Layout>
@@ -188,6 +193,8 @@ const story = [
 
   const hero = $("hero");
   const seq = $("seq");
+  const third = $("v4-line-2");
+  const words = [...seq.querySelectorAll<HTMLElement>(".w")];
   const storyEl = $("story");
   const feel = $("v4-feel");
 
@@ -203,19 +210,12 @@ const story = [
   const cur: Record<string, number> = {};
   const targets = () => {
     const vh = innerHeight;
-    const sp = pinned(seq);
     const ft = feel.getBoundingClientRect().top;
     return {
       // "flips" turns over in the first 40% of a screen of scroll.
       fp: ease(clamp(scrollY / (vh * 0.4))),
-      // The held stage, in turn: the first line lights; it scrolls away
-      // as the second comes up; the second lights, then fades where it
-      // stands; the third fades in as the page turns light.
-      wa: clamp(sp / 0.22),
-      sw: ease(clamp((sp - 0.27) / 0.12)),
-      wb: clamp((sp - 0.4) / 0.2),
-      bo: ease(clamp((sp - 0.65) / 0.08)),
-      ci: ease(clamp((sp - 0.74) / 0.12)),
+      // The page turns light as the third line comes up to the middle.
+      ci: ease(clamp((vh * 0.85 - third.getBoundingClientRect().top) / (vh * 0.35))),
       // Light to dark again as how it feels comes up the screen.
       f2: ease(clamp((vh * 0.85 - ft) / (vh * 0.6))),
       // The traits arrive one by one while how it feels holds.
@@ -236,7 +236,19 @@ const story = [
     }
     root.style.setProperty("--flip", (cur.ci * (1 - cur.f2)).toFixed(4));
     hero.style.setProperty("--fp", cur.fp.toFixed(4));
-    for (const k of ["wa", "sw", "wb", "bo", "ci"]) seq.style.setProperty(`--${k}`, cur[k].toFixed(4));
+
+    // Each word lights as it passes the middle of the screen, and fades
+    // out as it nears the top or the bottom edge. Read straight from the
+    // scroll: the words move with the page, so nothing needs easing.
+    const vh = innerHeight;
+    const reads = words.map((w) => w.getBoundingClientRect());
+    reads.forEach((r, i) => {
+      const y = r.top + r.height / 2;
+      const lit = clamp((vh * 0.58 - y) / (vh * 0.12));
+      const edge = Math.min(clamp((y - vh * 0.06) / (vh * 0.2)), clamp((vh * 0.98 - y) / (vh * 0.2)));
+      words[i].style.setProperty("--l", lit.toFixed(3));
+      words[i].style.setProperty("--e", edge.toFixed(3));
+    });
     feel.style.setProperty("--tp", cur.tp.toFixed(4));
 
     // The story steps from slide to slide with the scroll.
@@ -258,7 +270,12 @@ const story = [
 
   // The host heading and how it feels' heading rise in once, as their top
   // is about a third of the way up the screen.
-  for (const el of [$("host-h"), $("v4-feel-head")]) {
+  // (How it feels' head lays out its children directly in the grid, so
+  // its heading is watched and the class goes on the head.)
+  for (const [el, watch] of [
+    [$("host-h"), $("host-h")],
+    [$("v4-feel-head"), $("v4-feel-h")],
+  ]) {
     const io = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting) {
@@ -268,7 +285,7 @@ const story = [
       },
       { rootMargin: "0px 0px -32% 0px" },
     );
-    io.observe(el);
+    io.observe(watch);
   }
 </script>
 
@@ -851,79 +868,57 @@ const story = [
   }
 
   /* ================= /4 ================= */
-  /* Hero: the logo centered beneath the line row, the words below. */
-  .home.v4 .hero-lines {
-    margin-bottom: clamp(32px, 5vh, 64px);
+  /* Hero: the headline on one line bottom left, the logo bottom right.
+     Both hold in place while "flips" turns over (the first 40% of a
+     screen of scroll), then the hero scrolls on. */
+  .home.v4 .hero {
+    height: calc(140svh);
   }
-  .home.v4 .hero-lines span {
-    height: clamp(100px, 22vh, 260px);
+  .home.v4 .hero-bg {
+    bottom: auto;
+    height: 100svh;
   }
-  .home.v4 .v4-logo {
-    justify-self: center;
-    width: min(46%, 660px);
+  .home.v4 .hero-in {
+    position: sticky;
+    top: var(--nav-height);
   }
-  .home.v4 .hero-foot {
-    margin-top: clamp(32px, 5vh, 64px);
+  :root:not(.js) .home.v4 .hero {
+    height: auto;
+  }
+  .home.v4 .hero-text {
+    max-width: none;
+  }
+  /* A step up from H3, kept on one line. */
+  .site .v4-hero-h {
+    font-size: calc(var(--t-h3) * 1.15);
+    white-space: nowrap;
+  }
+  .home.v4 .hero-logo {
+    width: min(42%, 600px);
   }
 
-  /* The held stage: three lines stacked in one place, each the same size.
-     --wa and --wb light the first two word by word; --sw carries the first
-     up and away as the second comes up behind it; --bo fades the second
-     where it stands; --ci fades the third in as the page turns light. */
+  /* Three lines in the flow, half a screen apart. --l (0 to 1) lights a
+     word as it passes the middle of the screen; --e fades it toward the
+     top and bottom edges. */
   .home .v4-seq {
-    --wa: 0;
-    --sw: 0;
-    --wb: 0;
-    --bo: 0;
-    --ci: 0;
-    height: 520svh;
-  }
-  .home .v4-seq .stage {
-    overflow: hidden;
-  }
-  .home .v4-seq-grid {
-    display: grid;
-    align-items: center;
+    padding-block: 50svh 40svh;
   }
   .home .v4-line {
-    grid-area: 1 / 1;
-    max-width: 18ch;
+    max-width: 20ch;
+  }
+  .home .v4-line + .v4-line {
+    margin-top: 50svh;
   }
   .home .v4-line .w {
-    --l: clamp(0, (var(--p) * (var(--n) + 3) - var(--i)) / 3, 1);
+    --l: 0;
+    --e: 1;
     display: inline-block;
     margin-right: 0.22em;
     color: color-mix(in srgb, var(--fg) calc(18% + var(--l) * 82%), transparent);
+    opacity: var(--e);
   }
-  .home .v4-a {
-    --p: var(--wa);
-    opacity: calc(1 - var(--sw) * var(--sw));
-    translate: 0 calc(var(--sw) * -55svh);
-  }
-  .home .v4-b {
-    --p: var(--wb);
-    opacity: calc(var(--sw) * (1 - var(--bo)));
-    translate: 0 calc((1 - var(--sw)) * 55svh);
-  }
-  .home .v4-c {
-    opacity: var(--ci);
-  }
-  :root:not(.js) .home .v4-seq {
-    height: auto;
-  }
-  :root:not(.js) .home .v4-seq .stage {
-    position: static;
-    height: auto;
-    padding-block: clamp(96px, 14vw, 200px);
-  }
-  :root:not(.js) .home .v4-seq-grid {
-    gap: 1em;
-  }
-  :root:not(.js) .home .v4-line {
-    grid-area: auto;
-    opacity: 1;
-    translate: none;
-    --p: 1;
+  :root:not(.js) .home .v4-line .w {
+    --l: 1;
   }
 
   /* Marcy and the stories, on the light ground: no panel. */
@@ -957,6 +952,13 @@ const story = [
     gap: 40px clamp(40px, 7vw, 128px);
     align-items: start;
   }
+  .home .v4-feel-head {
+    display: contents;
+  }
+  .home .v4-feel-head h2 {
+    grid-column: 1 / -1;
+    max-width: 20ch;
+  }
   .home .v4-feel-head h2 span {
     display: block;
   }
@@ -964,6 +966,9 @@ const story = [
     max-width: 30ch;
     margin-top: 20px;
     color: var(--muted);
+  }
+  .home .v4-feel-grid {
+    row-gap: clamp(32px, 5vh, 64px);
   }
   .js .home .v4-feel-head > *,
   .js .home .v4-feel-head h2 > span {
@@ -1037,16 +1042,17 @@ const story = [
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .home .v4-a,
-    .home .v4-b,
-    .home .v4-trait > *,
+      .home .v4-trait > *,
     .js .home .v4-feel-head > *,
     .js .home .v4-feel-head h2 > span {
       translate: none;
     }
   }
   @media (max-width: 820px) {
-    .home.v4 .v4-logo {
+    .site .v4-hero-h {
+      white-space: normal;
+    }
+    .home.v4 .hero-logo {
       width: 100%;
     }
     .home .v4-feel-grid,

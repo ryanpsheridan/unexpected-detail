@@ -54,16 +54,17 @@ Only when Ryan says the site goes public:
   (Episode 1 this December, where to listen), then the close. Grounds
   change only at section edges; motion only shows what the words say.
 - `/4`: the home page told in its own copy, for review (noindex, December
-  2026, `src/pages/4.astro`). The hero with the logo centered beneath the
-  line row; then, still dark, one held stage with three lines at H1 in
-  turn ("We know what people do..." lights word by word and scrolls away
-  as "This show is about everything else..." comes up and lights; that
-  one fades where it stands, and "A podcast built around what rarely
-  makes the final edit." fades in as the page turns light); "Hosted by
-  Marcy, who knows the best stories never make the bio." with the stepped
-  list on paper (no panel); the page turns dark into "It's smart, warm
-  and a little offbeat.", held while its traits arrive one by one; then
-  the footer (no close).
+  2026, `src/pages/4.astro`). The hero: "Curiosity flips the frame." on
+  one line bottom left, the logo bottom right, held while "flips" turns
+  over, then scrolling on. Then, still dark, three lines at H2 in the
+  normal flow, half a screen apart ("We know what people do...", "This
+  show is about everything else...", "A podcast built around what rarely
+  makes the final edit."): each word lights as it passes the middle of
+  the screen and fades toward the top and bottom edges, and the page
+  turns light as the third comes up. "The best stories never make the
+  bio." with the stepped list on paper (no panel); the page turns dark
+  into "It's smart, warm and a little offbeat." (H2, full width), held
+  while its traits arrive one by one; then the close and the footer.
 - `/contact`: the contact form (a prototype until a form service is chosen).
 - `/episodes`: the episode list (placeholders), hidden from the nav until
   there are episodes, and `noindex`.
