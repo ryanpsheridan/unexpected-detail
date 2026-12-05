@@ -54,8 +54,8 @@ Only when Ryan says the site goes public:
   word with the scroll), with a stretch of scroll after each part where
   nothing changes, so every stop reads as a stop, and a light haptic
   tick as each part finishes (Android only; iOS has no web vibration).
-  The two lines' held headings pin
-  near the top left (`--pin-top`), not the middle, and never scroll up
+  The two lines' held headings sit at
+  the left, centered on the screen's height, and never scroll up
   (Ryan, December 2026): nothing shows while a stage scrolls into
   place; each heading fades in where it rests once its stage has
   locked, and fades out before its stage lets go. The first, on the
@@ -68,9 +68,10 @@ Only when Ryan says the site goes public:
   out. "This is a podcast built around
   what rarely makes the final edit." (the heading that replaced "The
   best stories never make the bio.") (Ryan, December 2026): the heading,
-  in full ink with no word reveal (one sentence on three lines, 21ch),
-  the stepped list and the photo scroll up together like any section,
-  fading up a touch as they arrive, then the whole section pins with its
+  at H3 in full ink with no word reveal (one sentence on two lines,
+  21ch), the stepped list (its headings at H5) and the photo scroll up
+  together like any section, the whole of it fading in once it is well
+  on the screen (`data-in`), then the whole section pins with its
   middle on the screen's (`--stick`, from the script) and the steps run
   while it holds, on paper; the list
   keeps the height of its tallest state, so nothing moves as its lines

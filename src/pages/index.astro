@@ -161,16 +161,16 @@ const story = [
         <div class="story-stage">
           <div class="wrap host-grid v4-story-body">
             <div class="v4-story-text">
-              <h2 id="host-h" class="t-h2 host-h" aria-label="This is a podcast built around what rarely makes the final edit." style="--n:12">
+              <h2 id="host-h" class="t-h3 host-h" aria-label="This is a podcast built around what rarely makes the final edit." style="--n:12">
                 <span aria-hidden="true">{["This", "is", "a", "podcast", "built", "around"].map((w, i) => <span class="w" style={`--i:${i}`}>{w}</span>)}</span>
                 <span aria-hidden="true">{["what", "rarely", "makes", "the", "final", "edit."].map((w, i) => <span class="w" style={`--i:${i + 6}`}>{w}</span>)}</span>
               </h2>
-              <StepList items={story} />
+              <StepList items={story} size="h5" />
               <ol class="v4-story-m">
                 {story.map((p) => (
                   <li>
                     <img src={p.src} width="944" height="1108" alt={p.alt} loading="lazy" style={p.pos ? `object-position:${p.pos}` : undefined} />
-                    <h3 class="t-h4">{p.h}</h3>
+                    <h3 class="t-h5">{p.h}</h3>
                     <p class="t-m">{p.b}</p>
                   </li>
                 ))}
@@ -348,7 +348,6 @@ const story = [
       cf: ease(clamp((pinned(closeHold) - 0.26) / 0.18)),
       // The story scrolls up like any section, fading up a touch as it
       // comes, heading and all, then holds in the middle while it steps.
-      sc: phone.matches ? 1 : ease(clamp((vh * 0.95 - storyEl.getBoundingClientRect().top) / (vh * 0.4))),
       so: 1,
       // Light to dark again as how it feels comes up the screen.
       f2: ease(clamp((vh * 0.75 - ft) / (vh * 0.5))),
@@ -476,7 +475,8 @@ const story = [
     close.style.setProperty("--cf", cur.cf.toFixed(4));
     close.toggleAttribute("data-foot", cur.cf > 0.02);
     storyEl.style.setProperty("--sf", cur.sf.toFixed(4));
-    storyEl.style.setProperty("--sc", cur.sc.toFixed(4));
+    // The story fades in as a whole once its top is well up the screen.
+    storyEl.toggleAttribute("data-in", (storyEl.firstElementChild as HTMLElement).getBoundingClientRect().top < innerHeight * 0.75);
     storyEl.style.setProperty("--so", (cur.so * cur.sf).toFixed(4));
 
     // Words fade out toward the top and bottom edges of the screen as they
@@ -1158,8 +1158,8 @@ const story = [
   .home .v4-seq {
     height: 1025svh;
   }
-  /* The held headings pin near the top left, on one line down the
-     screen (--pin-top), from the two lines to how it feels. */
+  /* The two lines hold at the left, centered on the screen's height
+     (Ryan, December 2026); --pin-top still sets the story photo's room. */
   .home.v4 {
     --pin-top: clamp(112px, 17svh, 170px);
   }
@@ -1168,13 +1168,12 @@ const story = [
     top: 0;
     height: 100svh;
     display: flex;
-    align-items: flex-start;
-    padding-top: var(--pin-top);
+    align-items: center;
   }
   .home .v4-seq-lines {
     width: 100%;
     display: grid;
-    align-items: start;
+    align-items: center;
   }
   .home .v4-line {
     --o: 1;
@@ -1237,9 +1236,23 @@ const story = [
   .home .v4-story-body {
     align-items: start;
   }
+  /* The whole section fades in once it is well on the screen (data-in,
+     from the script), and back out if it scrolls back down. */
   .js .home .v4-story-body {
-    opacity: var(--sc, 1);
-    translate: 0 calc((1 - var(--sc, 1)) * 12px);
+    opacity: 0;
+    translate: 0 24px;
+    transition:
+      opacity 0.8s var(--ease-standard),
+      translate 0.8s var(--ease-emphasized);
+  }
+  .js .home .story[data-in] .v4-story-body {
+    opacity: 1;
+    translate: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js .home .v4-story-body {
+      translate: none;
+    }
   }
   .home .v4-story-body .host-photo {
     width: min(100%, 440px, calc((100svh - var(--pin-top) - 64px) * 944 / 1108));
