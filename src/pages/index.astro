@@ -345,22 +345,16 @@ const story = [
       cc: ease(clamp((pinned(closeHold) - 0.04) / 0.16)),
       // Then the footer fades in where it stands, at the foot of the screen.
       cf: ease(clamp((pinned(closeHold) - 0.26) / 0.18)),
-      // The story's heading lights as it comes up, done as the stage locks.
-      // On phones (no hold) it lights as it comes up. Elsewhere it pins
-      // top left and lights first; then the list and photo fade in under
-      // it (sc), and the steps follow.
-      ...(phone.matches
-        ? { ho: 1, hp: clamp((vh - storyEl.getBoundingClientRect().top) / (vh * 0.7)), sc: 1, so: 1 }
-        : {
-            ho: ease(clamp(pinned(storyEl) / 0.05)),
-            hp: clamp((pinned(storyEl) - 0.04) / 0.12),
-            sc: ease(clamp((pinned(storyEl) - 0.18) / 0.08)),
-            so: 1 - ease(clamp((pinned(storyEl) - 0.94) / 0.06)),
-          }),
+      // The story scrolls like any section (no hold): it fades up a touch
+      // as it comes up the screen, heading and all, and the heading lights
+      // word by word on the way.
+      hp: clamp((vh - storyEl.getBoundingClientRect().top) / (vh * 0.7)),
+      sc: phone.matches ? 1 : ease(clamp((vh * 0.95 - storyEl.getBoundingClientRect().top) / (vh * 0.4))),
+      so: 1,
       // Light to dark again as how it feels comes up the screen.
-      f2: ease(clamp((vh * 0.85 - ft) / (vh * 0.6))),
+      f2: ease(clamp((vh * 0.75 - ft) / (vh * 0.5))),
       // The story fades out just before, so it never shows in reverse.
-      sf: 1 - ease(clamp((vh * 1.15 - ft) / (vh * 0.3))),
+      sf: 1 - ease(clamp((vh * 0.82 - ft) / (vh * 0.25))),
       // The traits arrive one by one while how it feels holds.
       // First the heading, part by part (each appears, then lights), then
       // its note, then the traits.
@@ -471,7 +465,6 @@ const story = [
     storyEl.style.setProperty("--hp", cur.hp.toFixed(4));
     storyEl.style.setProperty("--sf", cur.sf.toFixed(4));
     storyEl.style.setProperty("--sc", cur.sc.toFixed(4));
-    storyEl.style.setProperty("--ho", cur.ho.toFixed(4));
     storyEl.style.setProperty("--so", (cur.so * cur.sf).toFixed(4));
 
     // Words fade out toward the top and bottom edges of the screen as they
@@ -487,9 +480,12 @@ const story = [
       part.style.setProperty("--q", cur[`fq${j}`].toFixed(4));
     });
 
-    // The story steps from slide to slide with the scroll.
+    // The story steps from slide to slide as it passes up the screen: from
+    // its top near the middle of the screen to just before it starts to fade out.
     const n = Number(getComputedStyle(storyEl).getPropertyValue("--n")) || 1;
-    const stepP = phone.matches ? 0 : clamp((pinned(storyEl) - 0.28) / 0.64);
+    const sr = storyEl.getBoundingClientRect();
+    const gap = feel.getBoundingClientRect().top - sr.top;
+    const stepP = phone.matches ? 0 : clamp((vh * 0.45 - sr.top) / Math.max(1, gap - vh * 0.4));
     storyEl.dataset.step = String(Math.min(n - 1, Math.floor(stepP * n)));
 
     if (moving) requestAnimationFrame(frameStep);
@@ -1217,40 +1213,34 @@ const story = [
     align-content: start;
     gap: clamp(36px, 6svh, 64px);
   }
-  /* The heading pinned at the top left, the list and photo under it,
-     fading in once it is lit (--sc). */
+  /* No hold: the heading, the list and the photo scroll in together,
+     fading up a touch as they arrive (--sc). */
   .home .v4-host .host-h {
     max-width: 21ch;
   }
   .home .v4-story-body {
     align-items: start;
   }
-  .home .v4-story-body :is(.step-list, .host-photo) {
+  .js .home .v4-story-body {
     opacity: var(--sc, 1);
     translate: 0 calc((1 - var(--sc, 1)) * 12px);
   }
   .home .v4-story-body .host-photo {
     width: min(100%, 440px, calc((100svh - var(--pin-top) - 64px) * 944 / 1108));
   }
-  /* Held on the whole screen, so the heading, the list and the photo sit
-     on its middle (the nav slides away while the page scrolls down). */
   .home .v4-host .story-stage > .wrap {
     opacity: var(--so, 1);
   }
-  .js .home .v4-host .host-h {
-    opacity: var(--ho, 1);
-  }
   .home .v4-host .story {
-    height: calc(var(--n) * 65svh + 200svh);
+    height: auto;
   }
   .home .v4-host .story-stage {
-    top: 0;
-    height: 100svh;
-    align-items: flex-start;
-    padding-top: var(--pin-top);
+    position: static;
+    height: auto;
+    padding-block: clamp(96px, 14svh, 160px) clamp(160px, 32svh, 300px);
   }
-  /* The heading lights word by word as it comes up (--hp, 0 to 1), done
-     as the stage locks, like the lines above it. */
+  /* The heading lights word by word as it comes up the screen (--hp,
+     0 to 1). */
   /* One sentence that flows, so the wider measure takes three lines. */
   .home .v4-host .host-h > span {
     display: inline;

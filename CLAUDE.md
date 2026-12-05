@@ -54,7 +54,7 @@ Only when Ryan says the site goes public:
   word with the scroll), with a stretch of scroll after each part where
   nothing changes, so every stop reads as a stop, and a light haptic
   tick as each part finishes (Android only; iOS has no web vibration).
-  The held headings, from these two lines down to how it feels, pin
+  The held headings (these two lines and how it feels) pin
   near the top left (`--pin-top`), not the middle, and never scroll up
   (Ryan, December 2026): nothing shows while a stage scrolls into
   place; each heading fades in where it rests once its stage has
@@ -67,13 +67,14 @@ Only when Ryan says the site goes public:
   tried on its last three parts was removed); it holds, then fades
   out. "This is a podcast built around
   what rarely makes the final edit." (the heading that replaced "The
-  best stories never make the bio.") fades in at the top left, in the
-  left column, flowing as one sentence on three lines (21ch), and
-  lights word by word first;
-  then the stepped list under it and the photo beside it fade in, and
-  the steps follow, on paper; the list keeps the height of its tallest state, so
-  nothing moves as its lines open. On phones it doesn't hold: each photo
-  sits on top of its item and the list simply scrolls. It fades out as
+  best stories never make the bio.") doesn't hold (Ryan, December 2026):
+  the heading, the stepped list and the photo scroll in together like
+  any section, fading up a touch as they arrive, the heading lighting
+  word by word on the way (one sentence on three lines, 21ch), and the
+  steps advance as the section passes up the screen, on paper; the list
+  keeps the height of its tallest state, so nothing moves as its lines
+  open. On phones each photo sits on top of its item and the list
+  simply scrolls. It fades out as
   the next section comes up, before the page turns dark into "It's smart,
   warm and a little offbeat." (H2), fading in at the top left: its three
   parts ("It's
