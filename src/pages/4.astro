@@ -158,13 +158,12 @@ const story = [
     <section class="host v4-host" aria-labelledby="host-h">
       <div class="story" id="story" data-step="0" style={`--n:${story.length}`}>
         <div class="story-stage">
-          <div class="wrap v4-story-in">
-            <h2 id="host-h" class="t-h2 host-h" aria-label="A podcast built around what rarely makes the final edit." style="--n:10">
-                <span aria-hidden="true">{["A", "podcast", "built", "around"].map((w, i) => <span class="w" style={`--i:${i}`}>{w}</span>)}</span>
-                <span aria-hidden="true">{["what", "rarely", "makes", "the", "final", "edit."].map((w, i) => <span class="w" style={`--i:${i + 4}`}>{w}</span>)}</span>
-              </h2>
-            <div class="host-grid v4-story-body">
+          <div class="wrap host-grid v4-story-body">
             <div class="v4-story-text">
+              <h2 id="host-h" class="t-h2 host-h" aria-label="This is a podcast built around what rarely makes the final edit." style="--n:12">
+                <span aria-hidden="true">{["This", "is", "a", "podcast", "built", "around"].map((w, i) => <span class="w" style={`--i:${i}`}>{w}</span>)}</span>
+                <span aria-hidden="true">{["what", "rarely", "makes", "the", "final", "edit."].map((w, i) => <span class="w" style={`--i:${i + 6}`}>{w}</span>)}</span>
+              </h2>
               <StepList items={story} />
               <ol class="v4-story-m">
                 {story.map((p) => (
@@ -180,7 +179,6 @@ const story = [
               <div class="story-imgs">
                 {story.map((p, k) => <img src={p.src} width="944" height="1108" alt={p.alt} loading="lazy" data-at={k} style={p.pos ? `object-position:${p.pos}` : undefined} />)}
               </div>
-            </div>
             </div>
           </div>
         </div>
@@ -342,7 +340,7 @@ const story = [
       cb: clamp((vh - close.getBoundingClientRect().top) / (vh * 1.6)),
       // The close's line lights while it holds in the middle, then the
       // button appears.
-      cq: clamp((vh * 0.92 - closeHold.getBoundingClientRect().top) / (vh * 0.88)),
+      cq: clamp((vh * 0.6 - closeHold.getBoundingClientRect().top) / (vh * 0.6)),
       cc: ease(clamp((pinned(closeHold) - 0.04) / 0.16)),
       // Then the footer fades in where it stands, at the foot of the screen.
       cf: ease(clamp((pinned(closeHold) - 0.26) / 0.18)),
@@ -1209,23 +1207,22 @@ const story = [
   .home .v4-story-text {
     display: grid;
     align-content: start;
+    gap: clamp(36px, 6svh, 64px);
   }
   /* The heading pinned at the top left, the list and photo under it,
      fading in once it is lit (--sc). */
-  .home .v4-story-in {
-    display: grid;
-    gap: clamp(36px, 6svh, 64px);
-  }
   .home .v4-host .host-h {
-    max-width: 24ch;
+    max-width: 16ch;
   }
   .home .v4-story-body {
     align-items: start;
+  }
+  .home .v4-story-body :is(.step-list, .host-photo) {
     opacity: var(--sc, 1);
     translate: 0 calc((1 - var(--sc, 1)) * 12px);
   }
   .home .v4-story-body .host-photo {
-    width: min(100%, 440px, calc((100svh - var(--pin-top) - 260px) * 944 / 1108));
+    width: min(100%, 440px, calc((100svh - var(--pin-top) - 64px) * 944 / 1108));
   }
   /* Held on the whole screen, so the heading, the list and the photo sit
      on its middle (the nav slides away while the page scrolls down). */

@@ -74,11 +74,12 @@ Only when Ryan says the site goes public:
   paper: "This show is about everything else:", "the detours,", "the
   half-formed ideas,", "the quiet obsessions." (in ink: the Mustard
   tried on its last three parts was removed); it holds, then fades
-  out. "A podcast built around
+  out. "This is a podcast built around
   what rarely makes the final edit." (the heading that replaced "The
-  best stories never make the bio.") fades in at the top left and lights
-  word by word first; then the stepped list and photos fade in under
-  it, and the steps follow, on paper; the list keeps the height of its tallest state, so
+  best stories never make the bio.") fades in at the top left, in the
+  left column at its old width (16ch), and lights word by word first;
+  then the stepped list under it and the photo beside it fade in, and
+  the steps follow, on paper; the list keeps the height of its tallest state, so
   nothing moves as its lines open. On phones it doesn't hold: each photo
   sits on top of its item and the list simply scrolls. It fades out as
   the next section comes up, before the page turns dark into "It's smart,
@@ -92,8 +93,8 @@ Only when Ryan says the site goes public:
   comes up behind the dark ground on a long linear fade, masked by a
   radial fade with a linear fade over its top, so it melts into the dark
   at every edge and its top edge never shows, then "Everyone
-  has an unexpected detail. What's yours?" (H1) lights word by word as
-  it scrolls up; once it locks in the middle the button fades in, then
+  has an unexpected detail. What's yours?" (H1) starts lighting word by word once it is
+  well up the screen, finishing as it locks; once it locks in the middle the button fades in, then
   the footer fades in where it stands at the foot of the screen (it
   doesn't slide up).
   The footer, on phones: the logo with the Instagram icon at its right,
