@@ -1,18 +1,23 @@
 ---
 /*
-  The home page after the client's December 2026 notes, kept for review
-  as /1 (a dark hero with no photo) and /2 (a white hero). Same order as
-  the home page:
+  The home page (December 2026, after the client's notes), drawn at /
+  with the dark hero and kept at /2 with a white one for reference
+  (noindex). In order:
 
-  1. The hero: the line row higher and a touch heavier, rising, then one
-     line falling, then the i's dot dropping into its seat; the logo large
-     bottom right, "First episode coming soon" bottom left. No headline
-     and no nav logo.
-  2. One held statement, its two sentences lighting part by part.
-  3. Marcy and the stories (the stepped list and four photos) on paper.
-  4. How it feels: the heading and the four traits' titles alone.
-  5. The close over the road at dusk, the footer's logo larger, on the
-     right.
+  1. The hero: the line row rising, then one line falling, then the i's
+     dot dropping into its seat; the logo large bottom right, "First
+     episode coming soon" bottom left. No headline and no nav logo.
+  2. The statement, scrolling like any section, its words lighting in
+     reading order; it fades away before the page turns light.
+  3. Marcy and the stories on paper: the stepped list with clickable
+     titles and a rule that fills as the steps run, every title passed
+     staying in full ink.
+  4. How it feels: the heading lights as it rises, the stage holds while
+     the four traits' titles arrive in place, then it scrolls away.
+  5. The close over the road at dusk, coming up sooner; the footer's logo
+     larger, on the right.
+
+  The screen's top and bottom 15% fade into the ground throughout.
 */
 import StepList from "./StepList.astro";
 import Feel from "./Feel.astro";
@@ -21,12 +26,10 @@ import Layout from "../layouts/Layout.astro";
 interface Props {
   /** The hero's ground: "light" (paper) or "dark" (charcoal, no photo). */
   hero?: "light" | "dark";
-  /** Show both ideas for the stories, for review: the rows that simply
-      scroll, then the stepped list made clearer (clickable titles, a
-      progress rule, a shorter hold). */
-  storyIdeas?: boolean;
+  /** Keep the page out of search (the review copy at /2). */
+  noindex?: boolean;
 }
-const { hero = "dark", storyIdeas = false } = Astro.props;
+const { hero = "dark", noindex = false } = Astro.props;
 import Logo from "./Logo.astro";
 import SiteFooter from "./SiteFooter.astro";
 import "../styles/wordmark.css";
@@ -89,9 +92,13 @@ const story = [
 <Layout
   title="unexpected detail, a podcast hosted by Marcy"
   description="A podcast built around what rarely makes the final edit. Hosted by Marcy. First episode December 2026."
-  noindex
+  noindex={noindex}
 >
-  <main id="main" class:list={["site home v4 hn", `hn-${hero}`, { "hn-ideas": storyIdeas }]} data-hero={hero}>
+  <main id="main" class:list={["site home v4 hn", `hn-${hero}`, "hn-ideas"]} data-hero={hero}>
+    <!-- The screen's top and bottom edges: a short fade into the ground, so
+         every section fades in and out as it crosses them. -->
+    <div class="hn-edge hn-edge-top" aria-hidden="true"></div>
+    <div class="hn-edge hn-edge-bot" aria-hidden="true"></div>
     <!-- 1. Opening: the line, then the headline; as the page scrolls away,
          "flips" turns over, and the page turns light with it -->
     <section class:list={["hero", { "on-dark": hero === "dark" }]} id="hero" data-tone={hero === "dark" ? "dark" : undefined} aria-labelledby="hero-h">
@@ -136,34 +143,9 @@ const story = [
       </div>
     </section>
 
-    {
-      storyIdeas && (
-        <section class="hn-rows" aria-labelledby="rows-h">
-          <!-- Idea A: the stories as rows that simply scroll, nothing held
-               or hidden. Each photo settles from a touch of zoom as it
-               comes up. -->
-          <div class="wrap">
-            <h2 id="rows-h" class="t-h3 hn-rows-h">This is a podcast built around what rarely makes the final edit.</h2>
-            <ol class="hn-rows-list">
-              {story.map((p) => (
-                <li class="hn-row">
-                  <div class="hn-row-photo">
-                    <img src={p.src} width="944" height="1108" alt={p.alt} loading="lazy" style={p.pos ? `object-position:${p.pos}` : undefined} />
-                  </div>
-                  <div class="hn-row-text">
-                    <h3 class="t-h4">{p.h}</h3>
-                    <p class="t-l">{p.b}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-      )
-    }
-
-    <!-- 3. Marcy and the stories, on paper (on /1, Idea B: the stepped list
-         with clickable titles, a progress rule and a shorter hold) -->
+    <!-- 3. Marcy and the stories, on paper: the stepped list, its titles
+         clickable, a rule beside it filling as the steps run, and every
+         title passed staying in full ink with the rule -->
     <section class="host v4-host" aria-labelledby="host-h">
       <div class="story" id="story" data-step="0" style={`--n:${story.length}`}>
         <div class="story-stage">
@@ -173,7 +155,7 @@ const story = [
                 <span aria-hidden="true">{["This", "is", "a", "podcast", "built", "around"].map((w, i) => <span class="w" style={`--i:${i}`}>{w}</span>)}</span>
                 <span aria-hidden="true">{["what", "rarely", "makes", "the", "final", "edit."].map((w, i) => <span class="w" style={`--i:${i + 6}`}>{w}</span>)}</span>
               </h2>
-              <StepList items={story} size="h4" buttons={storyIdeas} />
+              <StepList items={story} size="h4" buttons />
               <ol class="v4-story-m">
                 {story.map((p) => (
                   <li>
@@ -269,17 +251,22 @@ const story = [
       // "flips" turns over in the first 40% of a screen of scroll.
       fp: ease(clamp(scrollY / (vh * 0.4))),
       // The statement lights word by word from when its top is near the
-      // foot of the screen until its foot is a little above the middle.
+      // foot of the screen until its foot is about two thirds of the way
+      // down; then it fades away (stf) as it goes on up, and only then
+      // does the page turn light (ci), so its words never turn dark (on
+      // the white hero the page is light already).
       ...(() => {
         const r = statement.getBoundingClientRect();
-        const sb = seq.getBoundingClientRect().bottom;
         return {
-          sq: clamp((vh * 0.85 - r.top) / (r.height + vh * 0.4)),
-          // Then the page turns light in the room under it, before the
-          // story comes up (on the white hero it is light already).
-          ci: lightHero ? 1 : ease(clamp((vh * 0.85 - sb) / (vh * 0.3))),
+          sq: clamp((vh * 0.85 - r.top) / (r.height + vh * 0.2)),
+          stf: 1 - ease(clamp((vh * 0.6 - r.bottom) / (vh * 0.2))),
+          ci: lightHero ? 1 : ease(clamp((vh * 0.45 - r.bottom) / (vh * 0.2))),
         };
       })(),
+      // The edge fades come in once the page is under way (none over the
+      // hero at rest); the bottom one goes as the close's footer arrives.
+      et: clamp(scrollY / (vh * 0.3)),
+      eb: clamp(scrollY / (vh * 0.3)),
       // The beach comes up behind the close, on a long linear fade from
       // the moment the close starts up the screen.
       cb: clamp((vh - close.getBoundingClientRect().top) / (vh * 1.6)),
@@ -342,18 +329,6 @@ const story = [
       else scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
     });
   });
-  // Idea A's photos settle from a touch of zoom as each comes up.
-  const rowIo = new IntersectionObserver(
-    (entries) =>
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.classList.add("is-in");
-          rowIo.unobserve(e.target);
-        }
-      }),
-    { rootMargin: "0px 0px -15% 0px" },
-  );
-  document.querySelectorAll(".hn-row").forEach((el) => rowIo.observe(el));
 
   let running = false;
   // A light tick as each part of the two lines finishes lighting, on
@@ -385,7 +360,10 @@ const story = [
     root.style.setProperty("--flip", (cur.ci * (1 - cur.f2)).toFixed(4));
     hero.style.setProperty("--fp", cur.fp.toFixed(4));
 
+    root.style.setProperty("--et", cur.et.toFixed(4));
+    root.style.setProperty("--eb", (cur.eb * (1 - cur.cf)).toFixed(4));
     statement.style.setProperty("--q", cur.sq.toFixed(4));
+    statement.style.setProperty("--so", cur.stf.toFixed(4));
     close.style.setProperty("--cb", cur.cb.toFixed(4));
     close.style.setProperty("--cq", cur.cq.toFixed(4));
     close.style.setProperty("--cc", cur.cc.toFixed(4));
@@ -1463,10 +1441,13 @@ const story = [
      from the scroll). */
   .home .hn-seq {
     height: auto;
-    padding-block: 30svh 75svh;
+    padding-block: 30svh 35svh;
   }
   .home .hn-statement {
     --q: 0;
+  }
+  .js .home .hn-statement {
+    opacity: var(--so, 1);
   }
   .home .hn-statement .w {
     --l: clamp(0, (var(--q) * (var(--n) + 2) - var(--i)) / 2, 1);
@@ -1503,72 +1484,45 @@ const story = [
     opacity: var(--so, 1);
   }
 
-  /* ---------- the stories, two ideas (on /1, for review) ---------- */
-  /* Idea A: rows that simply scroll. The heading, then each story as a
-     row, the photo on the left and its title and line beside it. */
-  .home .hn-rows {
-    padding-block: clamp(24px, 6svh, 64px) clamp(120px, 18svh, 200px);
+  /* The edges: 15% of the screen at the top and the bottom fades into
+     the ground, under the nav and the menu. */
+  .hn-edge {
+    position: fixed;
+    left: 0;
+    right: 0;
+    height: 15svh;
+    z-index: 10;
+    pointer-events: none;
   }
-  .home .hn-rows-h {
-    max-width: 21ch;
-    margin-bottom: clamp(56px, 10svh, 112px);
+  .hn-edge-top {
+    top: 0;
+    background: linear-gradient(to bottom, var(--bg), transparent);
+    opacity: var(--et, 0);
   }
-  .home .hn-rows-list {
-    display: grid;
-    gap: clamp(80px, 14svh, 160px);
+  .hn-edge-bot {
+    bottom: 0;
+    background: linear-gradient(to top, var(--bg), transparent);
+    opacity: var(--eb, 0);
   }
-  .home .hn-row {
-    --photo-w: min(440px, 40vw);
-    display: grid;
-    grid-template-columns: var(--photo-w) minmax(0, 1fr);
-    column-gap: clamp(56px, 8vw, 128px);
-    align-items: center;
-  }
-  .home .hn-row-photo {
-    overflow: hidden;
-    border-radius: 4px;
-  }
-  .home .hn-row-photo img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 944 / 1108;
-    object-fit: cover;
-  }
-  .js .home .hn-row-photo img {
-    scale: 1.03;
-    transition: scale 1.4s var(--ease-emphasized);
-  }
-  .js .home .hn-row.is-in .hn-row-photo img {
-    scale: none;
-  }
-  .home .hn-row-text p {
-    max-width: 36ch;
-    margin-top: 14px;
-    color: color-mix(in srgb, var(--fg) 78%, transparent);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .js .home .hn-row-photo img {
-      scale: none;
-      transition: none;
-    }
-  }
-  @media (max-width: 820px) {
-    .home .hn-row {
-      grid-template-columns: 1fr;
-      row-gap: 18px;
-    }
-    .home .hn-row-photo img {
-      aspect-ratio: 4 / 3;
-    }
-    .home .hn-rows-list {
-      gap: 56px;
-    }
+  :root:not(.js) .hn-edge {
+    display: none;
   }
 
-  /* Idea B: the stepped list made clearer. Its titles are buttons that
+  /* The close comes up sooner: a short stretch of the photo alone, then
+     the line's hold. */
+  .home.hn .v4-close-hold {
+    margin-top: 15svh;
+  }
+
+  /* The stepped list: its titles are buttons that
      step to their story, a rule beside the list fills as the steps run
-     (--sp), and the hold is shorter. */
+     (--sp), every title passed stays in full ink with it, and the hold
+     is short. */
+  .home.hn-ideas [data-step="1"] .step-item[data-at="0"] .step-h,
+  .home.hn-ideas [data-step="2"] .step-item:is([data-at="0"], [data-at="1"]) .step-h,
+  .home.hn-ideas [data-step="3"] .step-item:is([data-at="0"], [data-at="1"], [data-at="2"]) .step-h {
+    color: var(--fg);
+  }
   .home.hn-ideas .v4-story-run {
     height: calc(var(--n) * 35svh + 20svh);
   }

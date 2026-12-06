@@ -9,10 +9,10 @@
   screen. Used by the home page, /1 and /2; it runs its own scroll script.
 
   short: the heading and the traits' titles alone, with no note and no
-  descriptions (the client’s notes, December 2026; /1 and /2). It
-  scrolls like any section, with no hold: the heading lights word by word
-  in reading order as it comes up the screen, and the traits arrive as
-  they do.
+  descriptions (the client’s notes, December 2026; / and /2). Its
+  heading lights word by word in reading order as it scrolls up, finishing
+  as the stage locks; the stage holds while the traits arrive in place,
+  then it scrolls away. On phones there is no hold.
 */
 const { short = false } = Astro.props as { short?: boolean };
 const feelParts = ["It’s smart,", "warm", "and a little offbeat."];
@@ -92,6 +92,23 @@ const traits = [
     // a quarter of the way up the screen (the page has turned dark by then)
     // until its foot is a little above the middle; each trait arrives as
     // it comes up the screen.
+    // short, on a wider screen: the section scrolls up with its heading
+    // lighting word by word, finishing as the stage locks (the page has
+    // turned dark by the time it starts); it holds while the traits
+    // arrive in place one by one; then it all scrolls away together.
+    if (short && !phone.matches) {
+      const top = feel.getBoundingClientRect().top;
+      const g = clamp((vh * 0.3 - top) / (vh * 0.3)) * (words + 2);
+      const tp = pinned();
+      return {
+        fo: 1,
+        fx: 1,
+        fn: 1,
+        tp: clamp((tp - 0.05) / 0.65),
+        ...Object.fromEntries(feelParts.flatMap((_, j) => [[`fs${j}`, 1], [`fq${j}`, clamp((g - partStart[j]) / (partN[j] + 2))]])),
+        ...Object.fromEntries(traitEls.map((_, i) => [`tm${i}`, 0])),
+      };
+    }
     if (short) {
       const r = feelHead.getBoundingClientRect();
       const g = clamp((vh * 0.75 - r.top) / (r.height + vh * 0.35)) * (words + 2);
@@ -285,30 +302,38 @@ const traits = [
   .site .v4-trait p {
     color: var(--muted);
   }
-  /* short: the titles alone, one per ruled row, and no hold: the
-     section scrolls like any other, each trait arriving as it comes up
-     the screen (--tm). */
+  /* short: the titles alone, one per ruled row. On a wider screen the
+     stage holds for a shorter run while the traits arrive in place; on
+     phones there is no hold: the section scrolls like any other, each
+     trait arriving as it comes up the screen (--tm). */
   .site .v4-feel--short .v4-trait {
-    --t: var(--tm, 0);
     grid-template-columns: 1fr;
   }
   .site .v4-feel.v4-feel--short {
-    height: auto;
-    padding-block: 50svh 30svh;
+    height: 240svh;
   }
-  .site .v4-feel--short .v4-feel-stage {
-    position: static;
-    height: auto;
-    display: block;
-  }
-  .js .site .v4-feel--short .v4-feel-hold {
-    height: auto;
-  }
-  .js .site .v4-feel--short .v4-feel-head {
-    position: static;
-  }
-  .site .v4-feel--short .v4-traits::after {
-    scale: 1 1;
+  @media (max-width: 820px) {
+    .site .v4-feel--short .v4-trait {
+      --t: var(--tm, 0);
+    }
+    .site .v4-feel.v4-feel--short {
+      height: auto;
+      padding-block: 50svh 30svh;
+    }
+    .site .v4-feel--short .v4-feel-stage {
+      position: static;
+      height: auto;
+      display: block;
+    }
+    .js .site .v4-feel--short .v4-feel-hold {
+      height: auto;
+    }
+    .js .site .v4-feel--short .v4-feel-head {
+      position: static;
+    }
+    .site .v4-feel--short .v4-traits::after {
+      scale: 1 1;
+    }
   }
   :root:not(.js) .site .v4-feel {
     --tp: 1;
