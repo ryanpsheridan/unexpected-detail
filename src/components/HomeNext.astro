@@ -142,12 +142,12 @@ const story = [
                 <span aria-hidden="true">{["This", "is", "a", "podcast", "built", "around"].map((w, i) => <span class="w" style={`--i:${i}`}>{w}</span>)}</span>
                 <span aria-hidden="true">{["what", "rarely", "makes", "the", "final", "edit."].map((w, i) => <span class="w" style={`--i:${i + 6}`}>{w}</span>)}</span>
               </h2>
-              <StepList items={story} size="h5" />
+              <StepList items={story} size="h4" />
               <ol class="v4-story-m">
                 {story.map((p) => (
                   <li>
                     <img src={p.src} width="944" height="1108" alt={p.alt} loading="lazy" style={p.pos ? `object-position:${p.pos}` : undefined} />
-                    <h3 class="t-h5">{p.h}</h3>
+                    <h3 class="t-h4">{p.h}</h3>
                     <p class="t-m">{p.b}</p>
                   </li>
                 ))}
@@ -1421,6 +1421,22 @@ const story = [
   }
   .home .hn-sent + .hn-sent {
     margin-top: 0.7em;
+  }
+
+  /* The stories: the photo on the left, the heading and list on the
+     right. */
+  .home.hn .v4-story-body {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+  .home.hn .v4-story-body .host-photo {
+    order: -1;
+    justify-self: start;
+  }
+
+  /* The story fades out as how it feels comes up (--so), before the
+     page turns dark (its data-in fade would otherwise hold it at 1). */
+  .js .home.hn .story[data-in] .v4-story-body {
+    opacity: var(--so, 1);
   }
 
   /* The close's footer: the logo larger, on the right. */

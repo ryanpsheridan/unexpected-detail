@@ -108,8 +108,13 @@ Only when Ryan says the site goes public:
   (no hold, not split into parts; Ryan, December 2026), its words
   lighting in reading order as it comes up the screen; on `/1` the page
   turns light in the room under it, once it has scrolled off; the stories
-  with `story-onset.webp` in place of the couch photo; how it feels with
-  the heading and the traits' titles only (`<Feel short />`); the close
+  with `story-onset.webp` in place of the couch photo, the photo on the
+  left and the copy on the right, the list's headings at H4 (Ryan,
+  December 2026), fading out as how it feels comes up; how it feels with
+  the heading and the traits' titles only (`<Feel short />`), scrolling
+  like any section like the statement (no hold, no parts): the heading
+  lights word by word in reading order once the page has turned dark,
+  and the traits arrive as they come up the screen; the close
   over the road at dusk, its footer logo larger and on the right. They
   replaced the earlier home page (round one, `HomePage.astro`) at `/2`,
   which was removed (Ryan, December 2026).

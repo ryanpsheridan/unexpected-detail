@@ -9,7 +9,10 @@
   screen. Used by the home page, /1 and /2; it runs its own scroll script.
 
   short: the heading and the traits' titles alone, with no note and no
-  descriptions (the client’s notes, December 2026; /1 and /2).
+  descriptions (the client’s notes, December 2026; /1 and /2). It
+  scrolls like any section, with no hold: the heading lights word by word
+  in reading order as it comes up the screen, and the traits arrive as
+  they do.
 */
 const { short = false } = Astro.props as { short?: boolean };
 const feelParts = ["It’s smart,", "warm", "and a little offbeat."];
@@ -68,6 +71,11 @@ const traits = [
   const feelHead = document.getElementById("v4-feel-head")!;
   const traitEls = [...feel.querySelectorAll<HTMLElement>(".v4-trait")];
   const phone = matchMedia("(max-width: 820px)");
+  const short = feel.classList.contains("v4-feel--short");
+  // short: where each heading part's words start, in reading order.
+  const partN = feelParts.map((p) => Number(p.style.getPropertyValue("--n")) || 1);
+  const partStart = partN.map((_, j) => partN.slice(0, j).reduce((a, b) => a + b, 0));
+  const words = partN.reduce((a, b) => a + b, 0);
 
   // The held section's progress: 0 as it starts to hold, 1 as it lets go.
   const pinned = () => {
@@ -80,6 +88,22 @@ const traits = [
   // then its note (n), then the traits (tp, or tm each on phones).
   const targets = (): Record<string, number> => {
     const vh = innerHeight;
+    // short: no hold. The heading lights word by word from when its top is
+    // a quarter of the way up the screen (the page has turned dark by then)
+    // until its foot is a little above the middle; each trait arrives as
+    // it comes up the screen.
+    if (short) {
+      const r = feelHead.getBoundingClientRect();
+      const g = clamp((vh * 0.75 - r.top) / (r.height + vh * 0.35)) * (words + 2);
+      return {
+        fo: 1,
+        fx: 1,
+        fn: 1,
+        tp: 0,
+        ...Object.fromEntries(feelParts.flatMap((_, j) => [[`fs${j}`, 1], [`fq${j}`, clamp((g - partStart[j]) / (partN[j] + 2))]])),
+        ...Object.fromEntries(traitEls.map((t, i) => [`tm${i}`, clamp((vh * 0.8 - t.getBoundingClientRect().top) / (vh * 0.3))])),
+      };
+    }
     // Phones: the heading's own hold drives it, and each trait arrives by
     // where it is on the screen.
     if (phone.matches) {
@@ -261,9 +285,30 @@ const traits = [
   .site .v4-trait p {
     color: var(--muted);
   }
-  /* short: the titles alone, one per ruled row. */
+  /* short: the titles alone, one per ruled row, and no hold: the
+     section scrolls like any other, each trait arriving as it comes up
+     the screen (--tm). */
   .site .v4-feel--short .v4-trait {
+    --t: var(--tm, 0);
     grid-template-columns: 1fr;
+  }
+  .site .v4-feel.v4-feel--short {
+    height: auto;
+    padding-block: 50svh 30svh;
+  }
+  .site .v4-feel--short .v4-feel-stage {
+    position: static;
+    height: auto;
+    display: block;
+  }
+  .js .site .v4-feel--short .v4-feel-hold {
+    height: auto;
+  }
+  .js .site .v4-feel--short .v4-feel-head {
+    position: static;
+  }
+  .site .v4-feel--short .v4-traits::after {
+    scale: 1 1;
   }
   :root:not(.js) .site .v4-feel {
     --tp: 1;
