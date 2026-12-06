@@ -96,10 +96,10 @@ Only when Ryan says the site goes public:
   The footer, on phones: the logo with the Instagram icon at its right,
   level with its foot, then the credit and where to listen close under
   them (every page).
-- `/2` and `/3`: the home page after the client's notes (December 2026),
-  both drawn by `HomeNext.astro`, kept for review (noindex). `/2` has a
-  white hero (the page stays light until how it feels); `/3` a dark hero
-  with no photo. Both: no headline and no nav logo; the line row higher
+- `/1` and `/2`: the home page after the client's notes (December 2026),
+  both drawn by `HomeNext.astro`, kept for review (noindex). `/1` has a
+  dark hero with no photo; `/2` a white hero (the page stays light until
+  how it feels). Both: no headline and no nav logo; the line row higher
   and heavier (1.6px), rising, then one line tipping over, then the i's
   dot dropping into its seat (`<Logo drop />` draws the dot as its own
   piece); the logo larger bottom right. Then one held statement ("We know
