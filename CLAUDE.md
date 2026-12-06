@@ -77,8 +77,9 @@ Only when Ryan says the site goes public:
   - The close over the road at dusk, coming up sooner: "Everyone has a
     story. What's yours?" lights word by word, then the button, then the
     footer, whose logo is larger and on the right.
-  - The screen's top and bottom 15% fade into the ground throughout (none
-    over the hero at rest, and the bottom one goes as the footer arrives).
+  - The statement, how it feels and the close each fade in from nothing
+    as they come up the screen (the story has its own fade in). No
+    fades over the screen's edges (tried and dropped, December 2026).
   Every stepped list keeps the height of its tallest state
   (`StepList.astro` sets it), so nothing around it moves as lines open.
 - `/contact`: the contact form (a prototype until a form service is chosen).

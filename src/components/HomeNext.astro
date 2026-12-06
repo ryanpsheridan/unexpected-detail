@@ -97,8 +97,6 @@ const story = [
   <main id="main" class:list={["site home v4 hn", `hn-${hero}`, "hn-ideas"]} data-hero={hero}>
     <!-- The screen's top and bottom edges: a short fade into the ground, so
          every section fades in and out as it crosses them. -->
-    <div class="hn-edge hn-edge-top" aria-hidden="true"></div>
-    <div class="hn-edge hn-edge-bot" aria-hidden="true"></div>
     <!-- 1. Opening: the line, then the headline; as the page scrolls away,
          "flips" turns over, and the page turns light with it -->
     <section class:list={["hero", { "on-dark": hero === "dark" }]} id="hero" data-tone={hero === "dark" ? "dark" : undefined} aria-labelledby="hero-h">
@@ -263,10 +261,11 @@ const story = [
           ci: lightHero ? 1 : ease(clamp((vh * 0.45 - r.bottom) / (vh * 0.2))),
         };
       })(),
-      // The edge fades come in once the page is under way (none over the
-      // hero at rest); the bottom one goes as the close's footer arrives.
-      et: clamp(scrollY / (vh * 0.3)),
-      eb: clamp(scrollY / (vh * 0.3)),
+      // Each section's content fades in from nothing as it comes up the
+      // screen (the story has its own fade in, data-in).
+      fis: ease(clamp((vh * 0.95 - statement.getBoundingClientRect().top) / (vh * 0.35))),
+      fif: ease(clamp((vh * 0.95 - ft) / (vh * 0.35))),
+      fic: ease(clamp((vh * 0.95 - closeHold.getBoundingClientRect().top) / (vh * 0.35))),
       // The beach comes up behind the close, on a long linear fade from
       // the moment the close starts up the screen.
       cb: clamp((vh - close.getBoundingClientRect().top) / (vh * 1.6)),
@@ -360,10 +359,10 @@ const story = [
     root.style.setProperty("--flip", (cur.ci * (1 - cur.f2)).toFixed(4));
     hero.style.setProperty("--fp", cur.fp.toFixed(4));
 
-    root.style.setProperty("--et", cur.et.toFixed(4));
-    root.style.setProperty("--eb", (cur.eb * (1 - cur.cf)).toFixed(4));
     statement.style.setProperty("--q", cur.sq.toFixed(4));
-    statement.style.setProperty("--so", cur.stf.toFixed(4));
+    statement.style.setProperty("--so", (cur.stf * cur.fis).toFixed(4));
+    feel.style.setProperty("--fi", cur.fif.toFixed(4));
+    close.style.setProperty("--fi", cur.fic.toFixed(4));
     close.style.setProperty("--cb", cur.cb.toFixed(4));
     close.style.setProperty("--cq", cur.cq.toFixed(4));
     close.style.setProperty("--cc", cur.cc.toFixed(4));
@@ -1452,7 +1451,7 @@ const story = [
      from the scroll). */
   .home .hn-seq {
     height: auto;
-    padding-block: 30svh 35svh;
+    padding-block: 42svh 48svh;
   }
   .home .hn-statement {
     --q: 0;
@@ -1495,28 +1494,11 @@ const story = [
     opacity: var(--so, 1);
   }
 
-  /* The edges: 15% of the screen at the top and the bottom fades into
-     the ground, under the nav and the menu. */
-  .hn-edge {
-    position: fixed;
-    left: 0;
-    right: 0;
-    height: 15svh;
-    z-index: 10;
-    pointer-events: none;
-  }
-  .hn-edge-top {
-    top: 0;
-    background: linear-gradient(to bottom, var(--bg), transparent);
-    opacity: var(--et, 0);
-  }
-  .hn-edge-bot {
-    bottom: 0;
-    background: linear-gradient(to top, var(--bg), transparent);
-    opacity: var(--eb, 0);
-  }
-  :root:not(.js) .hn-edge {
-    display: none;
+  /* How it feels and the close fade in from nothing as they come up
+     (--fi, from the script). */
+  .js .home.hn .v4-feel-stage,
+  .js .home.hn .v4-close-stage {
+    opacity: var(--fi, 0);
   }
 
   /* The close comes up sooner: a short stretch of the photo alone, then
