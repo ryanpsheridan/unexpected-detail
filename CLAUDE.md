@@ -96,18 +96,9 @@ Only when Ryan says the site goes public:
   The footer, on phones: the logo with the Instagram icon at its right,
   level with its foot, then the credit and where to listen close under
   them (every page).
-- `/2`: the earlier home page (round one of the site design), drawn by
-  `HomePage.astro` with `flip="frame"`, kept for review (noindex). Its
-  "The best stories never make the bio." sits in the held stage above
-  the list, so it stays on screen until the last story has passed (on
-  phones: the heading, then the photo, then the list). The old `/2` (no
-  color turn) and `/3` (copy-first rewrite) were deleted (December 2026). Its how it feels is the
-  home page's (`Feel.astro`, shared by both pages, Ryan, December 2026).
-  Every stepped list keeps the height of its tallest state
-  (`StepList.astro` sets it), so nothing around it moves as lines open.
-- `/5` and `/6`: the home page after the client's notes (December 2026),
-  both drawn by `HomeNext.astro`, kept for review (noindex). `/5` has a
-  white hero (the page stays light until how it feels); `/6` a dark hero
+- `/2` and `/3`: the home page after the client's notes (December 2026),
+  both drawn by `HomeNext.astro`, kept for review (noindex). `/2` has a
+  white hero (the page stays light until how it feels); `/3` a dark hero
   with no photo. Both: no headline and no nav logo; the line row higher
   and heavier (1.6px), rising, then one line tipping over, then the i's
   dot dropping into its seat (`<Logo drop />` draws the dot as its own
@@ -116,7 +107,11 @@ Only when Ryan says the site goes public:
   show is about everything else: ..."), lit part by part; the stories
   with `story-onset.webp` in place of the couch photo; how it feels with
   the heading and the traits' titles only (`<Feel short />`); the close
-  over the road at dusk, its footer logo larger and on the right.
+  over the road at dusk, its footer logo larger and on the right. They
+  replaced the earlier home page (round one, `HomePage.astro`) at `/2`,
+  which was removed (Ryan, December 2026).
+  Every stepped list keeps the height of its tallest state
+  (`StepList.astro` sets it), so nothing around it moves as lines open.
 - `/contact`: the contact form (a prototype until a form service is chosen).
 - `/episodes`: the episode list (placeholders), hidden from the nav until
   there are episodes, and `noindex`.
@@ -222,10 +217,6 @@ From Ryan, and the November 2026 review with Marcy:
   host panel. Since December 2026 (shipped): the hero holds
   still on its own dark ground (`on-dark`), its photo melting into the
   dark, and only "flips" turns over in the first 40% of a screen of
-  scroll. Two versions of where the page turns light, both from
-  `src/components/HomePage.astro`: `/` (`flip="frame"`) keeps "A podcast
-  built around..." dark while its words light up, and turns the page
-  light as its rule draws across; `/2` (`flip="after"`, noindex) has no
-  turn at all, the paper simply starting below the hero.
+  scroll.
 - Listener-facing pages leave out the conversation rhythm (the five beats),
   which stays internal, and the old mission line.
