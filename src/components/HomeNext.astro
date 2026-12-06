@@ -258,7 +258,9 @@ const story = [
         return {
           sq: clamp((vh * 0.85 - r.top) / (r.height + vh * 0.2)),
           stf: 1 - ease(clamp((vh * 0.6 - r.bottom) / (vh * 0.2))),
-          ci: lightHero ? 1 : ease(clamp((vh * 0.45 - r.bottom) / (vh * 0.2))),
+          // The turn runs over most of a screen of scroll, so it reads as a
+          // slow dusk-to-day change, not a cut.
+          ci: lightHero ? 1 : ease(clamp((vh * 0.45 - r.bottom) / (vh * 0.7))),
         };
       })(),
       // Each section's content fades in from nothing as it comes up the
@@ -372,7 +374,10 @@ const story = [
     storyEl.style.setProperty("--sf", cur.sf.toFixed(4));
     // The story fades in as a whole once its top is well up the screen.
     storyEl.toggleAttribute("data-in", (storyEl.firstElementChild as HTMLElement).getBoundingClientRect().top < innerHeight * 0.75);
-    storyEl.style.setProperty("--so", (cur.so * cur.sf).toFixed(4));
+    // It fades in over the last stretch of the turn to light, so its ink
+    // never shows washed out on a half-turned ground.
+    const si = lightHero ? 1 : clamp((cur.ci - 0.55) / 0.45);
+    storyEl.style.setProperty("--so", (cur.so * cur.sf * si).toFixed(4));
 
     // The story steps from slide to slide while it holds in the middle.
     const n = Number(getComputedStyle(storyEl).getPropertyValue("--n")) || 1;
