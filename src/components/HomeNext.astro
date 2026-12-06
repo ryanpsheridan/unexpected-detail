@@ -1246,8 +1246,10 @@ const story = [
   .home .v4-close-bg {
     position: sticky;
     top: 0;
-    height: 100svh;
-    margin-bottom: -100svh;
+    /* The tallest the screen gets (a phone's toolbar collapsed), so the
+       photo's foot never shows above the screen's. */
+    height: 100lvh;
+    margin-bottom: -100lvh;
     z-index: -1;
     opacity: calc(var(--cb) * 0.3);
     pointer-events: none;
@@ -1258,7 +1260,8 @@ const story = [
     object-fit: cover;
     filter: grayscale(0.6);
     /* A radial fade: the photo is strongest in the middle, behind the
-       line, and melts into the dark toward every edge. */
+       line, and melts into the dark toward every edge; the linear fade
+       takes its top and its foot all the way out. */
     mask-image:
       radial-gradient(
         ellipse 72% 68% at 50% 50%,
@@ -1268,7 +1271,15 @@ const story = [
         rgb(0 0 0 / 0.15) 85%,
         rgb(0 0 0 / 0) 100%
       ),
-      linear-gradient(to bottom, rgb(0 0 0 / 0) 0%, rgb(0 0 0 / 0.5) 18%, rgb(0 0 0 / 1) 38%);
+      linear-gradient(
+        to bottom,
+        rgb(0 0 0 / 0) 0%,
+        rgb(0 0 0 / 0.5) 18%,
+        rgb(0 0 0 / 1) 38%,
+        rgb(0 0 0 / 1) 62%,
+        rgb(0 0 0 / 0.5) 82%,
+        rgb(0 0 0 / 0) 100%
+      );
     mask-composite: intersect;
   }
   /* A screen of the beach alone, then the line's hold. */
