@@ -116,7 +116,7 @@ Only when Ryan says the site goes public:
   like any section like the statement (no hold, no parts): the heading
   lights word by word in reading order once the page has turned dark,
   and the traits arrive as they come up the screen; the close
-  over the road at dusk, its footer logo larger and on the right. They
+  ("Everyone has a story. What's yours?") over the road at dusk, its footer logo larger and on the right. They
   replaced the earlier home page (round one, `HomePage.astro`) at `/2`,
   which was removed (Ryan, December 2026).
   Every stepped list keeps the height of its tallest state

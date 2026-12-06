@@ -38,7 +38,7 @@ const heroFall = 32;
 // The three lines. The second comes in two parts: the first part is lit
 // while the second waits unseen, then the second appears and lights in
 // turn. The others light whole.
-const closeLines = ["Everyone has an unexpected detail.", "What’s yours?"];
+const closeLines = ["Everyone has a story.", "What’s yours?"];
 const closeWords = closeLines.join(" ").split(" ");
 const closeStarts = closeLines.map((_, l) => closeLines.slice(0, l).join(" ").split(" ").filter(Boolean).length);
 // The statement: two sentences, lit word by word as it scrolls up.
