@@ -1423,14 +1423,17 @@ const story = [
     margin-top: 0.7em;
   }
 
-  /* The stories: the photo on the left, the heading and list on the
-     right. */
+  /* The stories: the photo on the left, its column just as wide as the
+     photo, and the heading and list on the right, a short gap from it. */
   .home.hn .v4-story-body {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    --photo-w: min(440px, calc((100svh - var(--pin-top) - 64px) * 944 / 1108));
+    grid-template-columns: var(--photo-w) minmax(0, 1fr);
+    column-gap: clamp(56px, 8vw, 128px);
   }
   .home.hn .v4-story-body .host-photo {
     order: -1;
     justify-self: start;
+    width: var(--photo-w);
   }
 
   /* The story fades out as how it feels comes up (--so), before the

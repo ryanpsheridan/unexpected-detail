@@ -109,7 +109,8 @@ Only when Ryan says the site goes public:
   lighting in reading order as it comes up the screen; on `/1` the page
   turns light in the room under it, once it has scrolled off; the stories
   with `story-onset.webp` in place of the couch photo, the photo on the
-  left and the copy on the right, the list's headings at H4 (Ryan,
+  left (its column just its width) and the copy on the right a short gap
+  from it, the list's headings at H4 (Ryan,
   December 2026), fading out as how it feels comes up; how it feels with
   the heading and the traits' titles only (`<Feel short />`), scrolling
   like any section like the statement (no hold, no parts): the heading
