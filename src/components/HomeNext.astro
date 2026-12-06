@@ -41,12 +41,13 @@ const heroFall = 32;
 const closeLines = ["Everyone has an unexpected detail.", "What’s yours?"];
 const closeWords = closeLines.join(" ").split(" ");
 const closeStarts = closeLines.map((_, l) => closeLines.slice(0, l).join(" ").split(" ").filter(Boolean).length);
-// The held statement: two sentences, each lit part by part.
+// The statement: two sentences, lit word by word as it scrolls up.
 const sentences = [
-  ["We know the surface story:", "the titles,", "the wins,", "the talking points."],
-  ["This show is about everything else:", "the detours,", "the half-formed ideas,", "the quiet obsessions."],
-];
-const partStarts = sentences.map((_, k) => sentences.slice(0, k).flat().length);
+  "We know the surface story: the titles, the wins, the talking points.",
+  "This show is about everything else: the detours, the half-formed ideas, the quiet obsessions.",
+].map((t) => t.split(" "));
+const wordStarts = sentences.map((_, k) => sentences.slice(0, k).flat().length);
+const wordCount = sentences.flat().length;
 // "The best stories never make the bio.": the list on the left and the
 // photo on the right change together as the page scrolls. Each item is a
 // short heading (always shown) over the original line (shown while it is
@@ -113,31 +114,21 @@ const story = [
       </div>
     </section>
 
-    <!-- 2. The statement, on one held stage: it fades in once the stage
-         has locked, its two sentences light part by part, and it fades out
-         before the stage lets go. -->
-    <section class="v4-seq" id="seq" aria-label="What the show is about">
-      <div class="v4-seq-stage">
-        <div class="wrap v4-seq-lines">
-          <h2 class="t-h2 v4-line hn-statement" id="v4-line-0" aria-label={sentences.map((p) => p.join(" ")).join(" ")}>
-            {
-              sentences.map((parts, k) => (
-                <span class="hn-sent" aria-hidden="true">
-                  {parts.map((part, j) => {
-                    const words = part.split(" ");
-                    return (
-                      <span class:list={["v4-part", `v4-p${partStarts[k] + j + 1}`]} style={`--n:${words.length}`}>
-                        {words.map((w, i) => (
-                          <span class="w" style={`--i:${i}`}>{w}</span>
-                        ))}
-                      </span>
-                    );
-                  })}
-                </span>
-              ))
-            }
-          </h2>
-        </div>
+    <!-- 2. The statement: it scrolls like any section, its words
+         lighting in reading order as it comes up the screen. -->
+    <section class="v4-seq hn-seq" id="seq" aria-label="What the show is about">
+      <div class="wrap">
+        <h2 class="t-h2 v4-line hn-statement" id="hn-statement" aria-label={sentences.map((w) => w.join(" ")).join(" ")} style={`--n:${wordCount}`}>
+          {
+            sentences.map((words, k) => (
+              <span class="hn-sent" aria-hidden="true">
+                {words.map((w, i) => (
+                  <span class="w" style={`--i:${wordStarts[k] + i}`}>{w}</span>
+                ))}
+              </span>
+            ))
+          }
+        </h2>
       </div>
     </section>
 
@@ -221,13 +212,9 @@ const story = [
 
   const hero = $("hero");
   const seq = $("seq");
-  // How many screens of scroll the two lines' stage holds for (the
-  // section is this plus one screen tall; see .v4-seq).
-  const SEQ_HOLD = 9.25;
-  const seqLines = [0].map((k) => $(`v4-line-${k}`));
+  const statement = $("hn-statement");
   // On the white hero the page is light from the start (until how it feels).
   const lightHero = document.querySelector<HTMLElement>(".hn")!.dataset.hero === "light";
-  const seqParts = seqLines.map((l) => [...l.querySelectorAll<HTMLElement>(".v4-part")]);
   const close = $("v4-close");
   const closeHold = $("v4-close-hold");
   const storyEl = $("story");
@@ -250,42 +237,17 @@ const story = [
     return {
       // "flips" turns over in the first 40% of a screen of scroll.
       fp: ease(clamp(scrollY / (vh * 0.4))),
-      // The two lines, on the held stage's progress (sp). Each fades in
-      // (o) and lights part by part (each part appears, s, then lights, q).
-      // The first is already showing as it scrolls up; once it is lit it
-      // fades out and the page turns light (ci) in the empty beat; then
-      // the second fades in in place, on paper, lights in four parts,
-      // holds, and fades out before the next section comes up.
+      // The statement lights word by word from when its top is near the
+      // foot of the screen until its foot is a little above the middle.
       ...(() => {
-        // Positions in screens of scroll (svh/100) while the stage holds.
-        // After each part lights there is a stretch where nothing changes,
-        // so every stop reads as a stop before the next part appears.
-        const at = pinned(seq) * SEQ_HOLD;
-        const span = (a: number, b: number) => clamp((at - a) / (b - a));
-        // The first line fades in as it scrolls up to the middle.
-        const plan: { o: number; parts: [number, number, number][] }[] = [
-          {
-            // Nothing shows while the stage scrolls up; the statement
-            // fades in where it stands once the stage has locked, lights
-            // part by part, holds, and fades out before the stage lets go.
-            o: ease(span(0, 0.35)) * (1 - ease(span(8.4, 8.9))),
-            parts: [
-              [-1, 0.45, 0.95], [1.35, 1.5, 1.85], [2.25, 2.4, 2.7], [3.1, 3.25, 3.6],
-              [4.1, 4.25, 4.85], [5.25, 5.4, 5.7], [6.1, 6.25, 6.65], [7.05, 7.2, 7.6],
-            ],
-          },
-        ];
-        // The page turns light as the statement fades out (on the white
-        // hero it is light already).
-        const out: Record<string, number> = { ci: lightHero ? 1 : ease(span(8.4, 8.9)) };
-        plan.forEach((l, k) => {
-          out[`o${k}`] = l.o;
-          l.parts.forEach(([a, b, c], j) => {
-            out[`s${k}_${j}`] = a < 0 ? 1 : ease(span(a, b));
-            out[`q${k}_${j}`] = span(b, c);
-          });
-        });
-        return out;
+        const r = statement.getBoundingClientRect();
+        const sb = seq.getBoundingClientRect().bottom;
+        return {
+          sq: clamp((vh * 0.85 - r.top) / (r.height + vh * 0.4)),
+          // Then the page turns light in the room under it, before the
+          // story comes up (on the white hero it is light already).
+          ci: lightHero ? 1 : ease(clamp((vh * 0.85 - sb) / (vh * 0.3))),
+        };
       })(),
       // The beach comes up behind the close, on a long linear fade from
       // the moment the close starts up the screen.
@@ -363,13 +325,7 @@ const story = [
     root.style.setProperty("--flip", (cur.ci * (1 - cur.f2)).toFixed(4));
     hero.style.setProperty("--fp", cur.fp.toFixed(4));
 
-    seqParts.forEach((parts, k) => {
-      seqLines[k].style.setProperty("--o", cur[`o${k}`].toFixed(4));
-      parts.forEach((part, j) => {
-        part.style.setProperty("--s", cur[`s${k}_${j}`].toFixed(4));
-        part.style.setProperty("--q", cur[`q${k}_${j}`].toFixed(4));
-      });
-    });
+    statement.style.setProperty("--q", cur.sq.toFixed(4));
     close.style.setProperty("--cb", cur.cb.toFixed(4));
     close.style.setProperty("--cq", cur.cq.toFixed(4));
     close.style.setProperty("--cc", cur.cc.toFixed(4));
@@ -1440,8 +1396,23 @@ const story = [
     }
   }
 
-  /* The statement: its two sentences one above the other, each flowing
-     on its own measure. */
+  /* The statement scrolls like any section (no hold), with room above it
+     and more under it, where the dark page turns light. Its two sentences
+     sit one above the other, and its words light in reading order (--q,
+     from the scroll). */
+  .home .hn-seq {
+    height: auto;
+    padding-block: 30svh 75svh;
+  }
+  .home .hn-statement {
+    --q: 0;
+  }
+  .home .hn-statement .w {
+    --l: clamp(0, (var(--q) * (var(--n) + 2) - var(--i)) / 2, 1);
+  }
+  :root:not(.js) .home .hn-statement {
+    --q: 1;
+  }
   .home .hn-statement {
     max-width: 22ch;
   }

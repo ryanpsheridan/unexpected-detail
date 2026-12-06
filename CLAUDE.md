@@ -102,9 +102,12 @@ Only when Ryan says the site goes public:
   how it feels). Both: no headline and no nav logo; the line row higher
   and heavier (1.6px), rising, then one line tipping over, then the i's
   dot dropping into its seat (`<Logo drop />` draws the dot as its own
-  piece); the logo larger bottom right. Then one held statement ("We know
+  piece); the logo larger bottom right. Then the statement ("We know
   the surface story: the titles, the wins, the talking points." / "This
-  show is about everything else: ..."), lit part by part; the stories
+  show is about everything else: ..."), which scrolls like any section
+  (no hold, not split into parts; Ryan, December 2026), its words
+  lighting in reading order as it comes up the screen; on `/1` the page
+  turns light in the room under it, once it has scrolled off; the stories
   with `story-onset.webp` in place of the couch photo; how it feels with
   the heading and the traits' titles only (`<Feel short />`); the close
   over the road at dusk, its footer logo larger and on the right. They
