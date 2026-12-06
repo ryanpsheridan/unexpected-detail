@@ -119,6 +119,13 @@ Only when Ryan says the site goes public:
   ("Everyone has a story. What's yours?") over the road at dusk, its footer logo larger and on the right. They
   replaced the earlier home page (round one, `HomePage.astro`) at `/2`,
   which was removed (Ryan, December 2026).
+  `/1` (the one the client prefers) also shows two ideas for the stories,
+  for review until one is picked (`storyIdeas`): Idea A first, the
+  stories as rows that simply scroll (photo left, title and line right,
+  each photo settling from a touch of zoom as it comes up), then Idea B,
+  the stepped list with clickable titles (`<StepList buttons />`, using
+  `window.lenis` to scroll), a rule beside the list that fills as the
+  steps run, and a shorter hold. `/2` keeps the stepped list as it was.
   Every stepped list keeps the height of its tallest state
   (`StepList.astro` sets it), so nothing around it moves as lines open.
 - `/contact`: the contact form (a prototype until a form service is chosen).

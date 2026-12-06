@@ -74,6 +74,8 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
       // Smooth scrolling, except for anyone who has asked for less motion.
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         const lenis = new Lenis({ lerp: 0.15, smoothWheel: true });
+        // For a page that scrolls itself (a click that steps a list).
+        (window as unknown as { lenis?: Lenis }).lenis = lenis;
         const raf = (time: number) => {
           lenis.raf(time);
           requestAnimationFrame(raf);

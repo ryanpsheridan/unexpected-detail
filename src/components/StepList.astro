@@ -19,15 +19,17 @@ interface Props {
   items: { h: string; b?: string }[];
   size?: "h4" | "h5";
   class?: string;
+  /** Each heading is a button, so a page can step to it on a click. */
+  buttons?: boolean;
 }
-const { items, size = "h4", class: cls } = Astro.props;
+const { items, size = "h4", class: cls, buttons = false } = Astro.props;
 ---
 
 <ol class:list={["step-list", cls]}>
   {
     items.map((p, k) => (
       <li class="step-item" data-at={k}>
-        <h3 class={`t-${size} step-h`}>{p.h}</h3>
+        <h3 class={`t-${size} step-h`}>{buttons ? <button type="button" class="step-btn">{p.h}</button> : p.h}</h3>
         {
           p.b && (
             <div class="step-b">
@@ -50,6 +52,22 @@ const { items, size = "h4", class: cls } = Astro.props;
   .site .step-h {
     color: color-mix(in srgb, var(--fg) 42%, transparent);
     transition: color var(--duration-moderate) var(--ease-standard);
+  }
+  /* buttons: the heading's words, set as a button that looks like them. */
+  .site .step-btn {
+    display: inline;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .site .step-h:has(.step-btn:hover) {
+      color: var(--fg);
+    }
   }
   /* The line opens under its heading: a grid row that grows from nothing
      to its height, with the words fading in as it does. */
