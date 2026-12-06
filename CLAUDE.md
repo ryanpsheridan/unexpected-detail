@@ -105,6 +105,18 @@ Only when Ryan says the site goes public:
   home page's (`Feel.astro`, shared by both pages, Ryan, December 2026).
   Every stepped list keeps the height of its tallest state
   (`StepList.astro` sets it), so nothing around it moves as lines open.
+- `/5` and `/6`: the home page after the client's notes (December 2026),
+  both drawn by `HomeNext.astro`, kept for review (noindex). `/5` has a
+  white hero (the page stays light until how it feels); `/6` a dark hero
+  with no photo. Both: no headline and no nav logo; the line row higher
+  and heavier (1.6px), rising, then one line tipping over, then the i's
+  dot dropping into its seat (`<Logo drop />` draws the dot as its own
+  piece); the logo larger bottom right. Then one held statement ("We know
+  the surface story: the titles, the wins, the talking points." / "This
+  show is about everything else: ..."), lit part by part; the stories
+  with `story-onset.webp` in place of the couch photo; how it feels with
+  the heading and the traits' titles only (`<Feel short />`); the close
+  over the road at dusk, its footer logo larger and on the right.
 - `/contact`: the contact form (a prototype until a form service is chosen).
 - `/episodes`: the episode list (placeholders), hidden from the nav until
   there are episodes, and `noindex`.

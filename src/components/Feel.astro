@@ -7,7 +7,11 @@
   screen's height. On phones the heading holds in the middle while it and
   its note arrive, then lets go, and the traits arrive as they come up the
   screen. Used by the home page and /2; it runs its own scroll script.
+
+  short: the heading and the traits' titles alone, with no note and no
+  descriptions (the client's notes, December 2026; /5 and /6).
 */
+const { short = false } = Astro.props as { short?: boolean };
 const feelParts = ["It’s smart,", "warm", "and a little offbeat."];
 const traits = [
   { t: "Smart and substantial", b: "Real ideas and opinions, worth thinking about afterward." },
@@ -17,7 +21,7 @@ const traits = [
 ];
 ---
 
-    <section class="v4-feel" id="v4-feel" aria-labelledby="v4-feel-h" style={`--n:${traits.length}`}>
+    <section class:list={["v4-feel", { "v4-feel--short": short }]} id="v4-feel" aria-labelledby="v4-feel-h" style={`--n:${traits.length}`}>
       <div class="v4-feel-stage">
         <div class="wrap v4-feel-grid">
           <div class="v4-feel-hold" id="v4-feel-hold">
@@ -37,15 +41,15 @@ const traits = [
                 );
               })}
             </h2>
-            <p class="t-m v4-feel-note">Thoughtfully produced without feeling produced. Fun without feeling forced.</p>
+            {!short && <p class="t-m v4-feel-note">Thoughtfully produced without feeling produced. Fun without feeling forced.</p>}
           </div>
           </div>
           <ul class="v4-traits">
             {
               traits.map((t, i) => (
                 <li class="v4-trait" style={`--i:${i}`}>
-                  <h3 class="t-h5">{t.t}</h3>
-                  <p class="t-m">{t.b}</p>
+                  <h3 class={short ? "t-h4" : "t-h5"}>{t.t}</h3>
+                  {!short && <p class="t-m">{t.b}</p>}
                 </li>
               ))
             }
@@ -256,6 +260,10 @@ const traits = [
   }
   .site .v4-trait p {
     color: var(--muted);
+  }
+  /* short: the titles alone, one per ruled row. */
+  .site .v4-feel--short .v4-trait {
+    grid-template-columns: 1fr;
   }
   :root:not(.js) .site .v4-feel {
     --tp: 1;
