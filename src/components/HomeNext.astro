@@ -1507,6 +1507,12 @@ const story = [
     opacity: var(--fi, 0);
   }
 
+  /* The page stops firmly at its ends: no rubber-band past the footer
+     (iOS showed a band of empty ground under it, Ryan, December 2026). */
+  :root:has(.site.hn) {
+    overscroll-behavior-y: none;
+  }
+
   /* Phones (the client, December 2026): a shorter gap between the
      statement and the stories, and the road behind the close stronger,
      its edges melting away less, so the close isn't too dark. */
