@@ -1,3 +1,9 @@
+## Shared Context With Codex and ChatGPT
+
+@AGENTS.md
+
+`AGENTS.md` (imported above) is the short shared map that Codex and ChatGPT also read, and it says how to work with them. This file stays the detailed rulebook. Read `PROJECT_STATUS.md` before a substantial task and update it when the work lands. For anything involving Codex or ChatGPT, follow "Working with Codex and ChatGPT" in `AGENTS.md`: in a cloud session that means a pull request with `@codex review` or a paste-ready prompt for ChatGPT, never installing the Codex CLI or asking for an OpenAI key.
+
 ## Development
 
 When starting the dev server, use background mode:
